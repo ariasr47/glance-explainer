@@ -15,13 +15,14 @@ Paths are relative to this file.
 
 One `.html` file from `assets/template.html`, in this order:
 
-1. **Answer bar**: the whole page in one sentence. It is the page's headline.
-2. **Keep box**: at most three facts to carry, shown as three cards side by side.
-3. **At a glance**: the type's own picture, on the first screen, with its take line. A roadmap's glance is its lanes and a field guide's is its territory; a playbook has none, because its phase strip opens the page. No chapter repeats the glance.
-4. **Chapter map**: 3 to 7 chapters, one line each.
-5. **Chapters**: one idea each. Each opens by restating the fact it builds on, has a visual component, puts machinery in a fold, and closes with one remember line.
-6. **Recap**: the remember lines.
-7. **The ask**, only when a decision is needed: one question, 2 to 4 choices, the recommendation marked, and what happens if the reader does nothing (skipping means the ★ option).
+1. **Answer bar**: the whole page in one sentence. It is the page's headline and the largest text.
+2. **First action**, on a decision, compare, spec, playbook or runbook (any page with a clear first move): `p.first-action` straight after the answer, one link of two to five words and a note of at most 14 words.
+3. **Keep box**: at most three facts to carry, shown as one band.
+4. **At a glance**: the type's own picture, on the first screen, with its take line. A roadmap's glance is its lanes and a field guide's is its territory; a playbook has none, because its phase strip opens the page. No chapter repeats the glance.
+5. **Chapter map**: 3 to 7 chapters, one line each.
+6. **Chapters**: one idea each. Each opens by restating the fact it builds on, has a visual component, puts machinery in a fold, and closes with one remember line.
+7. **Recap**: the remember lines.
+8. **The ask**, only when a decision is needed: one question, 2 to 4 choices, the recommendation marked, and what happens if the reader does nothing (skipping means the ★ option).
 
 ## Page identity and conventions
 
@@ -44,7 +45,9 @@ One `.html` file from `assets/template.html`, in this order:
 ## Quick reference
 
 - Know the point: `p.answer`
+- Say what to do first: `p.first-action` (a link to an id on the page, plus a short note), directly after `p.answer`
 - Carry facts: `div.keep`, `p.from`, `p.remember`, `section.recap`
+- Mark a state: one set, six words (Done, Under way, Watch, Blocked, Your call, Planned). A `span.chip` is grey for a count or a label and takes `go`, `here`, `wait`, `stop` or `decide` only when it states that state
 - Open on the type's own picture: `section.glance` (after `div.keep`, not a chapter) with `div.glance-head`, the picture and a `p.take`
 - Put two pictures or three lists side by side: `div.duo`, `div.cols` (columns `.go .wait .here .decide .stop`)
 - Rank findings by trust: `ul.findings`, each `li` with `data-strength` of strong, moderate or weak
@@ -61,7 +64,7 @@ One `.html` file from `assets/template.html`, in this order:
 - See where this chapter sits in the whole: `figure.minimap`
 - Compare options on the same criteria: `table.grid` in `div.grid-wrap`
 - Plan now, next and later, with dependencies: `.lanes` with three `.lane`, each with a `p.lane-note`, and `p.asof` under the answer bar
-- Follow a procedure with a check and a way out at each step: `ol.runbook` with `pre.cmd`
+- Follow a procedure with a check and a way out at each step: `ol.runbook` with `pre.cmd` and a `data-time` on each step
 - Walk through a product on its real screens: `ol.tour` with `figure.shot` and `span.pin`
 - Promise a customer something, with proof kept out of sight: `ul.promises` with `data-evidence`
 - Look things up in a reference, after one orientation read: `.territory` of `.stage` with `a.family` tiles (the script derives counts and bars), `ol.start-here`, and `.index` of `details.family-index` with `.entry` rows. A field guide has three chapters and no ask
@@ -72,7 +75,7 @@ One `.html` file from `assets/template.html`, in this order:
 - **The answer at the end.** It belongs right after the title.
 - **"As we saw above."** The reader scrolled. Restate it in `p.from`, in new words: a `p.from` that copies the previous remember line, or a `.take` that copies its own, says the same thing twice (the checker warns).
 - **A type without its missing part.** Each type has a part readers look for (a decide-by date, a stop rule, a date on every follow-up). `references/types.md` lists it under "The page must also hold".
-- **Colour as decoration.** Six meaning colours, one meaning each, never colour alone.
+- **Colour as decoration.** Six meaning colours, one meaning each, never colour alone. A count chip takes no state class, and text on a tint is ink.
 - **A diagram that repeats the paragraph.** Delete the paragraph, write the take-away caption.
 - **A picture with no take line.** A status board or a split proves something too: say what in a `p.take` straight under it. The glance needs one too.
 - **A chapter that repeats the glance.** The chapter that explains the glance picture builds on it. It adds the why, not the picture again.

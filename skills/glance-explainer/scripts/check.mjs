@@ -119,7 +119,9 @@ if (answer) {
 if (!ja && title && title.split(/\s+/).length > 2 && title.split(/\s+/).every(w => /^[A-Z0-9]/.test(w))) warn('title is in Title Case; use sentence case');
 const bodyOnly = html.replace(/<(style|script)[\s\S]*?<\/\1>/g, '').replace(/<head>[\s\S]*?<\/head>/, '');
 const dashes = (bodyOnly.match(/—|&mdash;/g) || []).length; if (dashes > 0) warn(`${dashes} em dash(es); use a full stop, a colon, or a comma instead`);
-const middots = (bodyOnly.match(/ · |&middot;/g) || []).length; if (!ja && middots > 0) warn(`${middots} middle dot(s) in text; use words or punctuation`);
+// an option's p.cost or span.cost is "the cost · whether it can be undone", the one place a middle dot is the format
+const costLine = /<(p|span)\b[^>]*\sclass="(?:[^"]*\s)?cost(?:\s[^"]*)?"[^>]*>[\s\S]*?<\/\1>/g;
+const middots = (bodyOnly.replace(costLine, '').match(/ · |&middot;/g) || []).length; if (!ja && middots > 0) warn(`${middots} middle dot(s) in text; use words or punctuation`);
 // Content-word overlap: how much of one passage's wording another already said. English drops stop words and a plural or past ending.
 // Japanese has no spaces, so it compares pairs of characters (punctuation removed); shared particles make that blunt, which is why the bar stays at 60%.
 const STOP = new Set('a an and are as at be but by can do does for from has have how if in into is it its no not of on one or so than that the their then there these they this to was we what when which who will with you your'.split(' '));
@@ -182,7 +184,7 @@ chapters.forEach(([, id, body], i) => {
   if (said && +said[1] !== mins) warn(`chapter #${id}: the kicker says ${said[1]} min, the chapter reads in ${mins}; run assemble.mjs --refresh`);
   if (type !== 'atlas' && !/class="(?:[^"]*\s)?take(?:\s[^"]*)?"/.test(body)) warn(`chapter #${id} has no .take; under its picture, say in one line what it proves`);
   if (w > LIM.chapter) warn(`chapter #${id} reading path is ${w} ${unit}; aim under ${LIM.chapter}`);
-  for (const p of readingPath.matchAll(/<p(?![\w-])(?![^>]*class="(?:answer|take|remember|from|nothing)")[^>]*>([\s\S]*?)<\/p>/g)) {
+  for (const p of readingPath.matchAll(/<p(?![\w-])(?![^>]*class="(?:answer|take|remember|from|nothing|first-action)")[^>]*>([\s\S]*?)<\/p>/g)) {
     const pw = size(p[1]);
     if (pw > LIM.para) fail(`chapter #${id}: paragraph of ${pw} ${unit} (max ${LIM.para}): "${strip(p[1]).slice(0, 60)}…"`);
     for (const s of sentences(p[1])) if (size(s) > LIM.sent) warn(`chapter #${id}: sentence of ${size(s)} ${unit}: "${s.slice(0, 60)}…"`);
@@ -313,8 +315,8 @@ if (missing.size) warn(`contrast not checked, token missing or not a hex colour:
 
 // ---- colour is never the only cue (WCAG 1.4.1): the go state must carry a glyph
 for (const sel of ['.status li.go::before', '.timeline li.go::before'])
-  if (!rules.some((r) => r.sel.split(',').some((s) => s.trim().endsWith(sel)) && /content\s*:\s*(?!none|normal|""|'')[^;}\s]/.test(r.body)))
-    fail(`colour-only: the CSS has no "${sel}" rule with a content: glyph`);
+  if (!rules.some((r) => r.sel.split(',').some((s) => s.trim().endsWith(sel)) && (/content\s*:\s*(?!none|normal|""|'')[^;}\s]/.test(r.body) || /(?:(?:-webkit-)?mask(?:-image)?|--mk)\s*:[^;]*(?:--mark-|url\()/.test(r.body)))) // a glyph, or since 2.5.0 a drawn mark (a mask, or the template's --mk: var(--mark-go))
+    fail(`colour-only: the CSS has no "${sel}" rule with a content: glyph or a drawn mark`);
 
 // ---- type rules, keyed by data-type on <html>
 const bad = (m) => fail(`data-type="${type}": ${m}`), need = (ok, m) => { if (!ok) bad(m); };
@@ -632,6 +634,48 @@ find('answer-field').forEach((f, i) => {
     const DATE = ja ? /\d+月|\d+日|曜|[（(][月火水木金土日][）)]/ : /\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b|\b(?:mon|tues?|wednes|thurs?|fri|satur|sun)day\b|\b\d{4}-\d{2}-\d{2}\b/i;
     const open = find('status', 'ul').flatMap((u) => kids(u.inner, 'li')).filter((li) => !DATE.test(strip(li.inner)));
     for (const li of open) warn(`data-type="incident": the follow-up "${lead(li.inner)}" names no date; each follow-up says when it was done or when it is due`);
+  }
+}
+
+// ---- first action, step times and state chips (2.5.0): advice, and only for a page made by 2.5.0 or later (or any page when run with --latest).
+// One rule fails on any page: a first action whose link points at an id the page does not have is a dead primary button. No page older than 2.5.0 carries one.
+{
+  const fresh = asLatest || (generator && atLeast(generator, [2, 5, 0]));
+  const ids = new Set([...html.matchAll(/\sid="([^"]*)"/g)].map((m) => m[1]));
+  const NEEDS_FIRST = ['decision', 'compare', 'spec', 'playbook', 'runbook'];
+  const firsts = find('first-action', 'p');
+  if (fresh && NEEDS_FIRST.includes(type) && !firsts.length)
+    warn(`data-type="${type}": no p.first-action; a ${type} page puts one link and one short note directly after the answer ("${ja ? '1つ目を判断する' : 'Rule on the first one'}"), so the reader knows the first move`);
+  if (firsts.length > 1) warn(`${firsts.length} p.first-action on one page; the first action is the page's one primary button`);
+  const afterAnswer = answer ? html.slice(answer.index + answer[0].length) : '';
+  if (firsts.length && answer && !/^\s*<p\b[^>]*\sclass="(?:[^"]*\s)?first-action(?:\s[^"]*)?"/.test(afterAnswer))
+    warn('p.first-action is not directly after p.answer; put it straight under the answer');
+  const FA = ja ? { link: 16, note: 40 } : { link: 5, note: 14 }; // the link is a command, the note is one line
+  for (const fa of firsts) {
+    const links = starts(fa.inner).filter((m) => m[1].toLowerCase() === 'a');
+    if (!links.length && fresh) warn("p.first-action has no link; the link is the page's one primary button");
+    for (const a of links) {
+      const href = attr(a[2], 'href'), text = strip(inner(fa.inner, a.index + a[0].length, 'a'));
+      if (!href?.startsWith('#')) { if (fresh) warn(`p.first-action links to ${href ? `"${href}"` : 'nothing'}; point it at an element id on this page`); }
+      else if (!ids.has(href.slice(1))) fail(`p.first-action links to "${href}" and no element has that id; the primary button would go nowhere`);
+      if (fresh && size(text) > FA.link) warn(`the first-action link "${text}" is ${size(text)} ${unit}; ${ja ? '16 characters or fewer' : 'two to five words'}, an imperative`);
+      else if (fresh && !ja && size(text) < 2) warn(`the first-action link "${text}" is one word; use two to five words that name the move`);
+    }
+    const note = starts(fa.inner).filter((m) => m[1].toLowerCase() === 'span').map((m) => strip(inner(fa.inner, m.index + m[0].length, 'span')))[0];
+    if (fresh && note && size(note) > FA.note) warn(`the first-action note is ${size(note)} ${unit}; one line of ${FA.note} or fewer that says how much is asked and what a skip does: "${note.slice(0, 50)}"`);
+  }
+  if (fresh && type === 'runbook') { // one warning for the page, numbered by each list's own start so the step is easy to find
+    const steps = find('runbook', 'ol').flatMap((o) => kids(o.inner, 'li').map((li, i) => ({ li, n: (+attr(o.attrs, 'start') || 1) + i })));
+    const bare = steps.filter(({ li }) => !strip(attr(li.attrs, 'data-time') || ''));
+    if (bare.length) warn(`ol.runbook: ${bare.length} of ${steps.length} steps have no data-time ("${ja ? '2分' : '2 min'}"), which the row shows beside the step number; first is step ${bare[0].n}: "${lead(bare[0].li.inner)}"`);
+  }
+  // A chip with a state class states a state. One whose text is only a count ("30 fields", "11 live items") states none, so it stays grey.
+  // Conservative on purpose: it fires only on a number alone, a number and one or two plain words, or a "3 of 5" tally, that holds none of the state words below.
+  const STATE_WORD = ja ? /ブロック|止ま|完了|済|判断|確認|注意|未|進行|遅|失敗|リスク|問題|要|待ち|おすすめ|不足|警告/ : /\b(?:done|complete|completed|shipped|fixed|resolved|under way|underway|in progress|watch|blocked?|blockers?|waiting|waits?|stuck|risks?|risky|needs?|your call|rulings?|decide|decisions?|needed|open|late|overdue|planned|failed|failing|passed|passing|ok|good|ready|due|unknown|missing|stale)\b/i;
+  const COUNT = ja ? /^\d[\d,.]*\s?[^\d\s]{1,6}$|^\d+\s?\/\s?\d+$/u : /^\d[\d,.]*(?:\s+(?:of|\/)\s+\d[\d,.]*)?(?:\s+[\p{L}'’-]+){0,2}$/u;
+  if (fresh) for (const c of find('chip', 'span')) {
+    const cls = (attr(c.attrs, 'class') || '').split(/\s+/), st = ['go', 'here', 'wait', 'stop', 'decide'].find((x) => cls.includes(x)), text = strip(c.inner);
+    if (st && text && COUNT.test(text) && !STATE_WORD.test(text)) warn(`span.chip.${st} "${text}" is only a count; a chip takes a state class only when it states that state, so drop "${st}" and leave it grey`);
   }
 }
 

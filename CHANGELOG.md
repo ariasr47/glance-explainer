@@ -2,6 +2,50 @@
 
 Each release is a git tag and the `version` in `.claude-plugin/plugin.json`. Pages carry their own copy of the template, so a fix reaches a page only when the page is made again.
 
+## 2.5.0 (2026-11-29)
+
+A redesign of the first screen, the chapter and the small vocabulary of marks, chips and buttons, from the 29 November design assessment. All seven proposals were drawn on the designs canvas, today beside proposed, and approved there; their source is in `docs/dev/design/2026-11-29-first-screen-and-system-canvas/`. Run `upgrade.mjs` on an older page to get the new look. Old pages keep working as they are.
+
+### The first screen
+- **The answer is the largest text on the page.** The title is a small heading above it. On the decision example the answer starts at 145 px on a desktop (it was 221) and the picture at 482 px (it was 588); on a phone 186 px and 740 px (266 and 790).
+- **A page-type mark** opens the top line: one drawn icon per family (decide, report, learn, do, tell), set from `data-type`. The kicker and the meta items follow it as one small line.
+- **A first action.** `p.first-action`, written right after the answer, is the page's one primary button and one line that says how much is asked and what a skip does ("Rule on the first one. 3 rulings, about 2 minutes. Skip one and my pick ships."). Decision, compare, spec, playbook and runbook pages need one.
+- **Reading tools in sight.** On a wide screen Skim and One chapter are buttons at the top right, beside the Reading tools and dark or light buttons. On a phone the two icon buttons sit in the top corner, no longer between the meta line and the answer.
+- **One keep band.** The three keep facts sit in one yellow container, as tall as their text: columns on a wide screen, rows on a phone.
+- **The rail** shows a title and its minutes per chapter, the summary only for the chapter you are in, and a drawn tick on a chapter you have marked done.
+
+### The chapter
+- **A chapter has no card.** It starts with a rule and space; only the glance, the recap, the ask and a decision draw a box.
+- **Done is a labelled button at the end of the chapter**, beside a link to the next one. Read aloud has its words beside its icon.
+- **Remember is a quiet line** with a yellow edge. The recap keeps its yellow box.
+- **Decision options:** one outline around the decision; the recommended option is tinted and the others are plain; the cost line is bold, right under the option's name.
+
+### One vocabulary
+- **One state mark.** A drawn disc with its sign cut out (done, under way, watch, blocked, your call, planned) replaces every text glyph that marked state: status rows, grid cells, the timeline, flow steps, roadmap cards, the rulings table, option lists, stat tiles, folds, the ballot's pills. It looks the same on every computer.
+- **Chips are grey unless they state a state.** A count or a label ("11 live items") is plain; a state chip carries its mark. Text on a tint is always the ink colour.
+- **Two button shapes:** a quiet one for every control and one filled primary.
+- **One table header:** sentence case, bold, small.
+- **Colours:** purple (decide) moved away from blue (here), in light and dark. Dark yellow (keep) and dark amber (watch) moved apart. Dark cards stand one step further off the page. A roadmap card that waits on another is neutral, not amber.
+
+### Components
+- **Stat tiles** are as tall as their content, and a tile's state is a chip.
+- **The runbook checklist** has a drawn checkbox, a larger step number, the time per step (`data-time` on each step), a "Can't undo" chip where it applies, and the minutes of each group.
+- **The ballot's picks bar** sits at the bottom edge of the window in one row, so it does not cover an option's name at 1280 x 800. An option leads with its name and its cost (`span.cost`). The three how-to steps are one line on a wide screen.
+- **A playbook's thesis picture** sits beside the title and the answer.
+
+### Accessibility
+- **One-key shortcuts can be turned off** with a switch in the Reading tools panel (WCAG 2.1.4, level A; finding AX-3). The choice is remembered. With it off, the key hints leave the panel.
+
+### Examples, guidance and checks
+- Every example has the new markup: first actions, grey count chips, step times, option costs, and dates written in words in the meta line. The tour has new screenshots and wording.
+- `design-system.md`, `types.md`, `writing.md` and the three `SKILL.md` files describe 2.5.0.
+- `check.mjs`: a first action whose link points at no id on the page FAILS. For pages made by 2.5.0 or later it warns when a deciding or doing page has no first action, when its link or note is too long, when a runbook step has no `data-time`, and when a chip with a state class holds only a count. `tools/check-repo.mjs` fails a shipped example that trips them.
+- `tools/site-images.py` remakes the pictures the site and the README show; they are remade for this release.
+
+### Known
+- The atlas example is still a 1.8.1 snapshot of the repository, with one tracked-capitals label left in `atlas.css`.
+- A saved "done" tick made before 2.4.0 is not carried over (2.4.0 already tied saved progress to a page's content).
+
 ## 2.4.1 (2026-11-29)
 
 A polish round from a design assessment of the 2.4.0 pages: the changes that needed no design decision. The larger ones (the first screen, the keep cards, nested boxes, one way to mark state) go to a design canvas first. Run `upgrade.mjs` on an older page to get these.

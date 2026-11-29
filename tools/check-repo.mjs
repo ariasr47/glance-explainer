@@ -120,6 +120,9 @@ ok(`${glanced} example pages checked for a section.glance`);
 // 8. say it once: no shipped example says a thing twice. The checker warns when a keep fact restates the answer, a "Before this" copies the previous
 // remember line, or a take line copies its own chapter's remember line; a showcase page must produce none of the three (the recap stays a copy on purpose).
 const REPEAT = /keep item restates the answer line|"Before this" repeats the previous chapter's remember line|the take line repeats the remember line/;
+// 2.5.0 adds the same guard for the new parts: a shipped example of a type that needs a first action has one, its link and note are short, its runbook steps carry
+// data-time, and no state chip holds only a count. Each is advice for a page author, so a stale example would otherwise ship without a single failure.
+const PARTS = /no p\.first-action|p\.first-action is not directly after|the first-action (?:link|note)|have no data-time|is only a count/;
 let said = 0;
 for (const page of [...sitePages, ...examples].filter((p) => existsSync(at(p)))) {
   let out = '';
@@ -129,8 +132,10 @@ for (const page of [...sitePages, ...examples].filter((p) => existsSync(at(p))))
   const repeats = warns.filter((w) => REPEAT.test(w));
   said++;
   if (repeats.length) bad(`${page} says something twice (${repeats.length}):\n${repeats.map((w) => `  ${w}`).join('\n')}`);
+  const parts = warns.filter((w) => PARTS.test(w));
+  if (parts.length) bad(`${page} is missing a 2.5.0 part (${parts.length}):\n${parts.map((w) => `  ${w}`).join('\n')}`);
 }
-ok(`${said} example pages checked for repeated lines`);
+ok(`${said} example pages checked for repeated lines and the 2.5.0 parts`);
 
 console.log(problems.length ?`\n${problems.length} problem(s)` : '\nall checks passed');
 process.exit(problems.length ? 1 : 0);
