@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="glance-explainer 2.4.1">
+<meta name="generator" content="glance-explainer 2.5.0">
 <meta name="color-scheme" content="light dark">
 <!-- PAGE: set data-type on <html> (explainer, decision, status, spec, release, research, handover, portfolio, public, teach, incident, pr, runbook, compare, roadmap, tour, playbook, field-guide, gather or atlas) and lang (en or ja). types.md says which components each type needs. -->
 <!-- TITLE: 2 to 8 words, the subject, not "explainer" -->
@@ -571,7 +571,7 @@ html[data-type="public"] .chapter > header label { display: none; }
 .status li + li { border-top: 1px solid var(--line); }
 /* each state carries a drawn mark as well as a colour (WCAG 1.4.1) */
 .status li::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; align-self: start; margin-top: .2rem; }
-.status li.go::before { content: " "; --mk: var(--mark-go); --mkc: var(--go); }  /* the blank content keeps check.mjs's colour-only test satisfied until it reads the drawn mark */
+.status li.go::before { --mk: var(--mark-go); --mkc: var(--go); }
 .status li.wait::before { --mk: var(--mark-wait); --mkc: var(--wait); }
 .status li.stop::before { --mk: var(--mark-stop); --mkc: var(--stop); }
 .status li.decide::before { --mk: var(--mark-decide); --mkc: var(--decide); }
@@ -586,7 +586,7 @@ html[data-type="public"] .chapter > header label { display: none; }
 .timeline li { position: relative; padding: 1.5rem .75rem 0 0; margin: 0; overflow-wrap: break-word; }
 .timeline li::before { content: ""; position: absolute; z-index: 1; left: 0; top: 0; display: grid; place-items: center; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--card); border: 3px solid var(--line-strong); font: 700 .6rem/1 var(--font-head); }
 .timeline li:is(.go, .here)::before { border: 0; box-shadow: none; -webkit-mask: var(--mk) center / contain no-repeat; mask: var(--mk) center / contain no-repeat; background: var(--mkc); }
-.timeline li.go::before { content: " "; --mk: var(--mark-go); --mkc: var(--go); }
+.timeline li.go::before { --mk: var(--mark-go); --mkc: var(--go); }
 .timeline li.here::before { --mk: var(--mark-here); --mkc: var(--here); }
 @media (min-width: 561px) { .timeline:not(.duo *) li:is(.go, .here)::after { left: 1.1rem; } }  /* the line starts after a drawn mark, so it does not show through the sign */
 .timeline li.here .when { color: var(--here); }
@@ -614,7 +614,7 @@ html[data-type="public"] .chapter > header label { display: none; }
 .tile.wait::after { content: "Watch"; background: var(--cm-wait) 6px center / 18px no-repeat, var(--wait-tint); }
 .tile.stop::after { content: "Problem"; background: var(--cm-stop) 6px center / 18px no-repeat, var(--stop-tint); }
 .tile[data-word]::after { content: attr(data-word); }
-@container (max-width: 15rem) { .tile:is(.go, .wait, .stop)::after { grid-column: 1; grid-row: 1; justify-self: end; margin-bottom: .45rem; } .tile:is(.go, .wait, .stop) > .n { grid-row: 2; } }  /* a narrow tile puts the chip above the number instead of squeezing it */
+@container (max-width: 15rem) { .tile:is(.go, .wait, .stop)::after { grid-column: 1 / -1; grid-row: 3; justify-self: start; margin-top: .5rem; } }  /* a narrow tile puts the chip under the label, so the numbers of a row stay on one line */
 .tiles > .tile:only-child { max-width: 22rem; }
 
 /* ---------- 9b. Grid: options against criteria (compare, portfolio) ---------- */
@@ -666,7 +666,7 @@ html[data-type="public"] .chapter > header label { display: none; }
 .lane > ul { list-style: none; margin: 0; padding: 0; max-width: none; }
 .lane li, .backlog-top > li { --st-word: "Planned"; --st-ink: var(--ink-soft); --mk: var(--mark-plan); --mkc: var(--ink-soft); }
 .lane li.here, .backlog-top > li.here { --st-word: "Under way"; --st-ink: var(--here); --mk: var(--mark-here); --mkc: var(--here); }
-.lane li.wait, .backlog-top > li.wait { --st-word: "Waits on another"; --st-ink: var(--wait); --mk: var(--mark-plan); --mkc: var(--ink-soft); }
+.lane li.wait, .backlog-top > li.wait { --st-word: "Waits on another"; --st-ink: var(--ink-soft); --mk: var(--mark-plan); --mkc: var(--ink-soft); }  /* waiting on another item is not a warning: neutral, and the card links to what it waits on */
 .lane li.decide, .backlog-top > li.decide { --st-word: "Needs your ruling"; --st-ink: var(--decide); --mk: var(--mark-decide); --mkc: var(--decide); }
 .lane li.stop, .backlog-top > li.stop { --st-word: "Blocked"; --st-ink: var(--stop); --mk: var(--mark-stop); --mkc: var(--stop); }
 .lane li.go, .backlog-top > li.go { --st-word: "Done"; --st-ink: var(--go); --mk: var(--mark-go); --mkc: var(--go); }
@@ -677,7 +677,7 @@ html[data-type="public"] .chapter > header label { display: none; }
 .lane li[data-conf] { border-style: dashed; border-width: 2px; border-color: var(--ink-soft); }
 .lane li[data-conf]::before { -webkit-mask: none; mask: none; background: none; border: 2px dashed var(--ink-soft); border-radius: 50%; }  /* a dashed ring says "less certain"; a state mark below replaces it */
 .lane li.go { border-color: var(--go); }
-.lane li.wait { border-color: var(--wait); }
+.lane li.wait { border-color: var(--line-strong); }
 .lane li.decide { border-color: var(--decide); }
 .lane li.stop { border-color: var(--stop); }
 .lane li.here { border-color: var(--here); }
@@ -1956,11 +1956,13 @@ function themeName() { if (!tt?.classList.contains('theme-quick')) return; const
    kicker and meta, so the markup does not change; the tools join it further down. */
 const topBar = make('div', 'tools-bar', ''), topline = make('div', 'topline', '<span class="type-mark" aria-hidden="true"></span><div class="topline-text"></div>');
 {
-  const main = $('main'), kick = $('main > .kicker'), meta = $('main > .meta'), first = kick || meta || $('main > h1');
+  const main = $('main'), hero = $('main > header.hero'), kick = $('main > .kicker, main > header.hero > .kicker'), meta = $('main > .meta, main > header.hero > .meta'), first = hero || kick || meta || $('main > h1');
   if (main) {
     first ? first.before(topline) : main.prepend(topline);
     [kick, meta].forEach(e => e && $('.topline-text', topline).append(e));
     topline.append(topBar);
+    /* a page with a thesis picture (a playbook) keeps it beside the title and the answer: the answer and the first action join the title's column */
+    if (hero) { const h = $('h1', hero); ['main > p.first-action', 'main > p.answer'].forEach(s => { const e = $(s); if (e && h) h.after(e); }); }
   }
 }
 if (!tt) {

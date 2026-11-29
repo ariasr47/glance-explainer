@@ -45,6 +45,7 @@ On 12 December 2026 this roadmap is reviewed against outside feedback and the re
 
 ## Recently shipped
 
+- **2.5.0:** a redesign: the answer is the largest text, a first action sits under it, the three keep facts share one band, chapters lose their cards, one drawn mark states every state, and the one-key shortcuts can be turned off.
 - **2.4.1:** a polish round from a design assessment: the take line is plain text, lines are shorter, the ask's choices sit in even rows, and a wide comparison says it scrolls on a phone.
 - **2.4.0:** each fact is said once (keep facts add to the answer, "Before this" lines point forward), and each page type gets the part its readers look for, from a decide-by date to an owner on every incident follow-up.
 - **2.3.0:** fixes from a nine-reviewer deep review: one chapter at a time, bottom bars, Windows High Contrast, print, the decision skip rule, six example pages, and a guide to choosing the page type.

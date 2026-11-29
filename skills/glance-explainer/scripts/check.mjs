@@ -315,7 +315,7 @@ if (missing.size) warn(`contrast not checked, token missing or not a hex colour:
 
 // ---- colour is never the only cue (WCAG 1.4.1): the go state must carry a glyph
 for (const sel of ['.status li.go::before', '.timeline li.go::before'])
-  if (!rules.some((r) => r.sel.split(',').some((s) => s.trim().endsWith(sel)) && (/content\s*:\s*(?!none|normal|""|'')[^;}\s]/.test(r.body) || /(?:-webkit-)?mask(?:-image)?\s*:[^;]*(?:--mark-|url\()/.test(r.body)))) // a glyph, or since 2.5.0 a drawn mark (a mask)
+  if (!rules.some((r) => r.sel.split(',').some((s) => s.trim().endsWith(sel)) && (/content\s*:\s*(?!none|normal|""|'')[^;}\s]/.test(r.body) || /(?:(?:-webkit-)?mask(?:-image)?|--mk)\s*:[^;]*(?:--mark-|url\()/.test(r.body)))) // a glyph, or since 2.5.0 a drawn mark (a mask, or the template's --mk: var(--mark-go))
     fail(`colour-only: the CSS has no "${sel}" rule with a content: glyph or a drawn mark`);
 
 // ---- type rules, keyed by data-type on <html>

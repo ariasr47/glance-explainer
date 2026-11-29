@@ -7,6 +7,7 @@ Each canvas is a folder of `.dc.html` artboards and a `canvas.json` layout. Thes
 | Folder | Canvas | Shipped in | Status |
 |---|---|---|---|
 | `2026-10-14-roadmap-backlog-canvas/` | Roadmap and backlog design (canvas retired on 2026-10-20) | 1.6.0 | Archived here. The canvas's last version added a board of the live roadmap page in 1.9.0; `shipped-roadmap.webp` is that image. The shipped design is `docs/roadmap.html` and the roadmap parts of `skills/glance-explainer/assets/gallery.html`. |
+| `2026-11-29-first-screen-and-system-canvas/` | Seven rows from the 29 November 2026 design assessment, today beside proposed: first screen (desktop and phone), a chapter with one level of boxes, one state mark with chips, buttons and tints, stat tiles and the runbook checklist, the ballot with a docked bar, and the Reading tools panel with a one-key-shortcuts switch | 2.5.0 | Archived here: the seven proposed boards, their `today/` screenshots of 2.4.1, and the index entries. All seven shipped; the rows left the Exploratory designs page. |
 
 Two other canvases are recorded but not kept here, because their artboards hold private project content:
 
@@ -24,6 +25,7 @@ After every release that changes how pages look:
 
 1. Run `py -3 tools/current-designs.py <out dir>`. It renders `current-<kind>.webp` for all 21 kinds from the examples in this repository.
 2. Upload the images to the canvas, point each `Current-<kind>.dc.html` board at its new image, and rename the page to the new release.
+3. Run `py -3 tools/site-images.py`. It remakes the pictures the public site and the README show (`docs/images/`): the hero, the playbook and ballot screenshots, and the 21 example thumbnails.
 
 ## Rule
 
