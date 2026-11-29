@@ -41,7 +41,7 @@
   --go: #14784f;   --go-tint: #dff3ea;      /* done, safe, yes */
   --wait: #9c5d00; --wait-tint: #fdf0d8;    /* in progress, caution, needs a check */
   --stop: #c43a4b; --stop-tint: #fbe3e6;    /* blocked, risk, no */
-  --decide: #6d4ed8; --decide-tint: #ece6fb;/* the reader must choose */
+  --decide: #8b3dc9; --decide-tint: #f1e6fa;/* the reader must choose */
   --memory: #fff4c2; --memory-line: #e3c45a;/* "remember this", offloaded working memory */
   /* text that sits on a meaning fill: white on the light fills, page-dark on the dark fills, 4.5:1 or better */
   --on-here: #ffffff; --on-go: #ffffff; --on-wait: #ffffff; --on-stop: #ffffff; --on-decide: #ffffff; --on-soft: #ffffff;
@@ -68,23 +68,23 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #0e151c; --card: #161f29; --well: #1d2833; --line: #2a3642; --line-strong: #3d4b5a; --control-line: #728193;
+    --paper: #0e151c; --card: #1a2531; --well: #222f3c; --line: #303d4a; --line-strong: #3d4b5a; --control-line: #728193;
     --ink: #e8eef4; --ink-soft: #a9b6c3; --ink-faint: #7d8b99;
     --here: #7ea2ff; --here-tint: #1c2a4a;
-    --go: #4ccf93; --go-tint: #123326; --wait: #f0b455; --wait-tint: #3a2a0f;
-    --stop: #ff7a8a; --stop-tint: #3f1b22; --decide: #b39cff; --decide-tint: #2a2148;
-    --memory: #3a3315; --memory-line: #c9ad4a;
+    --go: #4ccf93; --go-tint: #123326; --wait: #ff9d4a; --wait-tint: #3d2410;
+    --stop: #ff7a8a; --stop-tint: #3f1b22; --decide: #d19cff; --decide-tint: #2f1f47;
+    --memory: #33340f; --memory-line: #d6d04a;
     --on-here: #0e151c; --on-go: #0e151c; --on-wait: #0e151c; --on-stop: #0e151c; --on-decide: #0e151c; --on-soft: #0e151c;
     --shadow-float: 0 10px 30px rgba(0, 0, 0, .5);
   }
 }
 :root[data-theme="dark"] {
-  --paper: #0e151c; --card: #161f29; --well: #1d2833; --line: #2a3642; --line-strong: #3d4b5a; --control-line: #728193;
+  --paper: #0e151c; --card: #1a2531; --well: #222f3c; --line: #303d4a; --line-strong: #3d4b5a; --control-line: #728193;
   --ink: #e8eef4; --ink-soft: #a9b6c3; --ink-faint: #7d8b99;
   --here: #7ea2ff; --here-tint: #1c2a4a;
-  --go: #4ccf93; --go-tint: #123326; --wait: #f0b455; --wait-tint: #3a2a0f;
-  --stop: #ff7a8a; --stop-tint: #3f1b22; --decide: #b39cff; --decide-tint: #2a2148;
-  --memory: #3a3315; --memory-line: #c9ad4a;
+  --go: #4ccf93; --go-tint: #123326; --wait: #ff9d4a; --wait-tint: #3d2410;
+  --stop: #ff7a8a; --stop-tint: #3f1b22; --decide: #d19cff; --decide-tint: #2f1f47;
+  --memory: #33340f; --memory-line: #d6d04a;
   --on-here: #0e151c; --on-go: #0e151c; --on-wait: #0e151c; --on-stop: #0e151c; --on-decide: #0e151c; --on-soft: #0e151c;
   --shadow-float: 0 10px 30px rgba(0, 0, 0, .5);
 }
@@ -175,6 +175,31 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
   --ico-moon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 14.1A8.5 8.5 0 1 1 9.9 3.5a6.6 6.6 0 0 0 10.6 10.6z'/%3E%3C/svg%3E");
   --ico-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/%3E%3C/svg%3E");
 }
+/* State marks: one drawn set for every component (2.5.0). Each is a disc with its sign cut out, painted through a mask with the state's colour,
+   so it looks the same on every computer. Use it as an element (<span class="mark go" aria-hidden="true"></span>) or paint a ::before with the
+   same two declarations. A state mark stands beside a word; the word carries the meaning for a screen reader. */
+:root {
+  --mark-go: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cmask id='m'%3E%3Crect width='18' height='18' fill='%23fff'/%3E%3Cpath d='M5 9.4l2.6 2.6L13 6.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/mask%3E%3Ccircle cx='9' cy='9' r='9' mask='url(%23m)'/%3E%3C/svg%3E");
+  --mark-wait: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cmask id='m'%3E%3Crect width='18' height='18' fill='%23fff'/%3E%3Cpath d='M9 4.6v5.2' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='9' cy='13.2' r='1.2'/%3E%3C/mask%3E%3Ccircle cx='9' cy='9' r='9' mask='url(%23m)'/%3E%3C/svg%3E");
+  --mark-stop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cmask id='m'%3E%3Crect width='18' height='18' fill='%23fff'/%3E%3Cpath d='M6 6l6 6M12 6l-6 6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/mask%3E%3Ccircle cx='9' cy='9' r='9' mask='url(%23m)'/%3E%3C/svg%3E");
+  --mark-decide: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cmask id='m'%3E%3Crect width='18' height='18' fill='%23fff'/%3E%3Cpath d='M6.7 7.1a2.3 2.3 0 1 1 3.4 2c-.7.4-1.1.8-1.1 1.6' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='9' cy='13.4' r='1.1'/%3E%3C/mask%3E%3Ccircle cx='9' cy='9' r='9' mask='url(%23m)'/%3E%3C/svg%3E");
+  --mark-here: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cmask id='m'%3E%3Crect width='18' height='18' fill='%23fff'/%3E%3Ccircle cx='9' cy='9' r='3.4'/%3E%3C/mask%3E%3Ccircle cx='9' cy='9' r='9' mask='url(%23m)'/%3E%3C/svg%3E");
+  --mark-plan: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='8' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
+  --ico-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M9 1.6l2.3 4.7 5.1.7-3.7 3.6.9 5.1L9 13.3l-4.6 2.4.9-5.1L1.6 7l5.1-.7z'/%3E%3C/svg%3E");
+  --ico-next: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9h12M10.5 4.5L15 9l-4.5 4.5'/%3E%3C/svg%3E");
+  --ico-go-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3v12M4.5 10.5L9 15l4.5-4.5'/%3E%3C/svg%3E");
+}
+.mark { display: inline-block; flex: none; width: 1.1em; height: 1.1em; vertical-align: -.18em; background: var(--ink-faint); -webkit-mask: var(--mark-plan) center / contain no-repeat; mask: var(--mark-plan) center / contain no-repeat; }
+.mark.go { background: var(--go); -webkit-mask-image: var(--mark-go); mask-image: var(--mark-go); }
+.mark.wait { background: var(--wait); -webkit-mask-image: var(--mark-wait); mask-image: var(--mark-wait); }
+.mark.stop { background: var(--stop); -webkit-mask-image: var(--mark-stop); mask-image: var(--mark-stop); }
+.mark.decide { background: var(--decide); -webkit-mask-image: var(--mark-decide); mask-image: var(--mark-decide); }
+.mark.here { background: var(--here); -webkit-mask-image: var(--mark-here); mask-image: var(--mark-here); }
+/* Buttons: two shapes (2.5.0). .btn is the quiet one, used for every control; .btn.primary is the one action a screen asks for. */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: 0 .9rem; border: 1.5px solid var(--control-line); border-radius: var(--r-comp); background: var(--card); color: var(--ink); font: 500 var(--size-xs)/1.2 var(--font-head); text-decoration: none; cursor: pointer; }
+.btn:hover { border-color: var(--ink-soft); }
+.btn.primary { min-height: 48px; padding: 0 1.25rem; border-color: var(--here); background: var(--here); color: var(--on-here); font-weight: 600; font-size: var(--size-s); }
+.btn.primary:hover { filter: brightness(1.08); }
 .progress { position: fixed; inset: 0 0 auto 0; height: 4px; background: var(--here); transform: scaleX(0); transform-origin: left; z-index: 60; }
 .page { width: min(100% - 2rem, var(--wide)); margin: 0 auto; padding: 1.5rem 0 6rem; }
 @media (min-width: 1100px) {
@@ -1495,7 +1520,7 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
     --paper: #ffffff; --card: #ffffff; --well: #e8edf2; --line: #d3dce4; --line-strong: #aebbc8; --control-line: #6f7f90;
     --ink: #16222e; --ink-soft: #4a5a6a; --ink-faint: #5f6f7f;
     --here: #2457d6; --here-tint: #e3ebfb; --go: #14784f; --go-tint: #dff3ea; --wait: #9c5d00; --wait-tint: #fdf0d8;
-    --stop: #c43a4b; --stop-tint: #fbe3e6; --decide: #6d4ed8; --decide-tint: #ece6fb; --memory: #fff4c2; --memory-line: #e3c45a;
+    --stop: #c43a4b; --stop-tint: #fbe3e6; --decide: #8b3dc9; --decide-tint: #f1e6fa; --memory: #fff4c2; --memory-line: #e3c45a;
     --on-here: #ffffff; --on-go: #ffffff; --on-wait: #ffffff; --on-stop: #ffffff; --on-decide: #ffffff; --on-soft: #ffffff;
   }
   /* the tints that carry a meaning (keep, remember, a state, a recommendation, a warning) print with their colour even when "Background graphics" is off */
