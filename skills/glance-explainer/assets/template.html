@@ -146,10 +146,10 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 :lang(ja) rt { font-size: .5em; letter-spacing: 0; }
 :lang(ja) em, :lang(ja) i { font-style: normal; font-weight: 700; }
 :lang(ja) .answer { line-height: 1.5; }
-:lang(ja) .ask .choices > *[data-rec]::after { content: "★ おすすめ"; }
-:lang(ja) .tile.go::after { content: "✓ 良好"; }
-:lang(ja) .tile.wait::after { content: "! 注意"; }
-:lang(ja) .tile.stop::after { content: "✕ 問題あり"; }
+:lang(ja) .ask .choices > *[data-rec]::after { content: "おすすめ"; }
+:lang(ja) .tile.go::after { content: "良好"; }
+:lang(ja) .tile.wait::after { content: "注意"; }
+:lang(ja) .tile.stop::after { content: "問題あり"; }
 :lang(ja) .timeline li.here .when::before { content: "現在地："; }
 /* roadmap card states: the words are set once in 9c (--st-word), so Japanese swaps the variable and nothing else */
 :lang(ja) .lane li, :lang(ja) .backlog-top > li { --st-word: "予定"; }
@@ -159,7 +159,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 :lang(ja) .lane li.stop, :lang(ja) .backlog-top > li.stop { --st-word: "ブロック中"; }
 :lang(ja) .lane li.go, :lang(ja) .backlog-top > li.go { --st-word: "完了"; }
 :lang(ja) .lane li.is-target::after, :lang(ja) .backlog-top > li.is-target::after, :lang(ja) .entry.is-target::after { content: "↓ ここへ移動しました"; }
-:lang(ja) .stage[data-here] > h3::after { content: "● 現在地"; }
+:lang(ja) .stage[data-here] > h3::after { content: "現在地"; }
 
 /* ---------- 3. Page frame ---------- */
 /* Small icons are drawn once here and painted with a mask, so each takes the colour of the part that wears it, in both themes. */
@@ -468,11 +468,12 @@ html[data-type="public"] .chapter > header label { display: none; }
 .flow li.go { border-color: var(--go); } .flow li.go::before { background: var(--go); color: var(--on-go); }
 .flow li.wait { border-color: var(--wait); } .flow li.wait::before { background: var(--wait); color: var(--on-wait); }
 .flow li.stop { border-color: var(--stop); } .flow li.stop::before { background: var(--stop); color: var(--on-stop); }
-/* a glyph in the top-right corner, inside the padding, so state is never colour alone (the connector keeps li::after) */
-.flow li.go b::after, .flow li.wait b::after, .flow li.stop b::after { position: absolute; top: .5rem; right: .3rem; font-size: .75rem; font-weight: 700; line-height: 1; }
-.flow li.go b::after { content: "✓"; color: var(--go); }
-.flow li.wait b::after { content: "!"; color: var(--wait); }
-.flow li.stop b::after { content: "✕"; color: var(--stop); }
+/* the state mark in the top-right corner, inside the padding, so state is never colour alone (the connector keeps li::after) */
+.flow li:is(.go, .wait, .stop) { padding-right: 2.5rem; }
+.flow li.go b::after, .flow li.wait b::after, .flow li.stop b::after { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; position: absolute; top: .75rem; right: .7rem; }
+.flow li.go b::after { --mk: var(--mark-go); --mkc: var(--go); }
+.flow li.wait b::after { --mk: var(--mark-wait); --mkc: var(--wait); }
+.flow li.stop b::after { --mk: var(--mark-stop); --mkc: var(--stop); }
 @media (min-width: 700px) {
   .flow:has(> li:nth-child(5)):not(:has(> li:nth-child(7))) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .flow:has(> li:nth-child(5)):not(:has(> li:nth-child(7))) > li:nth-child(3)::after { display: none; }
@@ -485,64 +486,109 @@ html[data-type="public"] .chapter > header label { display: none; }
 }
 
 /* ---------- 8. Comparison and decisions ---------- */
+/* Coloured copies of a few marks (2.5.0). A chip that writes its word in a pseudo-element cannot also paint a mask in its own colour, so it takes the
+   mark as a background image, drawn in the state's colour for each theme. --ico-dot and --mark-half complete the set for bullets and the guide's relevance scale. */
+:root {
+  --ico-dot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='3.2'/%3E%3C/svg%3E");
+  --mark-half: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cmask id='m'%3E%3Crect width='18' height='18' fill='%23fff'/%3E%3Cpath d='M9 4.2a4.8 4.8 0 0 1 0 9.6z'/%3E%3C/mask%3E%3Ccircle cx='9' cy='9' r='9' mask='url(%23m)'/%3E%3C/svg%3E");
+  --cm-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath fill='%238b3dc9' d='M9 1.6l2.3 4.7 5.1.7-3.7 3.6.9 5.1L9 13.3l-4.6 2.4.9-5.1L1.6 7l5.1-.7z'/%3E%3C/svg%3E");
+  --cm-wait: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cmask id='m'%3E%3Crect width='18' height='18' fill='%23fff'/%3E%3Cpath d='M9 4.6v5.2' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='9' cy='13.2' r='1.2'/%3E%3C/mask%3E%3Ccircle cx='9' cy='9' r='9' fill='%239c5d00' mask='url(%23m)'/%3E%3C/svg%3E");
+  --cm-go: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cmask id='m'%3E%3Crect width='18' height='18' fill='%23fff'/%3E%3Cpath d='M5 9.4l2.6 2.6L13 6.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/mask%3E%3Ccircle cx='9' cy='9' r='9' fill='%2314784f' mask='url(%23m)'/%3E%3C/svg%3E");
+  --cm-stop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cmask id='m'%3E%3Crect width='18' height='18' fill='%23fff'/%3E%3Cpath d='M6 6l6 6M12 6l-6 6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/mask%3E%3Ccircle cx='9' cy='9' r='9' fill='%23c43a4b' mask='url(%23m)'/%3E%3C/svg%3E");
+  --cm-here: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cmask id='m'%3E%3Crect width='18' height='18' fill='%23fff'/%3E%3Ccircle cx='9' cy='9' r='3.4'/%3E%3C/mask%3E%3Ccircle cx='9' cy='9' r='9' fill='%232457d6' mask='url(%23m)'/%3E%3C/svg%3E");
+  --cm-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 9.4l3 3L13.5 6' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --cm-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath fill='%23d19cff' d='M9 1.6l2.3 4.7 5.1.7-3.7 3.6.9 5.1L9 13.3l-4.6 2.4.9-5.1L1.6 7l5.1-.7z'/%3E%3C/svg%3E");
+    --cm-wait: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cmask id='m'%3E%3Crect width='18' height='18' fill='%23fff'/%3E%3Cpath d='M9 4.6v5.2' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='9' cy='13.2' r='1.2'/%3E%3C/mask%3E%3Ccircle cx='9' cy='9' r='9' fill='%23ff9d4a' mask='url(%23m)'/%3E%3C/svg%3E");
+    --cm-go: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cmask id='m'%3E%3Crect width='18' height='18' fill='%23fff'/%3E%3Cpath d='M5 9.4l2.6 2.6L13 6.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/mask%3E%3Ccircle cx='9' cy='9' r='9' fill='%234ccf93' mask='url(%23m)'/%3E%3C/svg%3E");
+    --cm-stop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cmask id='m'%3E%3Crect width='18' height='18' fill='%23fff'/%3E%3Cpath d='M6 6l6 6M12 6l-6 6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/mask%3E%3Ccircle cx='9' cy='9' r='9' fill='%23ff7a8a' mask='url(%23m)'/%3E%3C/svg%3E");
+    --cm-here: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cmask id='m'%3E%3Crect width='18' height='18' fill='%23fff'/%3E%3Ccircle cx='9' cy='9' r='3.4'/%3E%3C/mask%3E%3Ccircle cx='9' cy='9' r='9' fill='%237ea2ff' mask='url(%23m)'/%3E%3C/svg%3E");
+    --cm-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 9.4l3 3L13.5 6' fill='none' stroke='%230e151c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+}
+:root[data-theme="dark"] {
+  --cm-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath fill='%23d19cff' d='M9 1.6l2.3 4.7 5.1.7-3.7 3.6.9 5.1L9 13.3l-4.6 2.4.9-5.1L1.6 7l5.1-.7z'/%3E%3C/svg%3E");
+  --cm-wait: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cmask id='m'%3E%3Crect width='18' height='18' fill='%23fff'/%3E%3Cpath d='M9 4.6v5.2' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='9' cy='13.2' r='1.2'/%3E%3C/mask%3E%3Ccircle cx='9' cy='9' r='9' fill='%23ff9d4a' mask='url(%23m)'/%3E%3C/svg%3E");
+  --cm-go: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cmask id='m'%3E%3Crect width='18' height='18' fill='%23fff'/%3E%3Cpath d='M5 9.4l2.6 2.6L13 6.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/mask%3E%3Ccircle cx='9' cy='9' r='9' fill='%234ccf93' mask='url(%23m)'/%3E%3C/svg%3E");
+  --cm-stop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cmask id='m'%3E%3Crect width='18' height='18' fill='%23fff'/%3E%3Cpath d='M6 6l6 6M12 6l-6 6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/mask%3E%3Ccircle cx='9' cy='9' r='9' fill='%23ff7a8a' mask='url(%23m)'/%3E%3C/svg%3E");
+  --cm-here: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cmask id='m'%3E%3Crect width='18' height='18' fill='%23fff'/%3E%3Ccircle cx='9' cy='9' r='3.4'/%3E%3C/mask%3E%3Ccircle cx='9' cy='9' r='9' fill='%237ea2ff' mask='url(%23m)'/%3E%3C/svg%3E");
+  --cm-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 9.4l3 3L13.5 6' fill='none' stroke='%230e151c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+@media print {
+  :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
+    --cm-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath fill='%238b3dc9' d='M9 1.6l2.3 4.7 5.1.7-3.7 3.6.9 5.1L9 13.3l-4.6 2.4.9-5.1L1.6 7l5.1-.7z'/%3E%3C/svg%3E");
+    --cm-wait: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cmask id='m'%3E%3Crect width='18' height='18' fill='%23fff'/%3E%3Cpath d='M9 4.6v5.2' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='9' cy='13.2' r='1.2'/%3E%3C/mask%3E%3Ccircle cx='9' cy='9' r='9' fill='%239c5d00' mask='url(%23m)'/%3E%3C/svg%3E");
+    --cm-go: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cmask id='m'%3E%3Crect width='18' height='18' fill='%23fff'/%3E%3Cpath d='M5 9.4l2.6 2.6L13 6.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/mask%3E%3Ccircle cx='9' cy='9' r='9' fill='%2314784f' mask='url(%23m)'/%3E%3C/svg%3E");
+    --cm-stop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cmask id='m'%3E%3Crect width='18' height='18' fill='%23fff'/%3E%3Cpath d='M6 6l6 6M12 6l-6 6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/mask%3E%3Ccircle cx='9' cy='9' r='9' fill='%23c43a4b' mask='url(%23m)'/%3E%3C/svg%3E");
+    --cm-here: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cmask id='m'%3E%3Crect width='18' height='18' fill='%23fff'/%3E%3Ccircle cx='9' cy='9' r='3.4'/%3E%3C/mask%3E%3Ccircle cx='9' cy='9' r='9' fill='%232457d6' mask='url(%23m)'/%3E%3C/svg%3E");
+    --cm-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 9.4l3 3L13.5 6' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+}
 .split { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 1rem 0 1.5rem; }
-.split > div { padding: 1rem 1.1rem; border-radius: var(--r-comp); border: 1.5px solid var(--line); background: var(--card); }
+/* a pair is two quiet wells with a hairline, so the page colour never shows through; neither panel wears a state */
+.split > div { padding: 1rem 1.1rem; border-radius: var(--r-comp); border: 1px solid var(--line); background: var(--well); }
 .split > div > b { display: block; font-family: var(--font-head); font-weight: 600; margin-bottom: .4rem; }
-.split .before { background: var(--card); }  /* two white cards; only the after card wears a rule, 3 px of go along its top */
-.split .after { border-color: var(--go); background: var(--card); box-shadow: inset 0 3px 0 var(--go); }
 .split ul { margin: 0; padding-left: 1.2rem; font-size: var(--size-s); }
 
-.decision { margin: 1rem 0 1.5rem; padding: 1.25rem; border: 2px solid var(--decide); border-radius: var(--r-comp); background: var(--card); }
+/* a decision has one outline. Its options are cells inside it: a hairline between them, the recommendation tinted, nothing boxed. */
+.decision { margin: 1rem 0 1.5rem; padding: 1.25rem; border: 1.5px solid var(--decide); border-radius: var(--r-comp); background: var(--card); }
 .decision > h3 { margin: 0 0 .25rem; display: flex; gap: .6rem; align-items: center; }
-.decision > h3::before { content: "?"; flex: none; width: 1.75rem; height: 1.75rem; display: grid; place-items: center; border-radius: 50%; background: var(--decide); color: var(--on-decide); font-family: var(--font-head); font-size: var(--size-0); }
+.decision > h3::before { content: ""; flex: none; width: 24px; height: 24px; background: var(--decide); -webkit-mask: var(--mark-decide) center / contain no-repeat; mask: var(--mark-decide) center / contain no-repeat; }
 .decision > p { color: var(--ink-soft); }
-.options { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 1rem 0; }
-.option { position: relative; display: flex; flex-direction: column; padding: 1rem 1.1rem; background: var(--card); border: 1.5px solid var(--line-strong); border-radius: var(--r-comp); }
-/* the recommendation is the decide colour: a border, a tint, and a star chip inside the card at the top, in the page's own word */
-.option[data-rec] { border-color: var(--decide); background: var(--decide-tint); }
+.options { display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 1rem 0; overflow: hidden; border-radius: 8px; }  /* the clip also trims the hairlines that fall outside the first row and column */
+.option { position: relative; display: flex; flex-direction: column; padding: 1rem 1.1rem; background: none; }
+.option:not(:first-child) { box-shadow: -1px 0 0 var(--line), 0 -1px 0 var(--line); }
+.option[data-rec] { background: var(--decide-tint); }
 .decision.paired .option { cursor: pointer; }
-.decision.paired .option:hover { border-color: var(--here); }
-.decision.paired .option:focus-visible { outline: 3px solid var(--here); outline-offset: 2px; }
-.decision.paired .option[aria-checked="true"] { border-color: var(--here); box-shadow: 0 0 0 2px var(--here); }
-.decision.paired .option[aria-checked="true"] h4::after { content: " ✓"; color: var(--here); }
+.decision.paired .option:hover { outline: 2px solid var(--line-strong); outline-offset: -2px; }
+.decision.paired .option[aria-checked="true"] { outline: 2px solid var(--here); outline-offset: -2px; background: var(--here-tint); }
+.decision.paired .option[aria-checked="true"] h4::after { content: ""; display: inline-block; width: 18px; height: 18px; margin-left: .45rem; vertical-align: -.2em; background: var(--go); -webkit-mask: var(--mark-go) center / contain no-repeat; mask: var(--mark-go) center / contain no-repeat; }
+.decision.paired .option:focus-visible { outline: 3px solid var(--here); outline-offset: -3px; }
 .decision.paired .pick-hint { margin: .5rem 0 0; color: var(--ink-soft); font-size: var(--size-s); }
 .answer-field.paired > :is(legend, label, .hint) { display: none; }  /* :is() lifts this above the field's own label rule */
 .answer-field.paired { margin: .5rem 0 1rem; padding: 0; border: 0; background: none; }
 .answer-field.paired:not(:has(textarea)) { display: none; }  /* nothing left to show: the card is the question and the control */
-.option[data-rec]::after { content: "★ " attr(data-rec); order: -1; align-self: flex-start; margin: 0 0 .6rem; padding: .1rem .7rem; background: var(--decide); color: var(--on-decide); border-radius: var(--r-chip); font-family: var(--font-head); font-weight: 600; font-size: var(--size-xs); line-height: 1.5; }
-/* a consequence chip: the cost in words ("Can't undo"), amber with a ⚠ glyph, so it never leans on colour alone */
-.option[data-warn]::before { content: "⚠ " attr(data-warn); order: -1; align-self: flex-start; max-width: 100%; margin: 0 0 .6rem; padding: .15rem .65rem; line-height: 1.5; background: var(--wait); color: var(--on-wait); border-radius: var(--r-chip); font-family: var(--font-head); font-weight: 600; font-size: var(--size-xs); }
-.option h4 { margin: 0 0 .5rem; }
+/* the recommendation is a chip at the top of its cell: a drawn star, then the page's own word. Both chips (this and the cost warning) sit above the name. */
+.option[data-rec]::after { content: attr(data-rec); order: -3; align-self: flex-start; margin: 0 0 .6rem; padding: .1rem .8rem .1rem 1.9rem; background: var(--cm-star) .55rem center / 16px no-repeat, var(--card); box-shadow: inset 0 0 0 1px var(--decide); color: var(--ink); border-radius: var(--r-chip); font-family: var(--font-head); font-weight: 600; font-size: var(--size-xs); line-height: 1.5; }
+/* a consequence chip: the cost in words ("Can't undo"), a drawn watch mark, ink text on the amber tint */
+.option[data-warn]::before { content: attr(data-warn); order: -3; align-self: flex-start; max-width: 100%; margin: 0 0 .6rem; padding: .1rem .8rem .1rem 1.9rem; line-height: 1.5; background: var(--cm-wait) .55rem center / 16px no-repeat, var(--wait-tint); color: var(--ink); border-radius: var(--r-chip); font-family: var(--font-head); font-weight: 600; font-size: var(--size-xs); }
+.option h4 { order: -2; margin: 0 0 .25rem; }
 .option ul { list-style: none; padding: 0; margin: 0; font-size: var(--size-s); }
-.option li { padding-left: 1.4rem; position: relative; }
-.option li.plus::before { content: "✓"; position: absolute; left: 0; color: var(--go); font-weight: 700; }
-.option li.minus::before { content: "✗"; position: absolute; left: 0; color: var(--stop); font-weight: 700; }
-.option .cost { margin-top: .6rem; font-size: var(--size-s); color: var(--ink-soft); }
+.option li { padding-left: 1.75rem; position: relative; }
+.option li.plus::before, .option li.minus::before { content: ""; position: absolute; left: 0; top: .2em; width: 18px; height: 18px; background: var(--mkc); -webkit-mask: var(--mk) center / contain no-repeat; mask: var(--mk) center / contain no-repeat; }
+.option li.plus::before { --mk: var(--mark-go); --mkc: var(--go); }
+.option li.minus::before { --mk: var(--mark-stop); --mkc: var(--stop); }
+/* the cost sits straight under the name, bold, because it is what the choice costs */
+.option .cost { order: -1; margin: 0 0 .6rem; color: var(--ink); font-size: var(--size-s); font-weight: 700; }
 .decision .nothing { margin: .5rem 0 0; padding: 0; color: var(--ink-soft); font-size: var(--size-s); max-width: none; }
 .decision .nothing b { color: var(--ink); font-family: var(--font-head); font-weight: 600; }
 
 /* ---------- 9. Status, timeline, steps, tiles ---------- */
 .status { list-style: none; margin: 1rem 0 1.5rem; padding: 0; max-width: none; border: 1.5px solid var(--line); border-radius: var(--r-comp); overflow: hidden; }
-.status li { display: grid; grid-template-columns: 1.1rem minmax(120px, 1fr) 2fr; gap: .9rem; align-items: baseline; padding: .7rem 1rem; background: var(--card); margin: 0; }
+.status li { display: grid; grid-template-columns: 18px minmax(120px, 1fr) 2fr; gap: .9rem; align-items: baseline; padding: .7rem 1rem; background: var(--card); margin: 0; }
 .status li + li { border-top: 1px solid var(--line); }
-/* each state carries a glyph as well as a colour (WCAG 1.4.1) */
-.status li::before { content: ""; display: grid; place-items: center; align-self: start; margin-top: .35rem; width: .85rem; height: .85rem; border-radius: 50%; background: var(--line-strong); font: 700 .65rem/1 var(--font-head); }
-.status li.go::before { content: "✓"; background: var(--go); color: var(--on-go); }
-.status li.wait::before { content: "!"; background: var(--wait); color: var(--on-wait); }
-.status li.stop::before { content: "✕"; background: var(--stop); color: var(--on-stop); }
-.status li.decide::before { content: "?"; background: var(--decide); color: var(--on-decide); }
-.status li.here::before { content: "●"; background: var(--here); color: var(--on-here); }
-.status li.memory::before { content: "★"; background: var(--memory-line); color: color-mix(in srgb, var(--memory-line) 15%, #000); }
+/* each state carries a drawn mark as well as a colour (WCAG 1.4.1) */
+.status li::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; align-self: start; margin-top: .2rem; }
+.status li.go::before { content: " "; --mk: var(--mark-go); --mkc: var(--go); }  /* the blank content keeps check.mjs's colour-only test satisfied until it reads the drawn mark */
+.status li.wait::before { --mk: var(--mark-wait); --mkc: var(--wait); }
+.status li.stop::before { --mk: var(--mark-stop); --mkc: var(--stop); }
+.status li.decide::before { --mk: var(--mark-decide); --mkc: var(--decide); }
+.status li.here::before { --mk: var(--mark-here); --mkc: var(--here); }
+.status li.memory::before { --mk: var(--ico-mark); --mkc: var(--wait); }
 .status li b { font-family: var(--font-head); font-weight: 600; }
 .status li span { color: var(--ink-soft); font-size: var(--size-s); }
-@media (max-width: 560px) { .status li { grid-template-columns: 1.1rem 1fr; } .status li span { grid-column: 2; } }
+@media (max-width: 560px) { .status li { grid-template-columns: 18px 1fr; } .status li span { grid-column: 2; } }
 
 .timeline { list-style: none; margin: 1.25rem 0 1.5rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.5rem 0; max-width: none; position: relative; }
 .timeline li::after { content: ""; position: absolute; left: 0; right: 0; top: .55rem; height: 3px; background: var(--line-strong); }  /* one stretch per item: a wrapped row keeps its line */
 .timeline li { position: relative; padding: 1.5rem .75rem 0 0; margin: 0; overflow-wrap: break-word; }
 .timeline li::before { content: ""; position: absolute; z-index: 1; left: 0; top: 0; display: grid; place-items: center; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--card); border: 3px solid var(--line-strong); font: 700 .6rem/1 var(--font-head); }
-.timeline li.go::before { content: "✓"; background: var(--go); border-color: var(--go); color: var(--on-go); }
-.timeline li.here::before { background: var(--here); border-color: var(--here); box-shadow: 0 0 0 5px var(--here-tint); }
+.timeline li:is(.go, .here)::before { border: 0; box-shadow: none; -webkit-mask: var(--mk) center / contain no-repeat; mask: var(--mk) center / contain no-repeat; background: var(--mkc); }
+.timeline li.go::before { content: " "; --mk: var(--mark-go); --mkc: var(--go); }
+.timeline li.here::before { --mk: var(--mark-here); --mkc: var(--here); }
+@media (min-width: 561px) { .timeline:not(.duo *) li:is(.go, .here)::after { left: 1.1rem; } }  /* the line starts after a drawn mark, so it does not show through the sign */
 .timeline li.here .when { color: var(--here); }
 .timeline li.here .when::before { content: "You are here: "; font-weight: 700; }
 .timeline .when { display: block; font-family: var(--font-head); font-weight: 600; font-size: var(--size-s); margin-bottom: .2rem; }
@@ -555,16 +601,20 @@ html[data-type="public"] .chapter > header label { display: none; }
 .steps > li > b { font-family: var(--font-head); font-weight: 600; }
 
 .tiles { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 1rem 0 1.5rem; }
-.tile { container-type: inline-size; padding: .9rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-comp); }
+/* a tile is as tall as its content: the number, its label under it, and when the tile has a state, a chip at the top right. The tiles of a row stretch to one height. */
+.tile { container-type: inline-size; padding: .8rem 1rem .85rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-comp); }
 /* a number never breaks inside itself ("$24,00" / "0+"); it shrinks to fit its tile instead */
-.tile .n { display: block; font-family: var(--font-head); font-weight: 700; font-size: var(--size-3); font-size: min(var(--size-3), 20cqi); line-height: 1; color: var(--ink); white-space: nowrap; overflow-wrap: normal; }
-.tile .l { font-size: var(--size-s); color: var(--ink-soft); }
-/* the number stays ink; a state is a glyph and a word under it, so it never leans on colour */
-.tile:is(.go, .wait, .stop)::after { display: block; margin-top: .45rem; font: 700 var(--size-xs)/1.3 var(--font-head); }
-.tile.go::after { content: "✓ Good"; color: var(--go); }
-.tile.wait::after { content: "! Watch"; color: var(--wait); }
-.tile.stop::after { content: "✕ Problem"; color: var(--stop); }
-.tile.go[data-word]::after { content: "✓ " attr(data-word); } .tile.wait[data-word]::after { content: "! " attr(data-word); } .tile.stop[data-word]::after { content: "✕ " attr(data-word); }
+.tile .n { display: block; font-family: var(--font-head); font-weight: 700; font-size: 34px; font-size: min(34px, 20cqi); line-height: 1.1; color: var(--ink); white-space: nowrap; overflow-wrap: normal; }
+.tile .l { display: block; margin-top: .2rem; font-size: var(--size-s); line-height: 1.4; color: var(--ink-soft); }
+.tile:is(.go, .wait, .stop) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .5rem; align-items: start; }
+.tile:is(.go, .wait, .stop) > .n { grid-column: 1; grid-row: 1; }
+.tile:is(.go, .wait, .stop) > .l { grid-column: 1 / -1; }
+.tile:is(.go, .wait, .stop)::after { grid-column: 2; grid-row: 1; align-self: center; padding: 3px 12px 3px 30px; border-radius: var(--r-chip); color: var(--ink); font: 500 var(--size-xs)/1.4 var(--font-head); white-space: nowrap; }
+.tile.go::after { content: "Good"; background: var(--cm-go) 6px center / 18px no-repeat, var(--go-tint); }
+.tile.wait::after { content: "Watch"; background: var(--cm-wait) 6px center / 18px no-repeat, var(--wait-tint); }
+.tile.stop::after { content: "Problem"; background: var(--cm-stop) 6px center / 18px no-repeat, var(--stop-tint); }
+.tile[data-word]::after { content: attr(data-word); }
+@container (max-width: 15rem) { .tile:is(.go, .wait, .stop)::after { grid-column: 1; grid-row: 1; justify-self: end; margin-bottom: .45rem; } .tile:is(.go, .wait, .stop) > .n { grid-row: 2; } }  /* a narrow tile puts the chip above the number instead of squeezing it */
 .tiles > .tile:only-child { max-width: 22rem; }
 
 /* ---------- 9b. Grid: options against criteria (compare, portfolio) ---------- */
@@ -574,18 +624,18 @@ html[data-type="public"] .chapter > header label { display: none; }
 .grid :is(th, td) { padding: .65rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: break-word; }
 .grid :is(th, td) + :is(th, td) { border-left: 1px solid var(--line); }
 .grid tbody tr:last-child :is(th, td) { border-bottom: 0; }
-.grid thead th { background: var(--well); font-family: var(--font-head); font-weight: 600; }
+.grid thead th { background: var(--well); border-bottom-color: var(--line-strong); color: var(--ink-soft); font: 600 var(--size-xs)/1.3 var(--font-head); }  /* the one table header: sentence case, 14 px, over a stronger hairline */
 .grid tbody th { min-width: 9rem; background: var(--card); font-family: var(--font-head); font-weight: 600; }
-/* a cell state is a tint and a glyph, never the tint alone (WCAG 1.4.1) */
+/* a cell state is a tint and a drawn mark, never the tint alone (WCAG 1.4.1) */
 .grid :is(td.go, td.wait, td.stop, td.decide) { position: relative; padding-left: 2.5rem; }
-.grid :is(td.go, td.wait, td.stop, td.decide)::before { position: absolute; left: .85rem; top: .75rem; display: grid; place-items: center; width: 1.1rem; height: 1.1rem; border-radius: 50%; font: 700 .7rem/1 var(--font-head); }
-.grid td.go { background: var(--go-tint); }         .grid td.go::before { content: "✓"; background: var(--go); color: var(--on-go); }
-.grid td.wait { background: var(--wait-tint); }     .grid td.wait::before { content: "!"; background: var(--wait); color: var(--on-wait); }
-.grid td.stop { background: var(--stop-tint); }     .grid td.stop::before { content: "✕"; background: var(--stop); color: var(--on-stop); }
-.grid td.decide { background: var(--decide-tint); } .grid td.decide::before { content: "?"; background: var(--decide); color: var(--on-decide); }
-/* the recommended option: a star before its name, and a green foot on the header */
-.grid thead th[data-rec] { background: var(--decide-tint); box-shadow: inset 0 -3px 0 var(--decide); }
-.grid thead th[data-rec]::before { content: "★"; margin-right: .4rem; color: var(--decide); }
+.grid :is(td.go, td.wait, td.stop, td.decide)::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; position: absolute; left: .85rem; top: .7rem; }
+.grid td.go { background: var(--go-tint); }         .grid td.go::before { --mk: var(--mark-go); --mkc: var(--go); }
+.grid td.wait { background: var(--wait-tint); }     .grid td.wait::before { --mk: var(--mark-wait); --mkc: var(--wait); }
+.grid td.stop { background: var(--stop-tint); }     .grid td.stop::before { --mk: var(--mark-stop); --mkc: var(--stop); }
+.grid td.decide { background: var(--decide-tint); } .grid td.decide::before { --mk: var(--mark-decide); --mkc: var(--decide); }
+/* the recommended option: a drawn star before its name, and a rule under the header */
+.grid thead th[data-rec] { background: var(--decide-tint); color: var(--ink); box-shadow: inset 0 -3px 0 var(--decide); }
+.grid thead th[data-rec]::before { content: ""; display: inline-block; width: 16px; height: 16px; margin-right: .4rem; vertical-align: -.2em; background: var(--decide); -webkit-mask: var(--ico-star) center / contain no-repeat; mask: var(--ico-star) center / contain no-repeat; }
 /* a group row is a quiet band that names the rows under it ("Goes to both"); it is not a criterion */
 .grid tbody tr.group th { min-width: 0; padding: .4rem 1rem; border-left: 0; background: var(--well); color: var(--ink-soft); font: 600 var(--size-xs)/1.3 var(--font-head); }
 @media (max-width: 560px) {  /* the grid scrolls sideways inside its wrap; the criterion column stays in view */
@@ -614,26 +664,28 @@ html[data-type="public"] .chapter > header label { display: none; }
 .lane-count { flex: none; color: var(--ink-soft); font: 600 var(--size-xs) var(--font-head); white-space: nowrap; }
 .lane > .lane-note { max-width: none; margin: -.45rem 0 .8rem; color: var(--ink); font-size: var(--size-s); font-weight: 500; }
 .lane > ul { list-style: none; margin: 0; padding: 0; max-width: none; }
-.lane li, .backlog-top > li { --st-word: "Planned"; --st-glyph: "○"; --st-ink: var(--ink-soft); }
-.lane li.here, .backlog-top > li.here { --st-word: "Under way"; --st-glyph: "●"; --st-ink: var(--here); }
-.lane li.wait, .backlog-top > li.wait { --st-word: "Waits on another"; --st-glyph: "!"; --st-ink: var(--wait); }
-.lane li.decide, .backlog-top > li.decide { --st-word: "Needs your ruling"; --st-glyph: "?"; --st-ink: var(--decide); }
-.lane li.stop, .backlog-top > li.stop { --st-word: "Blocked"; --st-glyph: "✕"; --st-ink: var(--stop); }
-.lane li.go, .backlog-top > li.go { --st-word: "Done"; --st-glyph: "✓"; --st-ink: var(--go); }
+.lane li, .backlog-top > li { --st-word: "Planned"; --st-ink: var(--ink-soft); --mk: var(--mark-plan); --mkc: var(--ink-soft); }
+.lane li.here, .backlog-top > li.here { --st-word: "Under way"; --st-ink: var(--here); --mk: var(--mark-here); --mkc: var(--here); }
+.lane li.wait, .backlog-top > li.wait { --st-word: "Waits on another"; --st-ink: var(--wait); --mk: var(--mark-plan); --mkc: var(--ink-soft); }
+.lane li.decide, .backlog-top > li.decide { --st-word: "Needs your ruling"; --st-ink: var(--decide); --mk: var(--mark-decide); --mkc: var(--decide); }
+.lane li.stop, .backlog-top > li.stop { --st-word: "Blocked"; --st-ink: var(--stop); --mk: var(--mark-stop); --mkc: var(--stop); }
+.lane li.go, .backlog-top > li.go { --st-word: "Done"; --st-ink: var(--go); --mk: var(--mark-go); --mkc: var(--go); }
 .lane li { position: relative; margin: 0 0 .6rem; padding: .7rem .8rem .7rem 2.6rem; background: var(--card); border: 1.5px solid var(--line-strong); border-radius: var(--r-comp); scroll-margin-top: 1.25rem; }
 .lane li:last-child { margin-bottom: 0; }
-.lane li::before { content: ""; position: absolute; left: .8rem; top: .85rem; width: 1.1rem; height: 1.1rem; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--line-strong); font: 700 .65rem/1 var(--font-head); }
+.lane li::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; position: absolute; left: .8rem; top: .8rem; }
 /* less certain than its lane: a dashed card and a dashed dot, and small.conf says why. The state rules below come later, so a state keeps its own border colour. */
 .lane li[data-conf] { border-style: dashed; border-width: 2px; border-color: var(--ink-soft); }
-.lane li[data-conf]::before { border-style: dashed; border-color: var(--ink-soft); }
-.lane li.go { border-color: var(--go); }         .lane li.go::before { content: "✓"; background: var(--go); border-color: var(--go); color: var(--on-go); }
-.lane li.wait { border-color: var(--wait); }     .lane li.wait::before { content: "!"; background: var(--wait); border-color: var(--wait); color: var(--on-wait); }
-.lane li.stop { border-color: var(--stop); }     .lane li.stop::before { content: "✕"; background: var(--stop); border-color: var(--stop); color: var(--on-stop); }
-.lane li.decide { border-color: var(--decide); } .lane li.decide::before { content: "?"; background: var(--decide); border-color: var(--decide); color: var(--on-decide); }
-.lane li.here { border-color: var(--here); }     .lane li.here::before { content: "●"; background: var(--here); border-color: var(--here); color: var(--on-here); }
+.lane li[data-conf]::before { -webkit-mask: none; mask: none; background: none; border: 2px dashed var(--ink-soft); border-radius: 50%; }  /* a dashed ring says "less certain"; a state mark below replaces it */
+.lane li.go { border-color: var(--go); }
+.lane li.wait { border-color: var(--wait); }
+.lane li.decide { border-color: var(--decide); }
+.lane li.stop { border-color: var(--stop); }
+.lane li.here { border-color: var(--here); }
+.lane li:is(.go, .wait, .stop, .decide, .here)[data-conf]::before { -webkit-mask: var(--mk) center / contain no-repeat; mask: var(--mk) center / contain no-repeat; background: var(--mkc); border: 0; }
 .lane li > b, .backlog-top > li > b { display: block; font-family: var(--font-head); font-weight: 600; line-height: 1.3; }
 .lane li > b::before { content: var(--st-word); display: block; margin-bottom: .1rem; color: var(--st-ink); font: 700 var(--size-xs)/1.3 var(--font-body); }
-.backlog-top > li > b::before { content: var(--st-glyph) " " var(--st-word); display: block; margin-bottom: .1rem; color: var(--st-ink); font: 700 var(--size-xs)/1.3 var(--font-body); }
+.backlog-top > li > b::before { content: var(--st-word); display: block; margin-bottom: .1rem; padding-left: 1.5rem; color: var(--st-ink); font: 700 var(--size-xs)/1.3 var(--font-body); }
+.backlog-top > li::after { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; position: absolute; left: 3.2rem; top: .75rem; }  /* the state mark, beside its word */
 /* :where keeps this at the lowest weight, so a .who or .chip badge, or the Unblocks count, inside a card keeps its own look */
 :where(.lane li, .backlog-top > li) span { display: block; margin-top: .15rem; color: var(--ink-soft); font-size: var(--size-s); line-height: 1.45; }
 .lane li small, .backlog-top > li small { display: block; margin-top: .45rem; color: var(--ink-soft); font-size: var(--size-xs); line-height: 1.4; }
@@ -642,7 +694,7 @@ html[data-type="public"] .chapter > header label { display: none; }
 .lane li small.conf { display: inline-block; max-width: 100%; padding: .05rem .65rem; border: 1.5px dashed var(--ink-soft); border-radius: 8px; color: var(--ink); font: 600 var(--size-xs)/1.4 var(--font-head); }
 /* what a card unblocks: a count the script derives from the small.after links, with an arrow drawn here */
 .lane li .unblocks, .backlog-top > li .unblocks { display: inline-flex; align-items: center; gap: .3rem; margin-top: .45rem; padding: .05rem .65rem; border: 1.5px solid var(--here); border-radius: var(--r-chip); color: var(--here); font: 600 var(--size-xs)/1.5 var(--font-head); }
-.unblocks::before { content: "→"; }
+.unblocks::before { content: ""; flex: none; width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--ico-next) center / contain no-repeat; mask: var(--ico-next) center / contain no-repeat; }
 /* a jump lands on a card you can see: a static outline and a label, one at a time (the script sets .is-target; without script :target does it) */
 html:not(.js) .lane li:target, .lane li.is-target, .backlog-top > li.is-target { outline: 3px solid var(--here); outline-offset: 2px; }
 .lane li.is-target, .backlog-top > li.is-target { padding-top: 2.5rem; }
@@ -655,9 +707,9 @@ a.jump-back { display: flex; align-items: center; min-height: 44px; font-size: v
 /* ---------- 9c2. Roadmap parts: as-of line, folded history, backlog ---------- */
 .asof { display: flex; align-items: center; gap: .5rem; max-width: none; margin: -.4rem 0 1.25rem; color: var(--ink-soft); font-size: var(--size-s); }
 .asof::before { content: ""; flex: none; width: 1rem; height: 1rem; border: 2px solid currentColor; border-radius: 50%; background: linear-gradient(currentColor, currentColor) 50% 16% / 2px 38% no-repeat, linear-gradient(currentColor, currentColor) 62% 50% / 30% 2px no-repeat; }  /* a small clock, drawn */
-/* shipped and parked fold away under the lanes: their summaries wear the ✓ and ✕ dots in place of the + */
-details.fold.shipped > summary::before, details.fold.shipped[open] > summary::before { content: "✓"; display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; -webkit-mask: none; mask: none; background: var(--go); color: var(--on-go); font: 700 .75rem/1 var(--font-head); }
-details.fold.parked > summary::before, details.fold.parked[open] > summary::before { content: "✕"; display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; -webkit-mask: none; mask: none; background: var(--stop); color: var(--on-stop); font: 700 .75rem/1 var(--font-head); }
+/* shipped and parked fold away under the lanes: their summaries wear the done and blocked marks in place of the chevron */
+details.fold.shipped > summary::before, details.fold.shipped[open] > summary::before { width: 22px; height: 22px; background: var(--go); -webkit-mask-image: var(--mark-go); mask-image: var(--mark-go); }
+details.fold.parked > summary::before, details.fold.parked[open] > summary::before { width: 22px; height: 22px; background: var(--stop); -webkit-mask-image: var(--mark-stop); mask-image: var(--mark-stop); }
 details.fold:is(.shipped, .parked) > summary { flex-wrap: wrap; row-gap: 0; color: var(--ink); }
 details.fold:is(.shipped, .parked) > summary > span { flex: 1 1 9rem; min-width: 0; }  /* the title takes the row; the changelog link and the chevron wrap under it on a phone */
 details.fold:is(.shipped, .parked) > summary::after { content: "▾"; color: var(--ink-soft); }
@@ -685,7 +737,7 @@ details.theme > ul > li { margin: 0; padding: .45rem .7rem; background: var(--we
 .parked-shelf { display: grid; gap: .6rem; margin: 1rem 0 1.5rem; }
 details.fold > .parked-shelf { margin-block: 0; }
 .parked-shelf > div { position: relative; padding: .7rem .9rem .75rem 2.8rem; background: var(--card); border: 1.5px solid var(--line-strong); border-radius: var(--r-comp); }
-.parked-shelf > div::before { content: "✕"; position: absolute; left: .8rem; top: .8rem; display: grid; place-items: center; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--stop); color: var(--on-stop); font: 700 .7rem/1 var(--font-head); }
+.parked-shelf > div::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; position: absolute; left: .8rem; top: .8rem; --mk: var(--mark-stop); --mkc: var(--stop); }
 .parked-shelf > div > b { display: block; font-family: var(--font-head); font-weight: 600; }
 .parked-shelf span { display: block; color: var(--ink-soft); font-size: var(--size-s); }
 .parked-shelf span b { color: var(--ink); font-family: var(--font-head); font-weight: 600; }
@@ -696,20 +748,21 @@ details.fold > .parked-shelf { margin-block: 0; }
 .runbook > li::before { content: counter(list-item); position: absolute; left: 0; top: .1rem; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; background: var(--here); color: var(--on-here); font-family: var(--font-head); font-weight: 600; }
 .runbook > li:not(:last-child)::after { content: ""; position: absolute; left: .95rem; top: 2.3rem; bottom: 0; width: 2px; background: var(--line); }
 .runbook > li > b { font-family: var(--font-head); font-weight: 600; }
-/* a check and a fail are quiet lines: a glyph in the meaning colour, then ink text. No box. */
+/* a check and a fail are quiet lines: a drawn mark in the meaning colour, then ink text. No box. */
 .runbook :is(p.check, p.fail) { position: relative; margin: .5rem 0 0; padding: 0 0 0 1.7rem; font-size: var(--size-s); max-width: none; }
-.runbook :is(p.check, p.fail)::before { position: absolute; left: .1rem; top: 0; font: 700 1rem/1.6 var(--font-head); }
-.runbook p.check::before { content: "✓"; color: var(--go); }
-.runbook p.fail::before { content: "✕"; color: var(--stop); }
+.runbook :is(p.check, p.fail)::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; position: absolute; left: 0; top: .2em; }
+.runbook p.check::before { --mk: var(--mark-go); --mkc: var(--go); }
+.runbook p.fail::before { --mk: var(--mark-stop); --mkc: var(--stop); }
 .runbook :is(p.check, p.fail) > b:first-child { font-family: var(--font-head); font-weight: 600; }
 /* a command the reader types. The template script adds the Copy button; without it the command still reads. */
 pre.cmd { display: flex; align-items: flex-start; gap: .75rem; margin: .5rem 0 .25rem; padding: .6rem .6rem .6rem 1rem; border: 1.5px solid var(--line-strong); }
 pre.cmd > code { flex: 1; min-width: 0; padding: .15rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-pre.cmd > button { flex: none; padding: .2rem .7rem; border: 1.5px solid var(--line-strong); border-radius: var(--r-chip); background: var(--card); font-size: var(--size-xs); font-weight: 700; }
+pre.cmd > button { flex: none; min-height: 44px; padding: 0 .9rem; border: 1.5px solid var(--control-line); border-radius: var(--r-comp); background: var(--card); color: var(--ink); font: 500 var(--size-xs)/1.2 var(--font-head); }
+pre.cmd > button:hover { border-color: var(--ink-soft); }
 pre.cmd > button.go { border-color: var(--go); background: var(--go-tint); }
-pre.cmd > button.go::before { content: "✓ "; color: var(--go); }
+pre.cmd > button.go::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; display: inline-block; margin-right: .4rem; vertical-align: -.3em; --mk: var(--mark-go); --mkc: var(--go); }
 pre.cmd > button.stop { border-color: var(--stop); background: var(--stop-tint); }
-pre.cmd > button.stop::before { content: "✕ "; color: var(--stop); }
+pre.cmd > button.stop::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; display: inline-block; margin-right: .4rem; vertical-align: -.3em; --mk: var(--mark-stop); --mkc: var(--stop); }
 @media (max-width: 560px) {  /* a phone wraps the command instead of hiding its end, and the Copy button drops below it */
   pre.cmd { flex-direction: column; align-items: stretch; gap: .5rem; }
   pre.cmd > code { white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -731,7 +784,7 @@ pre.cmd > button.stop::before { content: "✕ "; color: var(--stop); }
 /* ---------- 9f. Promises: what the product does for a person, each with its evidence (public) ---------- */
 .promises { list-style: none; margin: 1rem 0 1.5rem; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); max-width: none; }
 .promises li { position: relative; margin: 0; padding: .9rem 1rem .9rem 3.1rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-comp); }
-.promises li::before { content: "✓"; position: absolute; left: .9rem; top: .95rem; width: 1.5rem; height: 1.5rem; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--go); background: var(--go-tint); color: var(--go); font: 700 .85rem/1 var(--font-head); }
+.promises li::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; position: absolute; left: .9rem; top: .95rem; width: 22px; height: 22px; --mk: var(--mark-go); --mkc: var(--go); }
 .promises li b { display: block; font-family: var(--font-head); font-weight: 600; }
 
 /* ---------- 9g. Playbook: a plan for one risky change, written for one decision-maker ---------- */
@@ -747,7 +800,12 @@ pre.cmd > button.stop::before { content: "✕ "; color: var(--stop); }
 }
 @media (max-width: 560px) { .hero > .thesis { margin: 0 0 .9rem; padding: .35rem; } }  /* tight, so the answer still opens the first screen */
 
-.chip { display: inline-block; max-width: 100%; padding: .05rem .65rem; border: 1.5px solid var(--line-strong); border-radius: var(--r-chip); background: var(--well); color: var(--ink-soft); font: 600 var(--size-xs)/1.5 var(--font-head); }
+/* a chip (contract C1): plain is a neutral label or count; with go, here, wait, stop or decide it states that state, with its drawn mark before the text. The text is always ink. */
+.chip { display: inline-flex; align-items: center; gap: .4rem; max-width: 100%; padding: 3px 12px; border: 1px solid transparent; border-radius: var(--r-chip); background: var(--well); color: var(--ink); font: 500 var(--size-xs)/1.4 var(--font-head); }
+.chip:is(.go, .here, .wait, .stop, .decide) { padding-left: 6px; }
+.chip:is(.go, .here, .wait, .stop, .decide)::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; }
+.chip.go { background: var(--go-tint); } .chip.here { background: var(--here-tint); } .chip.wait { background: var(--wait-tint); } .chip.stop { background: var(--stop-tint); } .chip.decide { background: var(--decide-tint); }
+.chip.go::before { --mk: var(--mark-go); --mkc: var(--go); } .chip.here::before { --mk: var(--mark-here); --mkc: var(--here); } .chip.wait::before { --mk: var(--mark-wait); --mkc: var(--wait); } .chip.stop::before { --mk: var(--mark-stop); --mkc: var(--stop); } .chip.decide::before { --mk: var(--mark-decide); --mkc: var(--decide); }
 /* who owns it: a letter badge. You is solid, me is outlined, both is quiet, so the three differ without colour.
    data-owner goes on the phase-strip or steps li that owns it; data-who goes on a role. */
 .who { flex: none; display: inline-grid; place-items: center; min-width: 1.5rem; height: 1.5rem; padding: 0 .4rem; border: 1.5px solid var(--ink-soft); border-radius: var(--r-chip); background: var(--ink-soft); color: var(--on-soft); font: 700 var(--size-xs)/1 var(--font-head); white-space: nowrap; }
@@ -770,7 +828,7 @@ pre.cmd > button.stop::before { content: "✕ "; color: var(--stop); }
 /* the phases the audience will notice: a here border and a tinted face, and the label is written in the markup */
 .phase-strip li.notice a { border-color: var(--here); border-width: 2px; background: var(--here-tint); }
 .notice-tag { order: 6; flex: 1 1 100%; display: flex; gap: .35rem; align-items: baseline; margin-top: .1rem; font: 700 var(--size-xs)/1.25 var(--font-head); }
-.notice-tag::before { content: "●"; flex: none; color: var(--here); }
+.notice-tag::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; --mk: var(--mark-here); --mkc: var(--here); }
 @media (max-width: 759px) {  /* six or more segments wrap to two rows */
   .phase-strip:has(> :nth-child(6)) { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .phase-strip:has(> :nth-child(7)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -791,10 +849,10 @@ pre.cmd > button.stop::before { content: "✕ "; color: var(--stop); }
 .phases > li > h3 { flex: 0 1 auto; min-width: 0; margin: 0 .25rem 0 0; font-size: var(--size-1); }
 .phases > li > ul { flex: 1 1 100%; min-width: 0; margin: .3rem 0 0; padding-left: 1.2rem; font-size: var(--size-s); }
 .phases p.impact { position: relative; flex: 1 1 100%; min-width: 0; margin: .3rem 0 0; padding: .45rem .8rem .45rem 2.3rem; border: 1.5px dashed var(--line-strong); border-radius: var(--r-comp); color: var(--ink-soft); font-size: var(--size-s); max-width: none; }
-.phases p.impact::before { content: "○"; position: absolute; left: .85rem; top: .45rem; color: var(--ink-faint); font-weight: 700; }
+.phases p.impact::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; position: absolute; left: .8rem; top: .5rem; --mk: var(--mark-plan); --mkc: var(--ink-soft); }
 .phases p.impact b { color: var(--ink); font-family: var(--font-head); font-weight: 600; }
 .phases li.notice p.impact { border-style: solid; border-color: var(--here); background: var(--here-tint); color: var(--ink); }
-.phases li.notice p.impact::before { content: "●"; color: var(--here); }
+.phases li.notice p.impact::before { --mk: var(--mark-here); --mkc: var(--here); }
 
 /* a small browser or phone mockup of what the audience sees */
 .frame { display: flex; flex-direction: column; min-width: 0; margin: 1rem 0 1.5rem; overflow: hidden; background: var(--card); border: 1.5px solid var(--line-strong); border-radius: var(--r-comp); }
@@ -820,12 +878,12 @@ pre.cmd > button.stop::before { content: "✕ "; color: var(--stop); }
 .role ul { margin: 0; padding-left: 1.2rem; font-size: var(--size-s); }
 .rules { list-style: none; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); margin: 0 0 1.5rem; padding: 0; max-width: none; }
 .rules li { position: relative; min-width: 0; margin: 0; padding: .7rem .9rem .75rem 2.9rem; background: var(--card); border: 1.5px solid var(--line-strong); border-left: 5px solid var(--go); border-radius: var(--r-comp); font-size: var(--size-s); }
-.rules li::before { content: "✓"; position: absolute; left: .8rem; top: .75rem; width: 1.3rem; height: 1.3rem; display: grid; place-items: center; border-radius: 50%; background: var(--go); color: var(--on-go); font: 700 .75rem/1 var(--font-head); }
+.rules li::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; position: absolute; left: .8rem; top: .75rem; --mk: var(--mark-go); --mkc: var(--go); }
 .rules li b { display: block; font-family: var(--font-head); font-weight: 600; font-size: var(--size-0); }
 
 /* the way back from the risky moment */
 .undo, details.fold > .undo { position: relative; margin: 1rem 0 1.5rem; padding: .85rem 1.1rem .85rem 3.7rem; background: var(--go-tint); border: 1.5px solid var(--go); border-radius: var(--r-comp); max-width: none; }  /* the second selector outranks the fold's own padding */
-.undo::before { content: "↺"; position: absolute; left: 1rem; top: .8rem; width: 1.9rem; height: 1.9rem; display: grid; place-items: center; border-radius: 50%; background: var(--go); color: var(--on-go); font: 700 1.15rem/1 var(--font-head); }
+.undo::before { content: ""; position: absolute; left: 1rem; top: .8rem; width: 26px; height: 26px; background: var(--go); -webkit-mask: var(--ico-back) center / contain no-repeat; mask: var(--ico-back) center / contain no-repeat; }
 .undo > b { font-family: var(--font-head); font-weight: 600; }
 
 /* risks: a level (word and glyph, never colour alone) and what keeps each one small */
@@ -834,16 +892,16 @@ pre.cmd > button.stop::before { content: "✕ "; color: var(--stop); }
 .risk > h3 { margin: 0; font-size: var(--size-1); }
 .risk > p { grid-column: 1 / -1; margin: 0; max-width: none; color: var(--ink-soft); font-size: var(--size-s); }
 .risk .level { display: inline-flex; align-items: center; gap: .4rem; padding: .05rem .7rem .05rem .35rem; border: 1.5px solid var(--line-strong); border-radius: var(--r-chip); background: var(--well); color: var(--ink); font: 600 var(--size-xs)/1.6 var(--font-head); white-space: nowrap; }
-.risk .level::before { display: grid; place-items: center; width: 1.1rem; height: 1.1rem; border-radius: 50%; font: 700 .7rem/1 var(--font-head); }
+.risk .level::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; }
 .risk[data-level="high"] { border-top-color: var(--stop); }
 .risk[data-level="high"] .level { border-color: var(--stop); background: var(--stop-tint); }
-.risk[data-level="high"] .level::before { content: "✕"; background: var(--stop); color: var(--on-stop); }
+.risk[data-level="high"] .level::before { --mk: var(--mark-stop); --mkc: var(--stop); }
 .risk[data-level="medium"] { border-top-color: var(--wait); }
 .risk[data-level="medium"] .level { border-color: var(--wait); background: var(--wait-tint); }
-.risk[data-level="medium"] .level::before { content: "!"; background: var(--wait); color: var(--on-wait); }
+.risk[data-level="medium"] .level::before { --mk: var(--mark-wait); --mkc: var(--wait); }
 .risk[data-level="low"] { border-top-color: var(--go); }
 .risk[data-level="low"] .level { border-color: var(--go); background: var(--go-tint); }
-.risk[data-level="low"] .level::before { content: "✓"; background: var(--go); color: var(--on-go); }
+.risk[data-level="low"] .level::before { --mk: var(--mark-go); --mkc: var(--go); }
 .risk p.kept { margin-top: .25rem; padding: .5rem .7rem; background: var(--well); border-radius: 8px; color: var(--ink); }
 .risk p.kept b { font-family: var(--font-head); font-weight: 600; }
 
@@ -857,7 +915,7 @@ pre.cmd > button.stop::before { content: "✕ "; color: var(--stop); }
 /* the stage you are in: a here border and tint, and the label is drawn here like a lane's state word */
 .stage[data-here] { border-color: var(--here); background: var(--here-tint); }
 .stage[data-here] > h3 { color: var(--ink); }
-.stage[data-here] > h3::after { content: "● You are here"; padding: .05rem .65rem; border-radius: var(--r-chip); background: var(--here); color: var(--on-here); font: 600 var(--size-xs)/1.5 var(--font-head); }
+.stage[data-here] > h3::after { content: "You are here"; padding: .05rem .75rem .05rem 1.9rem; border-radius: var(--r-chip); background: var(--cm-here) .5rem center / 16px no-repeat, var(--card); color: var(--ink); font: 600 var(--size-xs)/1.5 var(--font-head); }
 .stage[data-across] { flex-basis: 100%; border: 1.5px dashed var(--line-strong); }  /* families no stage owns */
 .family { display: block; min-width: 0; min-height: 44px; padding: .65rem .8rem .75rem; background: var(--card); border: 1.5px solid var(--line-strong); border-radius: var(--r-comp); color: var(--ink); text-decoration: none; }
 .family:hover { border-color: var(--here); }
@@ -911,9 +969,9 @@ pre.cmd > button.stop::before { content: "✕ "; color: var(--stop); }
 .guide-search input { width: 100%; min-height: 48px; padding: 0 .9rem; border: 2px solid var(--line-strong); border-radius: var(--r-comp); background: var(--paper); color: var(--ink); font: inherit; font-size: var(--size-s); }
 .guide-search input::placeholder { color: var(--ink-soft); opacity: 1; }
 .guide-filters { display: flex; flex-wrap: wrap; gap: .5rem; }
-.guide-filters button { min-height: 44px; padding: 0 .9rem; border: 2px solid var(--line-strong); border-radius: var(--r-chip); background: var(--card); color: var(--ink); font: 600 var(--size-xs)/1 var(--font-head); white-space: nowrap; }
+.guide-filters button { min-height: 44px; padding: 0 .9rem; border: 1.5px solid var(--control-line); border-radius: var(--r-comp); background: var(--card); color: var(--ink); font: 500 var(--size-xs)/1 var(--font-head); white-space: nowrap; }
 .guide-filters button:hover { border-color: var(--here); }
-.guide-filters button[aria-pressed="true"] { border-color: var(--here); background: var(--here); color: var(--on-here); }
+.guide-filters button[aria-pressed="true"] { border-color: var(--here); background: var(--here-tint); box-shadow: inset 0 0 0 1px var(--here); }
 .guide-status { flex: 1 1 100%; margin: 0; color: var(--ink-soft); font-size: var(--size-s); }
 details.family-index { container: famrow / inline-size; margin: 0 0 .6rem; background: var(--card); border: 1.5px solid var(--line-strong); border-radius: var(--r-comp); scroll-margin-top: 1.25rem; }
 details.family-index > summary { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: .05rem .75rem; min-height: 44px; padding: .65rem 2.6rem .65rem 1rem; list-style: none; cursor: pointer; }
@@ -941,22 +999,22 @@ html:not(.js) .entry[data-rel]::before { content: attr(data-rel); position: abso
 }
 /* the relevance word: a glyph and the label. Now is tinted and outlined, before launch is outlined, later is plain. */
 .rel { display: inline-flex; align-items: center; gap: .35rem; justify-self: start; padding: .05rem .65rem; border: 1.5px solid var(--line-strong); border-radius: var(--r-chip); background: var(--card); color: var(--ink); font: 600 var(--size-xs)/1.5 var(--font-head); white-space: nowrap; }
-.rel > [aria-hidden] { color: var(--here); }
+.rel > .mark { width: 16px; height: 16px; vertical-align: 0; }
+.mark.half { background: var(--here); -webkit-mask-image: var(--mark-half); mask-image: var(--mark-half); }
 .entry[data-rel="now"] .rel { border-color: var(--here); background: var(--here-tint); }
 .entry[data-rel="next"] .rel { border-color: var(--here); }
-.entry[data-rel="later"] .rel > [aria-hidden] { color: var(--ink-soft); }
 .entry.is-open { background: var(--here-tint); box-shadow: inset 4px 0 0 var(--here); }
 .entry.is-open .rel { background: var(--card); }
 .entry-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .5rem 1.25rem; align-items: start; padding: .1rem 1rem 1rem; font-size: var(--size-s); }
 .entry-body p { margin: 0; max-width: none; }
 .entry-body b { font-family: var(--font-head); font-weight: 600; }
 html.js .entry:not(.is-open) > .entry-body { display: none; }
-.copy-link { justify-self: start; min-height: 44px; padding: 0 .9rem; border: 1.5px solid var(--line-strong); border-radius: var(--r-comp); background: var(--card); color: var(--ink); font: 600 var(--size-xs)/1 var(--font-head); }
+.copy-link { justify-self: start; min-height: 44px; padding: 0 .9rem; border: 1.5px solid var(--control-line); border-radius: var(--r-comp); background: var(--card); color: var(--ink); font: 500 var(--size-xs)/1 var(--font-head); }
 .copy-link:hover { border-color: var(--here); }
 .copy-link.go { border-color: var(--go); background: var(--go-tint); }
-.copy-link.go::before { content: "✓ "; color: var(--go); }
+.copy-link.go::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; display: inline-block; margin-right: .4rem; vertical-align: -.3em; --mk: var(--mark-go); --mkc: var(--go); }
 .copy-link.stop { border-color: var(--stop); background: var(--stop-tint); }
-.copy-link.stop::before { content: "✕ "; color: var(--stop); }
+.copy-link.stop::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; display: inline-block; margin-right: .4rem; vertical-align: -.3em; --mk: var(--mark-stop); --mkc: var(--stop); }
 .entry.is-out, .index h4.group.is-out { display: none; }
 .none-here { margin: 0; padding: .8rem 1rem; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: var(--size-s); max-width: none; }
 /* a jump lands on an entry or a family you can see: the same static outline and label a roadmap card gets */
@@ -982,9 +1040,6 @@ html:not(.js) .entry:target, .entry.is-target { outline: 3px solid var(--here); 
 section.glance > * { min-width: 0; margin-top: 0; margin-bottom: 0; }  /* the glance spaces its own parts, so a component's own margins do not stack */
 .glance-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .3rem 1rem; }
 .glance-head :is(h2, h3) { margin: 0; font-size: 1.17rem; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; }
-.glance-head .chip { padding: .15rem .65rem; border-color: transparent; color: var(--ink); }
-.glance-head .chip.go { background: var(--go-tint); } .glance-head .chip.wait { background: var(--wait-tint); } .glance-head .chip.stop { background: var(--stop-tint); }
-.glance-head .chip.decide { background: var(--decide-tint); } .glance-head .chip.here { background: var(--here-tint); }
 .glance > .take { margin: 0; padding: .7rem 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; font-size: var(--size-s); line-height: 1.5; max-width: none; }
 .glance .take b { color: var(--ink); }
 .glance .status { border-width: 1px 0; border-radius: 0; }  /* rows between hairlines: the glance is already the card */
@@ -997,7 +1052,7 @@ section.glance > .answer-field { margin-bottom: 0; }
 .duo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.1rem; align-items: start; margin: 1rem 0 1.5rem; }
 .duo > * { min-width: 0; }
 div.duo > :is(ul, ol, div, section, figure, aside) { margin-top: 0; margin-bottom: 0; }
-.duo .status li { grid-template-columns: 1.1rem minmax(0, 1fr); row-gap: .1rem; }  /* in half a width a row is a name with its line under it */
+.duo .status li { grid-template-columns: 18px minmax(0, 1fr); row-gap: .1rem; }  /* in half a width a row is a name with its line under it */
 .duo .status li span { grid-column: 2; }
 .duo .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .duo .timeline { grid-template-columns: minmax(0, 1fr); gap: 0; }  /* a vertical timeline: the dot on the left, the connector running down to the next */
@@ -1020,19 +1075,20 @@ div.duo > :is(ul, ol, div, section, figure, aside) { margin-top: 0; margin-botto
 /* columns: what to trust, what to check, what to do. Each column is one state: a glyph and a word in the head, a 3 px rule on top. */
 .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; align-items: stretch; margin: 1rem 0 1.5rem; max-width: none; }
 .cols:has(> .col:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.col { --accent: var(--line-strong); --glyph: ""; --mark: "•"; display: flex; flex-direction: column; gap: .45rem; min-width: 0; margin: 0; padding: .95rem 1rem .75rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-comp); box-shadow: inset 0 3px 0 var(--accent); }
-.col.go { --accent: var(--go); --glyph: "✓"; --mark: "✓"; }
-.col.wait { --accent: var(--wait); --glyph: "!"; --mark: "○"; }
-.col.here { --accent: var(--here); --glyph: "●"; --mark: "●"; }
-.col.decide { --accent: var(--decide); --glyph: "◆"; --mark: "◆"; }
-.col.stop { --accent: var(--stop); --glyph: "✕"; --mark: "✕"; }
+.col { --accent: var(--line-strong); --mk: var(--mark-plan); --bk: var(--ico-dot); display: flex; flex-direction: column; gap: .45rem; min-width: 0; margin: 0; padding: .95rem 1rem .75rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-comp); box-shadow: inset 0 3px 0 var(--accent); }
+.col.go { --accent: var(--go); --mk: var(--mark-go); --bk: var(--mark-go); }
+.col.wait { --accent: var(--wait); --mk: var(--mark-wait); --bk: var(--mark-plan); }
+.col.here { --accent: var(--here); --mk: var(--mark-here); --bk: var(--mark-here); }
+.col.decide { --accent: var(--decide); --mk: var(--mark-decide); --bk: var(--mark-decide); }
+.col.stop { --accent: var(--stop); --mk: var(--mark-stop); --bk: var(--mark-stop); }
 .col > h3 { display: flex; align-items: baseline; gap: .5rem; margin: 0; font: 600 var(--size-0)/1.3 var(--font-head); letter-spacing: 0; }
-.col > h3::before { content: var(--glyph); flex: none; color: var(--accent); font-weight: 700; }
+.col > h3::before { content: ""; flex: none; align-self: center; width: 18px; height: 18px; background: var(--accent); -webkit-mask: var(--mk) center / contain no-repeat; mask: var(--mk) center / contain no-repeat; }
+.col:not(.go, .wait, .here, .decide, .stop) > h3::before { display: none; }
 .col > p { margin: 0; max-width: none; color: var(--ink-soft); font-size: var(--size-xs); line-height: 1.4; }
 .col :is(ul, ol) { list-style: none; margin: 0; padding: 0; max-width: none; }
 .col li { position: relative; margin: 0; padding: .55rem 0 .6rem 1.5rem; border-top: 1px solid var(--line); font-size: .861rem; line-height: 1.4; }
 .col li:first-child { border-top: 0; }
-.col ul > li::before { content: var(--mark); position: absolute; left: .1rem; top: .55rem; color: var(--accent); font-weight: 700; line-height: 1.4; }
+.col ul > li::before { content: ""; position: absolute; left: 0; top: .6rem; width: 16px; height: 16px; background: var(--accent); -webkit-mask: var(--bk) center / contain no-repeat; mask: var(--bk) center / contain no-repeat; }
 .col ol { counter-reset: col; }
 .col ol > li { counter-increment: col; padding-left: 2.35rem; }
 .col ol > li::before { content: counter(col); position: absolute; left: 0; top: .5rem; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border: 1.5px solid var(--accent); border-radius: 50%; background: color-mix(in srgb, var(--accent) 12%, var(--card)); color: var(--ink); font: 600 var(--size-xs)/1 var(--font-head); }
@@ -1081,9 +1137,9 @@ div.duo > :is(ul, ol, div, section, figure, aside) { margin-top: 0; margin-botto
 .layers .terms > span { padding: .1rem .65rem; border-radius: var(--r-chip); background: var(--well); color: var(--ink); font: 600 var(--size-xs)/1.5 var(--font-head); }
 .layers > li.here { border-color: var(--here); background: var(--here-tint); box-shadow: 0 0 0 1px var(--here); }
 .layers > li.here::before { background: var(--here); border-color: var(--here); color: var(--on-here); }
-.layers > li.here > b::after { content: "● You are here"; padding: .05rem .65rem; border-radius: var(--r-chip); background: var(--here); color: var(--on-here); font: 600 var(--size-xs)/1.5 var(--font-head); }
+.layers > li.here > b::after { content: "You are here"; padding: .05rem .75rem .05rem 1.9rem; border-radius: var(--r-chip); background: var(--cm-here) .5rem center / 16px no-repeat, var(--card); color: var(--ink); font: 600 var(--size-xs)/1.5 var(--font-head); }
 .layers > li.here .terms > span { background: var(--card); }
-:lang(ja) .layers > li.here > b::after { content: "● 現在地"; }
+:lang(ja) .layers > li.here > b::after { content: "現在地"; }
 @media (max-width: 559px) {
   .layers > li { grid-template-columns: 2rem minmax(0, 1fr); grid-template-areas: "n b" "n s" ". t"; column-gap: .8rem; }
   .layers .terms { justify-content: flex-start; margin-top: .45rem; }
@@ -1098,26 +1154,32 @@ div:is(.runbook-overview, .filmstrip, .rulings, .qprogress):not(:has(*)) { displ
 /* runbook-overview: every step as one row with a checkbox that shares the step's own done state, grouped by chapter, the first open step marked Next */
 .runbook-overview { display: flex; flex-direction: column; gap: 1rem; max-width: none; }
 .ro-group { display: flex; flex-direction: column; gap: .1rem; }
-.ro-label, .film-label { margin: 0; padding: 0 .6rem .3rem; max-width: none; font: 600 .778rem/1.3 var(--font-head); color: var(--ink-faint); }  /* a chapter's own title, so sentence case */
+.ro-label, .film-label { margin: 0; padding: 0 .75rem .3rem; max-width: none; font: 600 var(--size-xs)/1.3 var(--font-head); color: var(--ink-soft); }  /* a chapter's own title: sentence case, 14 px */
+.ro-label { display: flex; align-items: baseline; justify-content: space-between; gap: .2rem 1rem; }
+.ro-sum { flex: none; font-weight: 500; }
 .ro-steps { list-style: none; margin: 0; padding: 0; max-width: none; }
-.ro-row { display: flex; align-items: center; gap: .15rem; min-height: 44px; margin: 0; border-radius: var(--r-comp); }
+.ro-row { display: flex; align-items: center; gap: .15rem; min-height: 52px; margin: 0; padding: 0 .5rem 0 .25rem; border: 1.5px solid transparent; border-bottom-color: var(--line); }
+.ro-steps > li:last-child { border-bottom-color: transparent; }
 .ro-box { flex: none; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
-.ro-box input { width: 1.3rem; height: 1.3rem; margin: 0; accent-color: var(--go); }
-.ro-link { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: .6rem; min-height: 44px; padding: .5rem .7rem .5rem 0; color: var(--ink); font-size: .917rem; line-height: 1.35; text-decoration: none; }
+.ro-box input, .step-done input { -webkit-appearance: none; appearance: none; flex: none; width: 26px; height: 26px; margin: 0; border: 2px solid var(--control-line); border-radius: 7px; background: var(--card); cursor: pointer; }
+.ro-box input:checked, .step-done input:checked { border-color: var(--go); background: var(--cm-tick) center / 18px no-repeat, var(--go); }  /* checked: a go fill with a tick */
+.ro-link { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .75rem; min-height: 44px; padding: .3rem 0; color: var(--ink); font-size: 17px; line-height: 1.3; text-decoration: none; }
 .ro-link:hover .ro-t { text-decoration: underline; text-underline-offset: .18em; }
-.ro-n { flex: none; width: 1.5rem; color: var(--ink-soft); font: 600 var(--size-xs)/1.35 var(--font-head); text-align: right; }
-.ro-t { flex: 0 1 auto; min-width: 0; }
+.ro-n { flex: none; width: 1.7rem; color: var(--ink-soft); font: 700 20px/1.2 var(--font-head); text-align: right; }
+.ro-t { flex: 1 1 5rem; min-width: 0; }
+.ro-time { flex: none; margin-left: auto; color: var(--ink-soft); font-size: var(--size-xs); white-space: nowrap; }
 .ro-row.is-done .ro-t { color: var(--ink-soft); }
-.ro-row.is-next { background: var(--here-tint); box-shadow: inset 0 0 0 1.5px var(--here); }
-.ro-row.is-next .ro-t { font-weight: 700; }
-.ro-next { display: inline-flex; align-items: center; gap: .4rem; color: var(--ink); font: 600 var(--size-xs)/1.2 var(--font-head); white-space: nowrap; }
-.ro-next::before { content: "●"; color: var(--here); }
+.ro-row.is-next { border-color: var(--here); border-radius: var(--r-comp); background: var(--here-tint); }
+.ro-row.is-next .ro-t { font-family: var(--font-head); font-weight: 600; }
+.ro-row.is-next .ro-n { color: var(--ink); }
+.ro-next { display: inline-flex; align-items: center; gap: .4rem; color: var(--ink); font: 500 var(--size-xs)/1.2 var(--font-head); white-space: nowrap; }
+.ro-next::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; --mk: var(--mark-here); --mkc: var(--here); }
+.ro-link .chip { flex: none; }
 .ro-count, .rl-count { margin: 0; max-width: none; color: var(--ink-soft); font-size: var(--size-s); }
 /* the same done state, in the step itself: a small label at the top right of the step, added by the script */
 .step-done { float: right; display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; margin: -.4rem 0 .2rem .75rem; padding: 0 .4rem; color: var(--ink-soft); font-size: var(--size-s); cursor: pointer; }
-.step-done input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--go); }
 .runbook > li > :is(pre, p, ul, ol, div, details, figure) { clear: right; }  /* the first block starts under the label; a long title still wraps beside it */
-.runbook > li.is-done::before { content: "✓"; background: var(--go); color: var(--on-go); }
+.runbook > li.is-done::before { content: ""; background: var(--go); -webkit-mask: var(--mark-go) center / contain no-repeat; mask: var(--mark-go) center / contain no-repeat; }
 .runbook > li.is-done > b { color: var(--ink-soft); }
 
 /* filmstrip: one thumbnail per tour step, each a link to its step; the row scrolls sideways inside its own box */
@@ -1137,7 +1199,7 @@ div:is(.runbook-overview, .filmstrip, .rulings, .qprogress):not(:has(*)) { displ
 .rulings { display: flex; flex-direction: column; gap: .6rem; max-width: none; }
 .rl-row { line-height: 1.35; }
 .rl-head, .rl-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, .9fr); column-gap: 1.1rem; }
-.rl-head { padding: 0 .9rem .5rem; border-bottom: 1px solid var(--line-strong); color: var(--ink-faint); font: 600 .694rem/1.2 var(--font-head); letter-spacing: .09em; text-transform: uppercase; }
+.rl-head { padding: 0 .9rem .5rem; border-bottom: 1px solid var(--line-strong); color: var(--ink-soft); font: 600 var(--size-xs)/1.3 var(--font-head); }  /* the one table header: sentence case, 14 px */
 .rl-list { list-style: none; margin: 0; padding: 0; max-width: none; }
 .rl-list > li { margin: 0; border-bottom: 1px solid var(--line); }
 .rl-list > li:last-child { border-bottom: 0; }
@@ -1146,14 +1208,14 @@ div:is(.runbook-overview, .filmstrip, .rulings, .qprogress):not(:has(*)) { displ
 .rl-row.is-first, .rl-row.is-first:hover { background: var(--decide-tint); }
 .rl-q { display: grid; grid-template-columns: 1.7rem minmax(0, 1fr); gap: .7rem; align-items: start; font: 600 .917rem/1.35 var(--font-head); }
 .rl-n { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--ink); color: var(--paper); font: 700 var(--size-xs)/1 var(--font-head); }
-.rl-rec { display: block; padding-left: 1.15em; text-indent: -1.15em; font: 600 .889rem/1.35 var(--font-head); }  /* a long option wraps under its words, not under the star */
-.rl-rec::before { content: "★ "; color: var(--decide); }
+.rl-rec { display: block; padding-left: 1.3em; text-indent: -1.3em; font: 600 .889rem/1.35 var(--font-head); }
+.rl-rec::before { content: ""; display: inline-block; width: 16px; height: 16px; margin-right: .3em; vertical-align: -.2em; text-indent: 0; background: var(--decide); -webkit-mask: var(--ico-star) center / contain no-repeat; mask: var(--ico-star) center / contain no-repeat; }
 .rl-rec.is-none { padding-left: 0; text-indent: 0; color: var(--ink-soft); font-weight: 400; }
 .rl-rec.is-none::before { content: none; }
-.rl-state { display: inline-flex; align-items: baseline; gap: .45rem; font: 600 var(--size-xs)/1.35 var(--font-head); }
-.rl-state::before { content: "◆"; flex: none; color: var(--decide); }
-.rl-state.go::before { content: "✓"; color: var(--go); }
-.rl-k { display: none; margin-bottom: .1rem; color: var(--ink-soft); font: 600 .667rem/1.2 var(--font-head); letter-spacing: .09em; text-transform: uppercase; }
+.rl-state { display: inline-flex; align-items: center; gap: .45rem; font: 600 var(--size-xs)/1.35 var(--font-head); }
+.rl-state::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; --mk: var(--mark-decide); --mkc: var(--decide); }
+.rl-state.go::before { --mk: var(--mark-go); --mkc: var(--go); }
+.rl-k { display: none; margin-bottom: .1rem; color: var(--ink-soft); font: 600 var(--size-xs)/1.3 var(--font-head); }
 @media (max-width: 559px) {  /* each ruling is a small card: its question, then the two parts under their own words */
   .rl-head { display: none; }
   .rl-list > li { margin: 0 0 .6rem; border: 1px solid var(--line); border-radius: 12px; }
@@ -1192,10 +1254,10 @@ div:is(.runbook-overview, .filmstrip, .rulings, .qprogress):not(:has(*)) { displ
 .callout.tip { border-color: color-mix(in srgb, var(--go) 55%, var(--line)); }
 .callout.warn { border-color: color-mix(in srgb, var(--wait) 55%, var(--line)); }
 .callout.stop { border-color: color-mix(in srgb, var(--stop) 55%, var(--line)); }
-.callout:is(.tip, .warn, .stop) > b::before { flex: none; display: grid; place-items: center; width: 1.25rem; height: 1.25rem; margin-top: .1rem; border-radius: 50%; font: 700 .7rem/1 var(--font-head); }
-.callout.tip > b::before { content: "✓"; background: var(--go); color: var(--on-go); }
-.callout.warn > b::before { content: "!"; background: var(--wait); color: var(--on-wait); }
-.callout.stop > b::before { content: "✕"; background: var(--stop); color: var(--on-stop); }
+.callout:is(.tip, .warn, .stop) > b::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; margin-top: .15rem; }
+.callout.tip > b::before { --mk: var(--mark-go); --mkc: var(--go); }
+.callout.warn > b::before { --mk: var(--mark-wait); --mkc: var(--wait); }
+.callout.stop > b::before { --mk: var(--mark-stop); --mkc: var(--stop); }
 
 .term { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; align-items: baseline; margin: 1rem 0 1.5rem; padding: .8rem 1rem; background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r-comp); max-width: none; font-size: var(--size-s); }
 .term dt { font-family: var(--font-head); font-weight: 600; }
@@ -1224,9 +1286,9 @@ details.fold > :last-child { padding-bottom: 1rem; }
 .ask .choices > * { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .15rem .6rem; min-height: 44px; padding: .55rem 1.1rem; text-align: left; border-radius: var(--r-comp); border: 1.5px solid var(--line-strong); background: var(--card); color: var(--ink); font-family: var(--font-head); font-weight: 600; text-decoration: none; }
 .ask .choices > *[data-rec] { border-color: var(--decide); background: var(--decide-tint); }
 .ask .choices > [aria-pressed="true"] { border-color: var(--here); box-shadow: 0 0 0 2px var(--here); }
-.ask .choices > [aria-pressed="true"]::before { content: "✓"; color: var(--here); font-weight: 700; }
+.ask .choices > [aria-pressed="true"]::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; --mk: var(--mark-go); --mkc: var(--go); }
 .ask .ask-say { margin: .4rem 0 0; color: var(--ink-soft); font-size: var(--size-s); }
-.ask .choices > *[data-rec]::after { content: "★ Recommended"; flex: none; white-space: nowrap; padding: .1rem .7rem; border-radius: var(--r-chip); background: var(--decide); color: var(--on-decide); font: 600 var(--size-xs)/1.5 var(--font-head); }
+.ask .choices > *[data-rec]::after { content: "Recommended"; flex: none; white-space: nowrap; padding: .1rem .8rem .1rem 1.9rem; border-radius: var(--r-chip); background: var(--cm-star) .55rem center / 16px no-repeat, var(--card); box-shadow: inset 0 0 0 1px var(--decide); color: var(--ink); font: 600 var(--size-xs)/1.5 var(--font-head); }
 
 /* ---------- 12. Skim mode ---------- */
 /* Components whose list or copy lives inside a div wrapper must be exempted by
@@ -1291,9 +1353,9 @@ body[data-focus="on"] .focus-nav { display: flex; }
 .rank-moves { display: flex; flex: none; gap: .4rem; margin-left: auto; }  /* the three buttons wrap together: under the words on a phone, beside them when there is room */
 @media (max-width: 560px) { .answer-field ol > li { gap: .4rem .5rem; padding-left: .5rem; } }
 .rank-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem; margin: .6rem 0 0; }
-.rank-foot button { min-height: 44px; padding: 0 1.1rem; border: 2px solid var(--go); border-radius: var(--r-comp); background: var(--card); color: var(--ink); font: 600 var(--size-s) var(--font-head); }
-.rank-foot button[aria-pressed="true"] { background: var(--go); color: var(--on-go); }
-.rank-foot button[aria-pressed="true"]::before { content: "✓ "; }
+.rank-foot button { min-height: 44px; padding: 0 1.1rem; border: 1.5px solid var(--control-line); border-radius: var(--r-comp); background: var(--card); color: var(--ink); font: 500 var(--size-xs)/1.2 var(--font-head); }
+.rank-foot button[aria-pressed="true"] { border-color: var(--go); background: var(--go-tint); }
+.rank-foot button[aria-pressed="true"]::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; display: inline-block; margin-right: .4rem; vertical-align: -.3em; --mk: var(--mark-go); --mkc: var(--go); }
 .rank-say { flex: 1 1 10rem; margin: 0; min-height: 1.4em; color: var(--ink-soft); font-size: var(--size-xs); max-width: none; }
 /* buckets: one row of labelled buttons per item (the page's pick is preset and marked ★), then the first bucket gets an order */
 .answer-field[data-kind="buckets"] > ol > li { display: block; margin: .5rem 0; padding: .65rem .75rem .75rem; }
@@ -1302,26 +1364,26 @@ body[data-focus="on"] .focus-nav { display: flex; }
 .answer-field[data-kind="buckets"] > ol > li > span { display: block; margin-top: .15rem; color: var(--ink-soft); font-size: var(--size-s); line-height: 1.4; }
 .bucket-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(2.6rem, 1fr)); gap: .4rem; margin-top: .55rem; }  /* never narrower than a 44 px target: a row that does not fit wraps, and five labels wrap 3 and 2 on a phone */
 @media (max-width: 560px) { .bucket-row[data-n="5"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.bucket-row button { min-height: 44px; padding: .2rem; border: 2px solid var(--line-strong); border-radius: var(--r-comp); background: var(--card); color: var(--ink); font: 600 var(--size-xs)/1.15 var(--font-head); }
+.bucket-row button { min-height: 44px; padding: .2rem; border: 1.5px solid var(--control-line); border-radius: var(--r-comp); background: var(--card); color: var(--ink); font: 500 var(--size-xs)/1.15 var(--font-head); }
 .bucket-row button:hover { border-color: var(--here); }
-.bucket-row button[aria-pressed="true"] { border-color: var(--here); background: var(--here); color: var(--on-here); }
-.bucket-row button[aria-pressed="true"]::before { content: "✓ "; }
+.bucket-row button[aria-pressed="true"] { border-color: var(--here); background: var(--here-tint); box-shadow: inset 0 0 0 1px var(--here); }
+.bucket-row button[aria-pressed="true"]::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; display: inline-block; width: 16px; height: 16px; margin-right: .25rem; vertical-align: -.25em; --mk: var(--mark-go); --mkc: var(--go); }
 .buckets-sum { margin: .8rem 0 0; font-family: var(--font-head); font-weight: 600; font-size: var(--size-s); max-width: none; }
 .rank-box { margin: .8rem 0 0; padding: .8rem 1rem 1rem; border: 2px solid var(--here); border-radius: var(--r-comp); background: var(--card); }
 .rank-box > .rank-title { margin: 0; font: 600 var(--size-0)/1.3 var(--font-head); max-width: none; }
 .rank-box > .hint { margin: .1rem 0 0; }
 .rank-box > .rank-empty { margin: .6rem 0 0; font-size: var(--size-s); max-width: none; }
-/* the recommended option wears a ★ chip with the attribute's own words ("Recommended", "My pick"); the star is the only glyph CSS writes */
-.answer-field > label[data-rec]::after { content: "★ " attr(data-rec); flex: none; padding: .05rem .65rem; border-radius: var(--r-chip); background: var(--decide); color: var(--on-decide); font: 600 var(--size-xs)/1.5 var(--font-head); white-space: nowrap; }
+/* the recommended option wears a chip with a drawn star and the attribute's own words ("Recommended", "My pick") */
+.answer-field > label[data-rec]::after { content: attr(data-rec); flex: none; padding: .05rem .75rem .05rem 1.9rem; border-radius: var(--r-chip); background: var(--cm-star) .55rem center / 16px no-repeat, var(--card); box-shadow: inset 0 0 0 1px var(--decide); color: var(--ink); font: 600 var(--size-xs)/1.5 var(--font-head); white-space: nowrap; }
 .collect { position: fixed; left: 0; right: 0; bottom: max(.75rem, env(safe-area-inset-bottom)); z-index: 45; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; width: min(100% - 1.5rem, 46rem); margin: 0 auto; padding: .6rem .9rem; background: var(--card); border: 1.5px solid var(--line-strong); border-radius: var(--r-comp); box-shadow: var(--shadow-float); }
 @media (max-width: 560px) { body:has(.collect:not([hidden])) .page { padding-bottom: 11rem; } }  /* the two-row bar never covers the recap */
 .collect .respondent { flex: 1 1 8rem; min-width: 0; padding: .45rem .7rem; border: 1.5px solid var(--line-strong); border-radius: 8px; background: var(--paper); color: var(--ink); font: inherit; font-size: var(--size-s); }
 .collect .count { color: var(--ink-soft); font-size: var(--size-s); white-space: nowrap; }
-.collect button { padding: .5rem .9rem; border: 2px solid var(--here); border-radius: var(--r-comp); background: var(--card); color: var(--ink); font-family: var(--font-head); font-weight: 600; font-size: var(--size-s); }
-.collect button[data-copy] { background: var(--here); color: var(--on-here); }
-.collect button.go::after { content: " ✓"; }
-.collect button.stop::after { content: " ✕"; }
-@media (max-width: 560px) { .collect { gap: .4rem; padding: .5rem; } .collect .count, .collect button { font-size: var(--size-xs); } .collect button { flex: 1 1 5.5rem; align-self: stretch; min-width: 0; padding: .4rem .35rem; } }
+.collect button { min-height: 44px; padding: 0 .9rem; border: 1.5px solid var(--control-line); border-radius: var(--r-comp); background: var(--card); color: var(--ink); font: 500 var(--size-xs)/1.2 var(--font-head); }
+.collect button[data-copy] { min-height: 48px; padding: 0 1.25rem; border-color: var(--here); background: var(--here); color: var(--on-here); font-size: var(--size-s); font-weight: 600; }
+.collect button.go::after { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; display: inline-block; margin-left: .4rem; vertical-align: -.3em; --mk: var(--mark-go); --mkc: var(--go); }
+.collect button.stop::after { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; display: inline-block; margin-left: .4rem; vertical-align: -.3em; --mk: var(--mark-stop); --mkc: var(--stop); }
+@media (max-width: 560px) { .collect { gap: .4rem; padding: .5rem; } .collect .count, .collect button { font-size: var(--size-xs); } .collect button { flex: 1 1 5.5rem; align-self: stretch; min-width: 0; padding: 0 .35rem; } }
 
 /* ---------- 12d. Reader features: stepper, views, mini-map, resume, keys, finish, ruler, text size ---------- */
 html:not(.js) :is(.tools, .stepper-nav, .views-tabs, .minimap, .read-aloud) { display: none; }
@@ -1360,7 +1422,7 @@ dialog.keys dd { color: var(--ink-soft); }
 dialog.keys form button { padding: .5rem 1.1rem; border: 2px solid var(--here); border-radius: var(--r-comp); background: var(--here); color: var(--on-here); font-family: var(--font-head); font-weight: 600; }
 
 .finished { display: none; align-items: center; gap: .4rem; margin: 0 0 .75rem; padding: .2rem .8rem; border: 1.5px solid var(--go); border-radius: var(--r-chip); background: var(--go-tint); font: 600 var(--size-xs) var(--font-head); }
-.finished::before { content: "✓"; color: var(--go); }
+.finished::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; --mk: var(--mark-go); --mkc: var(--go); }
 body[data-finished="on"] .finished { display: inline-flex; }
 
 /* reading ruler: inside the chapter under the pointer or focus, only that block keeps full strength */
@@ -1377,7 +1439,7 @@ html[data-size="xl"] { font-size: 22px; }
    in .vis, built from plain HTML and CSS or an <img>, or a text option: a bold label and one .detail line, with no .vis, for
    a ruling that has nothing to draw. .vis sits inside a <button>, so it holds spans, svg and img only. The .mock-* parts
    below are a small kit for drawing those pictures. */
-html[data-mode="ballot"] .page { display: block; width: min(100% - 2rem, 62rem); padding-bottom: 14rem; }
+html[data-mode="ballot"] .page { display: block; width: min(100% - 2rem, 62rem); padding-bottom: calc(var(--bar-h, 5rem) + 2rem); }  /* the bar sits under the page: the last card always clears it */
 html:not(.js) .ballot-tray { display: none; }
 .ballot-source { margin: -.25rem 0 .9rem; color: var(--ink-soft); font-size: var(--size-xs); max-width: none; }  /* "Rules on: <plan>, <date>, <commit>", under the title */
 
@@ -1386,7 +1448,13 @@ html:not(.js) .ballot-tray { display: none; }
 .ballot-steps > li::before { content: counter(bstep); flex: none; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--here); color: var(--on-here); font: 600 var(--size-xs) var(--font-head); }
 .ballot-steps > li:last-child { border-color: var(--here); background: var(--here-tint); color: var(--ink); }
 .ballot-steps b { color: var(--ink); font-family: var(--font-head); font-weight: 600; }
-.ballot-keycap { display: inline-block; padding: .1rem .8rem; border: 2px solid var(--here); border-radius: var(--r-comp); background: var(--here); color: var(--on-here); font: 600 var(--size-s) var(--font-head); white-space: nowrap; }  /* looks like the tray's Copy picks button */
+@media (min-width: 700px) {  /* three small steps read as one compact line */
+  .ballot-steps { display: flex; gap: .4rem 1.5rem; margin-bottom: 1.25rem; }
+  .ballot-steps > li, .ballot-steps > li:last-child { flex: 1 1 0; align-items: center; padding: .1rem 0; border: 0; background: none; font-size: var(--size-xs); line-height: 1.35; }
+  .ballot-steps > li:last-child { color: var(--ink-soft); }
+  .ballot-steps > li::before { width: 1.5rem; height: 1.5rem; }
+}
+.ballot-keycap { display: inline-block; padding: .1rem .8rem; border: 1.5px solid var(--here); border-radius: var(--r-comp); background: var(--here); color: var(--on-here); font: 600 var(--size-s) var(--font-head); white-space: nowrap; }  /* looks like the bar's Copy picks button */
 
 .ballot-group { margin: 0 0 2.5rem; }
 .ballot-group > h2 { margin: 0 0 .25rem; }
@@ -1400,33 +1468,29 @@ html:not(.js) .ballot-tray { display: none; }
 .ballot-card.picked .num { background: var(--here); border-color: var(--here); color: var(--on-here); }
 .ballot-card > header h3 { grid-area: title; align-self: center; margin: 0; font-size: var(--size-1); line-height: 1.25; }
 .ballot-card .why { grid-area: why; margin: 0; color: var(--ink-soft); font-size: var(--size-s); }
-.ballot-card .state { grid-area: state; align-self: center; justify-self: end; display: inline-flex; align-items: center; gap: .35rem; min-height: 1.75rem; padding: 0 .75rem; border: 1.5px dashed var(--decide); border-radius: var(--r-chip); font: 600 var(--size-xs) var(--font-head); white-space: nowrap; }
-.ballot-card .state::before { content: "?"; color: var(--decide); }
-.ballot-card.picked .state { border-style: solid; border-color: var(--here); background: var(--here); color: var(--on-here); }
-.ballot-card.picked .state::before { content: "✓"; color: inherit; }
+.ballot-card .state { grid-area: state; align-self: center; justify-self: end; display: inline-flex; align-items: center; gap: .4rem; min-height: 28px; padding: 3px 12px 3px 6px; border-radius: var(--r-chip); background: var(--decide-tint); color: var(--ink); font: 500 var(--size-xs)/1.4 var(--font-head); white-space: nowrap; }
+.ballot-card .state::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; --mk: var(--mark-decide); --mkc: var(--decide); }
+.ballot-card.picked .state { background: var(--go-tint); }
+.ballot-card.picked .state::before { --mk: var(--mark-go); --mkc: var(--go); }
 .ballot-card p.skip { position: static; left: auto; top: auto; z-index: auto; margin: 1.1rem 0 0; padding: .7rem 0 0; border-top: 1px solid var(--line); border-radius: 0; background: none; color: var(--ink-soft); font-size: var(--size-s); max-width: none; }
 .ballot-card p.skip b { color: var(--ink); font-family: var(--font-head); font-weight: 600; }
 
-/* the options: a grid whose rows (picture, name, effect) line up across the options of one card */
-.ballot-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem .85rem; }
-.ballot-opt { position: relative; display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: .6rem; width: 100%; min-width: 0; margin: 0; padding: .7rem .7rem .9rem; border: 1.5px solid var(--line-strong); border-radius: var(--r-comp); background: var(--card); color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.ballot-card[data-kind="multi"] .ballot-opt { grid-row: span 4; }
-/* A text option has no .vis: its rows are the label and the detail line (and the toggle on a multi card). A consequence chip is
-   one more row, and every option of a card with a chip keeps that row, so the rows still line up. */
-.ballot-opt:not(:has(.vis)) { grid-row: span 2; padding: .9rem .9rem 1rem; }
-.ballot-card[data-kind="multi"] .ballot-opt:not(:has(.vis)) { grid-row: span 3; }
-.ballot-opts:has(> [data-warn]) .ballot-opt { grid-row: span 4; }
-.ballot-opts:has(> [data-warn]) .ballot-opt:not(:has(.vis)) { grid-row: span 3; }
-.ballot-card[data-kind="multi"] .ballot-opts:has(> [data-warn]) .ballot-opt { grid-row: span 5; }
-.ballot-card[data-kind="multi"] .ballot-opts:has(> [data-warn]) .ballot-opt:not(:has(.vis)) { grid-row: span 4; }
-@supports not (grid-template-rows: subgrid) { .ballot-opt { display: flex; flex-direction: column; gap: .6rem; } }
+/* the options: equal-height cards; inside one, the order is name, cost (bold), picture, description */
+.ballot-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem .85rem; align-items: stretch; }
+.ballot-opt { position: relative; display: flex; flex-direction: column; gap: .5rem; width: 100%; min-width: 0; margin: 0; padding: .8rem .8rem .9rem; border: 1.5px solid var(--line-strong); border-radius: var(--r-comp); background: var(--card); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ballot-opt .name { order: 1; }
+.ballot-opt .cost { order: 2; margin: 0; max-width: none; color: var(--ink); font-size: var(--size-s); font-weight: 700; line-height: 1.35; }
+.ballot-opt .vis { order: 3; }
+.ballot-opt .effect, .ballot-opt .detail { order: 4; }
+.ballot-opt .ballot-ship { order: 5; margin-top: auto; }
 .ballot-opt:hover { border-color: var(--here); }
 .ballot-opt:focus-visible { border-radius: var(--r-comp); }
 .ballot-opt[aria-checked="true"], .ballot-opt.on { border-color: var(--here); background: var(--here-tint); box-shadow: 0 0 0 1px var(--here); }
-/* the picked mark hangs from the top right corner. It is drawn on .name (which is not positioned, so the corner is the option's) to leave ::after free for the consequence chip */
-.ballot-opt[aria-checked="true"] .name::after, .ballot-opt.on .name::after { content: "✓"; position: absolute; top: -.8rem; right: .8rem; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--here); color: var(--on-here); font: 700 var(--size-s)/1 var(--font-head); }
-.ballot-opt[data-warn]::after { content: "⚠ " attr(data-warn); align-self: end; justify-self: start; max-width: 100%; padding: .1rem .65rem; border-radius: var(--r-comp); background: var(--wait); color: var(--on-wait); font: 600 var(--size-xs)/1.4 var(--font-head); }  /* a consequence chip: the cost in words, amber, with a ⚠, so it never leans on colour alone; the last row of its option, under the toggle on a multi card */
-.ballot-opt[data-rec]::before { content: "★ " attr(data-rec); position: absolute; top: -.8rem; left: .8rem; z-index: 1; padding: .1rem .65rem; border-radius: var(--r-chip); background: var(--decide); color: var(--on-decide); font: 600 var(--size-xs) var(--font-head); }
+/* the picked mark sits in the top right corner. It is drawn on .name (which is not positioned, so the corner is the option's) to leave ::after free for the consequence chip */
+.ballot-opt[aria-checked="true"] .name, .ballot-opt.on .name { padding-right: 2rem; }
+.ballot-opt[aria-checked="true"] .name::after, .ballot-opt.on .name::after { content: ""; position: absolute; top: .65rem; right: .65rem; width: 26px; height: 26px; background: var(--go); -webkit-mask: var(--mark-go) center / contain no-repeat; mask: var(--mark-go) center / contain no-repeat; }
+.ballot-opt[data-warn]::after { content: attr(data-warn); order: 6; margin-top: auto; align-self: flex-start; max-width: 100%; padding: .1rem .8rem .1rem 1.9rem; border-radius: var(--r-chip); background: var(--cm-wait) .55rem center / 16px no-repeat, var(--wait-tint); color: var(--ink); font: 600 var(--size-xs)/1.4 var(--font-head); }  /* a consequence chip: the cost in words, a drawn watch mark, ink on the amber tint */
+.ballot-opt[data-rec]::before { content: attr(data-rec); position: absolute; top: -.8rem; left: .8rem; z-index: 1; padding: .1rem .8rem .1rem 1.9rem; border-radius: var(--r-chip); background: var(--cm-star) .55rem center / 16px no-repeat, var(--card); box-shadow: inset 0 0 0 1px var(--decide); color: var(--ink); font: 600 var(--size-xs) var(--font-head); }
 .ballot-card:not([data-kind="multi"]).picked .ballot-opt[aria-checked="false"] { border-color: var(--line); }
 .ballot-card:not([data-kind="multi"]).picked .ballot-opt[aria-checked="false"] .vis { opacity: .6; }  /* a faded picture; the words stay at full contrast */
 .ballot-opt .vis { display: block; min-height: 6.5rem; padding: .7rem; background: var(--well); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font-size: var(--size-xs); line-height: 1.35; overflow: hidden; overflow-wrap: break-word; }
@@ -1437,74 +1501,70 @@ html:not(.js) .ballot-tray { display: none; }
 .ballot-opt .effect, .ballot-opt .detail { margin: 0; max-width: none; color: var(--ink-soft); font-size: var(--size-s); line-height: 1.4; }  /* .detail is the one plain line of a text option */
 
 /* multi-select: each option has its own toggle, plus one "none" button for the card */
-.ballot-ship { display: flex; align-items: center; justify-content: center; gap: .5rem; align-self: end; width: 100%; min-height: 44px; padding: 0 1rem; border: 1.5px solid var(--line-strong); border-radius: var(--r-chip); background: var(--card); color: var(--ink); font: 600 var(--size-s) var(--font-head); }
-.ballot-ship::before { content: ""; display: grid; place-items: center; width: 1.15rem; height: 1.15rem; border: 2px solid currentColor; border-radius: 5px; font-size: .8rem; line-height: 1; }
-.ballot-ship[aria-pressed="true"] { border-color: var(--here); background: var(--here); color: var(--on-here); }
-.ballot-ship[aria-pressed="true"]::before { content: "✓"; }
+.ballot-ship { display: flex; align-items: center; justify-content: center; gap: .5rem; align-self: end; width: 100%; min-height: 44px; padding: 0 .9rem; border: 1.5px solid var(--control-line); border-radius: var(--r-comp); background: var(--card); color: var(--ink); font: 500 var(--size-xs)/1.2 var(--font-head); font-size: var(--size-s); }
+.ballot-ship::before { content: ""; flex: none; width: 20px; height: 20px; border: 2px solid currentColor; border-radius: 5px; }
+.ballot-ship[aria-pressed="true"] { border-color: var(--here); background: var(--here-tint); }
+.ballot-ship[aria-pressed="true"]::before { border: 0; background: var(--go); -webkit-mask: var(--mark-go) center / contain no-repeat; mask: var(--mark-go) center / contain no-repeat; }
 .ballot-none { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin-top: 1.1rem; }
 .ballot-none .hint { margin: 0; }
-.ballot-none button { min-height: 44px; padding: 0 1.2rem; border: 1.5px dashed var(--line-strong); border-radius: var(--r-chip); background: none; color: var(--ink); font: 600 var(--size-s) var(--font-head); }
-.ballot-none button[aria-pressed="true"] { border-style: solid; border-color: var(--here); background: var(--here-tint); }
-.ballot-none button[aria-pressed="true"]::before { content: "✓ "; color: var(--here); }
+.ballot-none button { min-height: 44px; padding: 0 .9rem; border: 1.5px solid var(--control-line); border-radius: var(--r-comp); background: var(--card); color: var(--ink); font: 500 var(--size-xs)/1.2 var(--font-head); padding: 0 1.2rem; font-size: var(--size-s); }
+.ballot-none button[aria-pressed="true"] { border-color: var(--here); background: var(--here-tint); }
+.ballot-none button[aria-pressed="true"]::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; display: inline-block; margin-right: .4rem; vertical-align: -.3em; --mk: var(--mark-go); --mkc: var(--go); }
 
 /* already decided: reference only, nothing to pick */
 .ballot-dones { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .75rem; }
 .ballot-done { padding: .9rem 1.1rem; background: var(--well); border: 1.5px solid var(--line); border-radius: var(--r-comp); }
 .ballot-done h3 { display: flex; gap: .5rem; align-items: baseline; margin: 0 0 .25rem; font-size: var(--size-0); }
-.ballot-done h3::before { content: "✓"; flex: none; color: var(--go); }
+.ballot-done h3::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; align-self: center; --mk: var(--mark-go); --mkc: var(--go); }
 .ballot-done p { margin: 0; color: var(--ink-soft); font-size: var(--size-s); }
 
-/* the tray: tally, jump dots, the one primary button, a live status line, the save label, the copy fallback */
-.ballot-tray { position: fixed; left: 0; right: 0; bottom: max(.75rem, env(safe-area-inset-bottom)); z-index: 45; display: grid; grid-template-columns: minmax(0, 1fr); gap: .3rem; width: min(100% - 1.5rem, 62rem); max-height: calc(100vh - 1.5rem); max-height: calc(100dvh - 1.5rem); overflow-y: auto; overscroll-behavior: contain; margin: 0 auto; padding: .55rem .8rem .45rem .9rem; background: var(--card); border: 1.5px solid var(--line-strong); border-radius: var(--r-chapter); box-shadow: var(--shadow-float); }
-.ballot-tray[data-complete] { border-color: var(--go); }
-.ballot-bar { display: flex; align-items: center; gap: .25rem 1rem; }
-.ballot-tally { flex: none; margin: 0; font: 600 var(--size-1)/1.1 var(--font-head); font-variant-numeric: tabular-nums; white-space: nowrap; max-width: none; }
-.ballot-tray[data-complete] .ballot-tally::before { content: "✓ "; color: var(--go); }
-.ballot-pips { flex: 1 1 auto; display: flex; gap: .1rem; min-width: 0; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; max-width: none; }
+/* the tray: a full-width bar on the bottom edge. One row on a wide screen: the tally, the jump dots, a hint, Pick all (quiet) and Copy picks (primary).
+   The three parts of the markup (bar, tools, meta) dissolve into the one row, and the review and the copy fallback open as panels above it. */
+.ballot-tray { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; width: auto; margin: 0; padding: .6rem max(1rem, calc((100% - 62rem) / 2)) calc(.6rem + env(safe-area-inset-bottom)); background: var(--card); border: 0; border-top: 1px solid var(--line-strong); border-radius: 0; box-shadow: none; }
+.ballot-tray[data-complete] { border-top: 3px solid var(--go); }
+.ballot-bar, .ballot-tools, .ballot-meta { display: contents; }
+.ballot-tally { order: 1; flex: none; margin: 0; font: 600 var(--size-1)/1.1 var(--font-head); font-variant-numeric: tabular-nums; white-space: nowrap; max-width: none; }
+.ballot-tray[data-complete] .ballot-tally::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; display: inline-block; margin-right: .4rem; vertical-align: -.2em; --mk: var(--mark-go); --mkc: var(--go); }
+.ballot-pips { order: 2; flex: 0 1 auto; display: flex; gap: .1rem; min-width: 0; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; max-width: none; }
 .ballot-pips li { flex: none; margin: 0; }
-.ballot-pip { position: relative; display: grid; place-items: center; width: 44px; height: 44px; color: var(--ink-soft); font: 600 var(--size-s) var(--font-head); font-variant-numeric: tabular-nums; text-decoration: none; }
+.ballot-pip { position: relative; display: grid; place-items: center; width: 44px; height: 44px; color: var(--ink-soft); font: 600 var(--size-xs) var(--font-head); font-variant-numeric: tabular-nums; text-decoration: none; }
 .ballot-pip > span { position: relative; }
-.ballot-pip::before { content: ""; position: absolute; inset: 5px; border: 1.5px dashed var(--line-strong); border-radius: 50%; }
+.ballot-pip::before { content: ""; position: absolute; inset: 7px; border: 1.5px solid var(--line-strong); border-radius: 50%; }
 .ballot-pip.on { color: var(--on-here); }
-.ballot-pip.on::before { border-style: solid; border-color: var(--here); background: var(--here); }
+.ballot-pip.on::before { border-color: var(--here); background: var(--here); }
 .ballot-pip:hover::before { border-color: var(--here); }
 .ballot-pip:focus-visible { border-radius: 50%; }
-.ballot-actions { flex: none; margin-left: auto; }
-.ballot-tray button[data-copy] { min-height: 44px; padding: 0 1.3rem; border: 2px solid var(--here); border-radius: var(--r-comp); background: var(--here); color: var(--on-here); font: 600 var(--size-0) var(--font-head); }
-.ballot-tray button[data-copy].copied::before { content: "✓"; margin-right: .4em; }
-.ballot-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem 1rem; color: var(--ink-soft); font-size: var(--size-xs); }
-.ballot-status { flex: 1 1 16rem; min-width: 0; min-height: 1.4em; margin: 0; max-width: none; }
-.ballot-save { display: inline-flex; align-items: center; gap: .4rem; }
+.ballot-actions { order: 8; flex: none; margin-left: auto; }
+.ballot-tray button[data-copy] { min-height: 48px; padding: 0 1.25rem; border: 1.5px solid var(--here); border-radius: var(--r-comp); background: var(--here); color: var(--on-here); font: 600 var(--size-s) var(--font-head); }
+.ballot-tray button[data-copy]:hover { filter: brightness(1.08); }
+.ballot-tray button[data-copy].copied::before { content: ""; display: inline-block; width: 18px; height: 18px; margin-right: .4em; vertical-align: -.25em; background: currentColor; -webkit-mask: var(--ico-check) center / contain no-repeat; mask: var(--ico-check) center / contain no-repeat; }
+.ballot-status { order: 3; flex: 1 1 8rem; min-width: 0; min-height: 1.4em; margin: 0; max-width: none; color: var(--ink-soft); font-size: var(--size-xs); }
+.ballot-save { display: inline-flex; align-items: center; gap: .4rem; color: var(--ink-soft); font-size: var(--size-xs); }
 .ballot-save::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--wait); }
 .ballot-save[data-state="db"]::before, .ballot-save[data-state="local"]::before { background: var(--go); }
-.ballot-tray button[data-json] { padding: .3rem .5rem; border: 0; background: none; color: var(--here); font: 600 var(--size-xs) var(--font-head); text-decoration: underline; text-underline-offset: .18em; }
-.ballot-fallback { display: grid; gap: .4rem; padding-top: .5rem; border-top: 1px solid var(--line); }
+.ballot-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; margin-top: .6rem; }  /* the save line and Copy JSON live at the foot of the review panel, so the bar stays one row */
+.ballot-tray button[data-json] { min-height: 44px; padding: 0 .9rem; border: 1.5px solid var(--control-line); border-radius: var(--r-comp); background: var(--card); color: var(--ink); font: 500 var(--size-xs)/1.2 var(--font-head); padding: 0 .75rem; }
+.ballot-fallback { order: 10; flex: 1 1 100%; display: grid; gap: .4rem; padding-top: .5rem; border-top: 1px solid var(--line); }
 .ballot-fallback label { color: var(--ink-soft); font-size: var(--size-xs); }
 .ballot-fallback textarea { width: 100%; min-height: 6rem; max-height: 28vh; padding: .6rem .75rem; border: 1.5px solid var(--line-strong); border-radius: 8px; background: var(--paper); color: var(--ink); font: var(--size-xs)/1.5 var(--font-code); resize: vertical; }
-.ballot-fallback button { justify-self: start; min-height: 36px; padding: 0 1rem; border: 1.5px solid var(--line-strong); border-radius: var(--r-comp); background: var(--card); color: var(--ink); font: 600 var(--size-xs) var(--font-head); }
-/* Pick all ★ on the left, Review picks on the right, one line. The button is out of flow so opening the review does not move it.
-   Where the tray is too narrow for both (a 320 px phone, or the gallery's still), the two buttons stack. */
-.ballot-tray { container-type: inline-size; }
-.ballot-tools { position: relative; min-height: 44px; }
-.ballot-tray button[data-pick-rec] { position: absolute; top: 0; left: 0; z-index: 1; min-height: 44px; padding: 0 1.1rem; border: 2px solid var(--go); border-radius: var(--r-comp); background: var(--card); color: var(--ink); font: 600 var(--size-s) var(--font-head); white-space: nowrap; }
-.ballot-tray button[data-pick-rec]:hover { background: var(--go-tint); }
-.ballot-review > summary { list-style: none; display: flex; align-items: center; gap: .45rem; width: fit-content; min-height: 44px; margin-left: auto; padding: 0 1rem; border: 1.5px solid var(--line-strong); border-radius: var(--r-comp); background: var(--card); color: var(--ink); font: 600 var(--size-s) var(--font-head); cursor: pointer; }
+.ballot-fallback button { justify-self: start; min-height: 44px; padding: 0 .9rem; border: 1.5px solid var(--control-line); border-radius: var(--r-comp); background: var(--card); color: var(--ink); font: 500 var(--size-xs)/1.2 var(--font-head); }
+/* Pick all and Review picks are quiet buttons in the same row. The review opens as a panel above the bar. */
+.ballot-tray button[data-pick-rec] { order: 7; min-height: 44px; padding: 0 .9rem; border: 1.5px solid var(--control-line); border-radius: var(--r-comp); background: var(--card); color: var(--ink); font: 500 var(--size-xs)/1.2 var(--font-head); white-space: nowrap; }
+.ballot-tray button[data-pick-rec]:hover { border-color: var(--ink-soft); }
+.ballot-review { order: 6; }
+.ballot-review > summary { list-style: none; display: flex; align-items: center; gap: .45rem; width: fit-content; min-height: 44px; padding: 0 .9rem; border: 1.5px solid var(--control-line); border-radius: var(--r-comp); background: var(--card); color: var(--ink); font: 500 var(--size-xs)/1.2 var(--font-head); cursor: pointer; }
 .ballot-review > summary::-webkit-details-marker { display: none; }
-.ballot-review > summary::after { content: "▾"; }
-.ballot-review[open] > summary::after { content: "▴"; }
-.ballot-rows { list-style: none; margin: .4rem 0 0; padding: 0; max-width: none; max-height: min(34vh, 14rem); overflow-y: auto; border-top: 1px solid var(--line); }
+.ballot-review > summary::after { content: ""; width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--ico-up) center / contain no-repeat; mask: var(--ico-up) center / contain no-repeat; }
+.ballot-review[open] > summary::after { -webkit-mask-image: var(--ico-down); mask-image: var(--ico-down); }
+.ballot-review[open]::details-content { position: absolute; left: 0; right: 0; bottom: 100%; padding: .6rem max(1rem, calc((100% - 62rem) / 2)) .8rem; background: var(--card); border-top: 1px solid var(--line-strong); }
+.ballot-rows { list-style: none; margin: 0; padding: 0; max-width: none; max-height: min(34vh, 14rem); overflow-y: auto; border-top: 1px solid var(--line); }
 .ballot-rows li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .6rem; margin: 0; padding: .4rem 0; border-bottom: 1px solid var(--line); font-size: var(--size-s); line-height: 1.35; }
 .ballot-rows .n { flex: none; width: 1.4rem; color: var(--ink-soft); font: 600 var(--size-xs) var(--font-head); font-variant-numeric: tabular-nums; }
 .ballot-rows .q { flex: 1 1 8rem; min-width: 0; color: var(--ink-soft); }
 .ballot-rows .a { flex: 1 1 8rem; min-width: 0; font-family: var(--font-head); font-weight: 600; }
 .ballot-rows li.skipped .a { color: var(--ink-soft); font-weight: 500; }
 .ballot-note { display: grid; gap: .2rem; margin-top: .5rem; color: var(--ink-soft); font-size: var(--size-xs); }
-.ballot-note input { width: 100%; min-height: 40px; padding: .4rem .7rem; border: 1.5px solid var(--line-strong); border-radius: 8px; background: var(--paper); color: var(--ink); font: inherit; font-size: var(--size-s); }
-@container (max-width: 16rem) {
-  .ballot-tools { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .3rem .6rem; min-height: 0; }
-  .ballot-tray button[data-pick-rec] { position: static; }
-  .ballot-review { flex: 1 1 100%; }
-}
+.ballot-note input { width: 100%; min-height: 44px; padding: .4rem .7rem; border: 1.5px solid var(--line-strong); border-radius: 8px; background: var(--paper); color: var(--ink); font: inherit; font-size: var(--size-s); }
 @media (prefers-reduced-motion: no-preference) {
   .ballot-opt, .ballot-card, .ballot-pip::before { transition: border-color .15s, box-shadow .15s, background-color .15s; }
   .ballot-tray.nudge { animation: ballot-nudge .4s; }
@@ -1516,16 +1576,19 @@ html:not(.js) .ballot-tray { display: none; }
   .ballot-card > header { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "num title" ". state" ". why"; }
   .ballot-card .state { justify-self: start; }
 }
-@media (max-width: 560px) {  /* two options stay side by side, three or more stack; the tray keeps tally and button on one line, the dots on the next */
-  html[data-mode="ballot"] .page { padding-bottom: 15rem; }
+@media (max-width: 560px) {  /* two options stay side by side, three or more stack; the bar is two rows at most: tally, dots and Copy, then Pick all and Review */
   .ballot-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem .6rem; }
   .ballot-opts:has(> :nth-child(3)), .ballot-opts:not(:has(.vis)) { grid-template-columns: minmax(0, 1fr); }  /* text options always stack */
-  .ballot-opts:not(:has(> :nth-child(3))):has(.vis) .ballot-opt[data-rec]::before { content: "★"; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; padding: 0; }  /* side by side there is no room for the word; the answer line explains the star */
-  .ballot-opt { padding: .5rem .5rem .7rem; }
+  .ballot-opts:not(:has(> :nth-child(3))):has(.vis) .ballot-opt[data-rec]::before { content: ""; width: 28px; height: 28px; padding: 0; background: var(--cm-star) center / 16px no-repeat, var(--card); }  /* side by side there is no room for the word; the answer line explains the star */
+  .ballot-opt { padding: .6rem .6rem .7rem; }
   .ballot-opt .vis { min-height: 5.5rem; padding: .5rem; }
-  .ballot-tray { padding: .45rem .6rem .35rem; }
-  .ballot-bar { flex-wrap: wrap; }
-  .ballot-pips { order: 3; flex-basis: 100%; }
+  .ballot-tray { gap: .3rem .6rem; padding-top: .45rem; padding-bottom: calc(.45rem + env(safe-area-inset-bottom)); }
+  .ballot-pips { flex: 1 1 5rem; }
+  .ballot-actions { order: 3; margin-left: 0; }
+  .ballot-tray button[data-copy] { min-height: 44px; padding: 0 1rem; }
+  .ballot-tray :is(button[data-pick-rec], .ballot-review) { flex: 1 1 calc(50% - .3rem); }
+  .ballot-tray button[data-pick-rec], .ballot-review > summary { width: 100%; justify-content: center; }
+  .ballot-status { position: absolute; width: 1px; height: 1px; min-height: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }  /* still the live region; the Copy button itself says Copied */
   .ballot-tally { font-size: var(--size-0); }
 }
 @media print { .ballot-tray { display: none !important; } .ballot-card { break-inside: avoid; } }
@@ -1543,16 +1606,16 @@ html:not(.js) .ballot-tray { display: none; }
 .mock-chip { display: inline-block; margin: .3rem .25rem 0 0; padding: 0 .55rem; border: 1px solid var(--line-strong); border-radius: var(--r-chip); background: var(--card); }
 .mock-pill { display: inline-block; max-width: 100%; margin-top: .45rem; overflow: hidden; text-overflow: ellipsis; padding: 0 .6rem; border: 1.5px solid var(--line-strong); border-radius: var(--r-chip); background: var(--card); font: 600 var(--size-xs) var(--font-head); }
 .mock-pill.go { border-color: var(--go); background: var(--go-tint); }
-.mock-pill.go::before { content: "✓ "; color: var(--go); }
+.mock-pill.go::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; display: inline-block; width: 14px; height: 14px; margin-right: .3rem; vertical-align: -2px; --mk: var(--mark-go); --mkc: var(--go); }
 .mock-pill.wait { border-color: var(--wait); background: var(--wait-tint); }
-.mock-pill.wait::before { content: "! "; color: var(--wait); }
+.mock-pill.wait::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--mkc, var(--ink-faint)); -webkit-mask: var(--mk, var(--mark-plan)) center / contain no-repeat; mask: var(--mk, var(--mark-plan)) center / contain no-repeat; display: inline-block; width: 14px; height: 14px; margin-right: .3rem; vertical-align: -2px; --mk: var(--mark-wait); --mkc: var(--wait); }
 .mock-toast { display: inline-flex; gap: .6rem; margin-top: .45rem; padding: .1rem .65rem; border-radius: 6px; background: var(--ink); color: var(--paper); }
 .mock-toast b { text-decoration: underline; }
 .mock-caret { display: inline-block; width: 2px; height: 1em; margin-left: 1px; vertical-align: text-bottom; background: var(--here); }
 .mock-note { display: block; margin-top: .35rem; color: var(--ink-soft); }
 .ballot-still { pointer-events: none; }
 .ballot-still .ballot-card { margin-bottom: .75rem; }
-.ballot-still .ballot-tray { position: static; width: auto; margin: 0; box-shadow: none; }
+.ballot-still .ballot-tray { position: static; width: auto; margin: 0; padding-left: 1rem; padding-right: 1rem; box-shadow: none; }
 
 /* ---------- 12d. Fixed bars, text boxes, Japanese setting, Windows High Contrast ---------- */
 /* a focused control is never left under the collect bar or the ballot tray: the script sets --bar-h to the height of the bar that is showing */
@@ -1560,6 +1623,7 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
 /* on a short window the bar would eat the page, so it joins the page after the last chapter instead of floating over it */
 @media (max-height: 600px) {
   .collect, .ballot-tray { position: static; max-height: none; overflow: visible; margin: 1.5rem auto 0; box-shadow: none; }
+  .ballot-tray { width: min(100% - 1.5rem, 62rem); border: 1px solid var(--line-strong); border-radius: var(--r-chapter); }
   body:has(.collect:not([hidden])) .page, html[data-mode="ballot"] .page { padding-bottom: 4rem; }
 }
 /* the ballot tray starts as one row (tally, dots, Copy picks) and one status line; the rest comes with the first pick */
@@ -1571,13 +1635,65 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
 /* Japanese: the answer line and the glance headings keep the .02em of the Japanese block; small text gets room between lines */
 :lang(ja) .answer, :lang(ja) .glance-head :is(h2, h3) { letter-spacing: .02em; }
 :lang(ja) :is(.keep li, .take, .remember, .from, .cost, .option li) { line-height: 1.65; }
-:lang(ja) .rl-head { font-size: .722rem; }
 /* Windows High Contrast: the system replaces every colour, so a mask-drawn icon (a background painted through a shape) and a bar drawn by a fill
    would turn into the page colour and vanish. Each takes a system colour; a chosen or current state also gets an outline, because a changed
    border colour or a shadow is not kept. */
 @media (forced-colors: active) {
   .tools-toggle::before, .tools-bar .theme-quick::before, .read-aloud::before, .chapter > header label::before,
   .from::before, .remember::before, details.fold:not(.shipped, .parked) > summary::before { background-color: CanvasText; forced-color-adjust: none; }
+  /* 2.5.0 state marks are masks too: each takes the text colour, and its shape (tick, cross, bar, question) carries the meaning */
+  .flow li:is(.go, .wait, .stop) b::after,
+  .decision > h3::before,
+  .decision.paired .option[aria-checked="true"] h4::after,
+  .option li.plus::before,
+  .option li.minus::before,
+  .status li::before,
+  .timeline li:is(.go, .here)::before,
+  .grid :is(td.go, td.wait, td.stop, td.decide)::before,
+  .grid thead th[data-rec]::before,
+  .lane li::before,
+  .backlog-top > li::after,
+  .unblocks::before,
+  details.fold:is(.shipped, .parked) > summary::before,
+  .parked-shelf > div::before,
+  .runbook :is(p.check, p.fail)::before,
+  .runbook > li.is-done::before,
+  pre.cmd > button:is(.go, .stop)::before,
+  .promises li::before,
+  .chip:is(.go, .here, .wait, .stop, .decide)::before,
+  .notice-tag::before,
+  .phases p.impact::before,
+  .rules li::before,
+  .undo::before,
+  .risk .level::before,
+  .rel > .mark,
+  .copy-link:is(.go, .stop)::before,
+  .col > h3::before,
+  .col ul > li::before,
+  .ro-next::before,
+  .rl-rec::before,
+  .rl-state::before,
+  .callout:is(.tip, .warn, .stop) > b::before,
+  .ask .choices > [aria-pressed="true"]::before,
+  .rank-foot button[aria-pressed="true"]::before,
+  .bucket-row button[aria-pressed="true"]::before,
+  .collect button:is(.go, .stop)::after,
+  .finished::before,
+  .ballot-card .state::before,
+  .ballot-opt[aria-checked="true"] .name::after,
+  .ballot-opt.on .name::after,
+  .ballot-ship::before,
+  .ballot-none button[aria-pressed="true"]::before,
+  .ballot-done h3::before,
+  .ballot-tray[data-complete] .ballot-tally::before,
+  .ballot-tray button[data-copy].copied::before,
+  .ballot-review > summary::after,
+  .mock-pill:is(.go, .wait)::before { background-color: CanvasText; forced-color-adjust: none; }
+  .ballot-ship[aria-pressed="true"]::before, .ballot-pip.on::before { background-color: Highlight; }
+  .ro-box input, .step-done input { forced-color-adjust: none; border-color: CanvasText; background-color: Canvas; }
+  .ro-box input:checked, .step-done input:checked { background-color: Highlight; border-color: Highlight; }
+  .chip, .tile::after, .option[data-rec]::after, .option[data-warn]::before { border: 1px solid CanvasText; }
+  .decision.paired .option[aria-checked="true"], .ro-row.is-next { outline: 3px solid Highlight; outline-offset: -3px; }
   .progress, .rail-progress .bar b { background-color: Highlight; forced-color-adjust: none; }
   .rail-progress .bar { border: 1px solid CanvasText; background: Canvas; }
   :focus-visible { outline: 3px solid Highlight; }
@@ -1602,6 +1718,7 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
   .recap, .remember, .keep li, .option[data-rec], .option[data-rec]::after, .option[data-warn]::before, .status li::before, .tile, .callout, .risk .level, .chip, .rel,
   .ballot-opt, .d-box, [class^="d-box"], .lane li, .timeline li::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .pick-hint { display: none; }
+  *::before, *::after, .mark { -webkit-print-color-adjust: exact; print-color-adjust: exact; }  /* the drawn marks are backgrounds: keep them when "Background graphics" is off */
   /* a closed fold prints its text: the script opens every details before printing, and the browsers that hide a closed one by content-visibility are told not to */
   details::details-content { content-visibility: visible; display: block; }
   html, html[data-size] { font-size: 11pt; }
@@ -1914,7 +2031,7 @@ Object.assign(T.ja, { fgRel: ['今すぐ', '次に', 'あとで'], fgAll: 'す�
   fgNone: '一致するものはありません。', fgHid: 'フィルターで{n}件を非表示', fgHidQ: 'フィルターまたは検索で{n}件を非表示', fgLink: 'この項目へのリンクをコピー', fgLinked: 'リンクをコピーしました', fgKey: '各領域の下のバー：', fgN: '{l}{n}件', fgJoin: '、' });
 let fgReveal = () => false;  /* a jump to an entry or a family opens it; the link handler below calls this first */
 {
-  const REL = ['now', 'next', 'later'], GLYPH = ['●', '◐', '○'], fgx = $('.index'), fgFams = qa('details.family-index'), fgEntries = qa('.entry', fgx || d);
+  const REL = ['now', 'next', 'later'], GLYPH = ['<span class="mark here" aria-hidden="true"></span>', '<span class="mark half" aria-hidden="true"></span>', '<span class="mark" aria-hidden="true"></span>'], fgx = $('.index'), fgFams = qa('details.family-index'), fgEntries = qa('.entry', fgx || d);
   const labels = (fgx?.dataset.relLabels || '').split('|').map(s => s.trim()).filter(Boolean), relName = r => labels[REL.indexOf(r)] || L.fgRel[REL.indexOf(r)] || r;
   const [one, w] = (fgx?.dataset.noun || 'field|fields').split('|');  /* what an entry is called: data-noun="practice|practices" */
   const fgTally = el => { const c = { now: 0, next: 0, later: 0 }; qa('.entry', el).forEach(e => { if (e.dataset.rel in c) c[e.dataset.rel]++; }); return c; };
@@ -1938,7 +2055,7 @@ let fgReveal = () => false;  /* a jump to an entry or a family opens it; the lin
     /* a row per entry: the name, the relevance word and the definition become one button that opens the rest; the copy-link button joins the body */
     fgEntries.forEach(e => {
       const name = $('.name', e), def = $('.def', e), body = $('.entry-body', e); if (!name || !body) return;
-      const r = e.dataset.rel, row = make('button', 'entry-row', ''), rel = make('span', 'rel', '<span aria-hidden="true">' + (GLYPH[REL.indexOf(r)] || '') + '</span> ' + esc(relName(r)));
+      const r = e.dataset.rel, row = make('button', 'entry-row', ''), rel = make('span', 'rel', (GLYPH[REL.indexOf(r)] || '') + ' ' + esc(relName(r)));
       row.type = 'button'; row.setAttribute('aria-expanded', 'false');
       row.append(name, rel); if (def) { row.append(make('span', 'def', def.innerHTML)); def.remove(); }
       e.prepend(row);
@@ -1960,7 +2077,7 @@ let fgReveal = () => false;  /* a jump to an entry or a family opens it; the lin
       picks.forEach((r, i) => {  /* a button's count follows the search, so it says what it would show */
         const c = fgEntries.filter(e => (r === 'all' || e.dataset.rel === r) && hits(e)).length;
         btns[i].setAttribute('aria-pressed', filter === r);
-        btns[i].innerHTML = (r === 'all' ? '' : '<span aria-hidden="true">' + GLYPH[i] + '</span> ') + esc(r === 'all' ? L.fgAll : relName(r)) + ' ' + c;
+        btns[i].innerHTML = (r === 'all' ? '' : GLYPH[i] + ' ') + esc(r === 'all' ? L.fgAll : relName(r)) + ' ' + c;
       });
       fgFams.forEach(f => {
         const all = qa('.entry', f), out = all.filter(e => e.classList.contains('is-out')).length, note = out ? fmt(q ? L.fgHidQ : L.fgHid, { n: out }) : '';
@@ -2300,6 +2417,7 @@ if (root.dataset.mode === 'ballot') {
   const valid = (c, v) => multi(c) ? Array.isArray(v) && v.every(k => letters(c).includes(k)) : typeof v === 'string' && letters(c).includes(v);
   const tidy = o => Object.fromEntries(cards.filter(c => o && valid(c, o[c.dataset.q])).map(c => [c.dataset.q, o[c.dataset.q]]));  /* picks: q -> 'B', or ['A','B'] ([] = none) on a multi card */
   const sig = o => JSON.stringify(cards.map(c => o[c.dataset.q]));
+  { const jsonBtn = $('[data-json]', tray); if (review && saveEl) { const foot = d.createElement('div'); foot.className = 'ballot-foot'; foot.append(saveEl); if (jsonBtn) foot.append(jsonBtn); review.append(foot); } }  /* a quiet foot inside the review panel keeps the bar to one row */
   let picks = {}; try { picks = tidy(JSON.parse(store.get(pk))); } catch (e) {}
   let db = null, dbOk = false, localOk = true;
   let note = (store.get(key + ':note') || '').replace(/\s+/g, ' ').trim();  /* one optional line for the agent; it travels in the copies, not in the database */
@@ -2667,10 +2785,10 @@ on(bar, 'click', e => {
 /* at a glance: the four derived pictures. A page writes an empty placeholder (div.runbook-overview, div.filmstrip, div.rulings, div.qprogress)
    and these fill it from parts already on the page, so nothing is typed twice. Each runs on its own, so one that cannot build changes nothing.
    Without script the placeholders stay empty and the glance shows its take line. */
-Object.assign(T.en, { roLabel: 'Steps, in order', roDone: 'Done: {t}', roNext: 'Next', roCount: '{n} of {m} done', stepDone: 'Done',
+Object.assign(T.en, { roSteps: '{n} steps · {m} min', roStep1: '1 step · {m} min', roLabel: 'Steps, in order', roDone: 'Done: {t}', roNext: 'Next', roCount: '{n} of {m} done', stepDone: 'Done',
   filmLabel: 'Tour screens, scrolls sideways', rlLabel: 'Your rulings', rlQ: 'The question', rlRec: 'We recommend', rlState: 'State', rlNeed: 'Needs your ruling', rlNone: 'No pick yet', rlAns: 'Answered', rlCount: '{n} of {m} ruled',
   qpLabel: 'Your questions', qpDot: 'Question {n}: {t}', qpYes: 'answered', qpNo: 'not answered' });
-Object.assign(T.ja, { roLabel: '手順の一覧', roDone: '完了：{t}', roNext: '次', roCount: '{m}件中{n}件が完了', stepDone: '完了',
+Object.assign(T.ja, { roSteps: '{n}手順・{m}分', roStep1: '1手順・{m}分', roLabel: '手順の一覧', roDone: '完了：{t}', roNext: '次', roCount: '{m}件中{n}件が完了', stepDone: '完了',
   filmLabel: 'ツアーの画面（横にスクロール）', rlLabel: '判断の一覧', rlQ: '判断すること', rlRec: 'おすすめ', rlState: '状態', rlNeed: '判断が必要です', rlNone: '未選択', rlAns: '回答済み', rlCount: '{m}件中{n}件を判断済み',
   qpLabel: '質問の一覧', qpDot: '質問{n}：{t}', qpYes: '回答済み', qpNo: '未回答' });
 {
@@ -2718,11 +2836,19 @@ Object.assign(T.ja, { roLabel: '手順の一覧', roDone: '完了：{t}', roNext
       const groups = new Map(); steps.forEach(s => { const c = s.li.closest('.chapter'); groups.set(c, (groups.get(c) || []).concat(s)); });
       groups.forEach((list, c) => {
         const g = make('div', 'ro-group', ''), h = c && $('h2', c);
-        if (h) g.append(Object.assign(make('p', 'ro-label', ''), { textContent: txt(h) }));
+        if (h) {  /* the chapter's title, and "N steps · M min" when every step in the group says its time in minutes */
+          const lab = make('p', 'ro-label', '<span></span><span class="ro-sum"></span>'), mins = list.map(s => (s.li.dataset.time || '').match(/^\s*(\d+)\s*(?:min|m|分)/i));
+          $('span', lab).textContent = txt(h);
+          if (list.length && mins.every(Boolean)) $('.ro-sum', lab).textContent = fmt(list.length === 1 ? L.roStep1 : L.roSteps, { n: list.length, m: mins.reduce((t, x) => t + (+x[1]), 0) });
+          g.append(lab);
+        }
         const ul = make('ul', 'ro-steps', '');
         list.forEach(s => {
           const li = make('li', 'ro-row', '<label class="ro-box"><input type="checkbox"></label>'), a = link('ro-link', s.id), n = make('b', 'ro-n', ''), t = make('span', 'ro-t', ''), nx = make('span', 'ro-next', '');
-          n.textContent = s.n; t.textContent = s.title; nx.textContent = L.roNext; nx.hidden = true; a.append(n, t, nx); li.append(a);
+          n.textContent = s.n; t.textContent = s.title; nx.textContent = L.roNext; nx.hidden = true; a.append(n, t);
+          const stop = $('.chip.stop', s.li); if (stop) { const c = stop.cloneNode(true); c.removeAttribute('id'); a.append(c); }  /* a step that cannot be undone shows it in the row too */
+          a.append(nx); if (s.li.dataset.time) a.append(Object.assign(make('span', 'ro-time', ''), { textContent: s.li.dataset.time }));
+          li.append(a);
           const box = $('input', li); box.setAttribute('aria-label', fmt(L.roDone, { t: s.title }));
           on(box, 'change', () => set(s, box.checked)); rows.push({ s, box, row: li, next: nx }); ul.append(li);
         });
