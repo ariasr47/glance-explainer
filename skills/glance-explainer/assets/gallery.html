@@ -1544,9 +1544,11 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
     <div class="focus-nav" aria-live="polite"><button type="button" data-prev>Previous</button><span class="where"></span><button type="button" data-next>Next</button></div>
     <p class="kicker">The visual system behind every explainer, shown with itself</p>
     <h1>How an explainer is built</h1>
-    <div class="meta"><span>Reading time about 10 minutes</span><span>Version 1.0, 2026-10-07</span><span>For: anyone writing or reading one</span></div>
+    <div class="meta"><span>Reading time about 10 minutes</span><span>Version 1.0, 7 October 2026</span><span>For: anyone writing or reading one</span></div>
 
     <p class="answer">An explainer is a page you can skim in a minute and still get the point: the answer comes first, colour has one meaning, every chapter has a picture, and the page remembers so you do not have to.</p>
+
+    <p class="first-action"><a href="#decide">See a decision card</a> <span>One chapter, one question. Skip it and nothing else changes.</span></p>
 
     <div class="keep">
       <strong>Keep in your head (only these)</strong>
@@ -1558,7 +1560,7 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
     </div>
 
     <section class="glance" aria-labelledby="glance-h">
-      <div class="glance-head"><h2 id="glance-h">What the first screen holds</h2><span class="chip here">Four steps, in this order</span></div>
+      <div class="glance-head"><h2 id="glance-h">What the first screen holds</h2><span class="chip">Four steps, in this order</span></div>
       <ol class="flow">
         <li class="go"><b>The opening</b><span>An answer, then three facts.</span></li>
         <li class="here"><b>At a glance</b><span>The page's own picture.</span></li>
@@ -1795,7 +1797,7 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
         <header class="hero">
           <p class="kicker">A plan for one risky change</p>
           <h4>Moving the team wiki to a new host</h4>
-          <div class="meta"><span>Written 2026-10-13</span><span>For: the wiki owner</span></div>
+          <div class="meta"><span>Written 13 October 2026</span><span>For: the wiki owner</span></div>
           <figure class="thesis">
             <svg viewBox="0 0 400 170" role="img" aria-labelledby="f-thesis-demo"><title id="f-thesis-demo">The wiki is copied from the old host to the new host, and a dashed line shows the way back for a month.</title>
               <rect class="d-box" x="10" y="10" width="130" height="64" rx="10"/><text class="d-text-b" x="75" y="38" text-anchor="middle">Old host</text><text class="d-text" x="75" y="59" text-anchor="middle">the wiki today</text>
@@ -1853,17 +1855,17 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
           <div class="option" data-rec="Recommended">
             <h4>Load them, fall back quietly</h4>
             <ul><li class="plus">Best reading experience online</li><li class="plus">Offline still reads well on system fonts</li><li class="minus">One request to Google Fonts</li></ul>
-            <p class="cost">Cost: none to the reader.</p>
+            <p class="cost">None to the reader · easy to change later</p>
           </div>
           <div class="option">
             <h4>System fonts only</h4>
             <ul><li class="plus">Zero network</li><li class="minus">Reading-optimised faces lost</li><li class="minus">Looks different on every machine</li></ul>
-            <p class="cost">Cost: a worse read for most people.</p>
+            <p class="cost">A worse read for most people · easy to change later</p>
           </div>
           <div class="option" data-warn="Heavy pages">
             <h4>Embed the font files</h4>
             <ul><li class="plus">Identical everywhere</li><li class="minus">Adds about 300 KB per page</li><li class="minus">Licence bookkeeping</li></ul>
-            <p class="cost">Cost: every explainer gets heavy.</p>
+            <p class="cost">Every explainer gets heavy · hard to undo once pages ship</p>
           </div>
         </div>
         <p class="nothing"><b>If you do nothing:</b> the template already loads them with a fallback. Nothing breaks.</p>
@@ -1888,15 +1890,15 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
       <p>When each rung is a command, a runbook adds what a person needs at the keyboard: how to know it worked, and what to do if it did not.</p>
 
       <ol class="runbook">
-        <li id="rb-1"><b>Check the page.</b>
+        <li id="rb-1" data-time="1 min"><b>Check the page.</b>
           <pre class="cmd"><code>node scripts/check.mjs docs/explainers/2026-10-13-checkout.html</code></pre>
           <p class="check"><b>Check:</b> the first line says <code>PASS</code> and the exit code is 0.</p>
           <p class="fail"><b>If it fails:</b> fix every line that starts with FAIL, then run the checker again.</p></li>
-        <li id="rb-2"><b>Tag the release.</b>
+        <li id="rb-2" data-time="1 min"><b>Tag the release.</b>
           <pre class="cmd"><code>git tag -a v1.2.0 -m "glance-explainer 1.2.0"</code></pre>
           <p class="check"><b>Check:</b> <code>git ls-remote --tags origin</code> lists v1.2.0.</p>
           <p class="fail"><b>If it fails:</b> the tag exists already; delete it locally and tag again.</p></li>
-        <li id="rb-3"><b>Update the installed copy.</b>
+        <li id="rb-3" data-time="2 min"><b>Update the installed copy.</b>
           <pre class="cmd"><code>claude plugin update glance-explainer@glance-explainer</code></pre>
           <p class="check"><b>Check:</b> the plugin list shows version 1.2.0.</p>
           <p class="fail"><b>If it fails:</b> restart Claude Code and run the command again.</p></li>
@@ -1915,7 +1917,7 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
       <details class="fold" open><summary>Rulings: the board that opens a decision page</summary>
         <p>A decision page opens with one row per card: the question, the recommended option and where it stands. The board builds itself from the cards and their answer fields. Tap an answer to watch it change.</p>
         <section class="glance" aria-labelledby="g-rulings-h">
-          <div class="glance-head"><h3 id="g-rulings-h">Your three rulings</h3><span class="chip decide">Rule on the first one first</span></div>
+          <div class="glance-head"><h3 id="g-rulings-h">Your three rulings</h3><span class="chip decide">Needs your ruling</span></div>
           <div class="rulings"></div>
           <p class="take"><b>Take:</b> the first ruling still waiting gets the one tint. Nothing else on the board is coloured.</p>
         </section>
@@ -2207,7 +2209,7 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
       <details class="fold" open><summary>Three columns: what to trust, what to check, what to do</summary>
         <p>A handover sorts what it knows by how it was checked. Each column is one state, with its own glyph and word.</p>
         <section class="glance" aria-labelledby="g-cols-h">
-          <div class="glance-head"><h3 id="g-cols-h">What can you trust, and what do you do first?</h3><span class="chip here">Snapshot at 09:30</span></div>
+          <div class="glance-head"><h3 id="g-cols-h">What can you trust, and what do you do first?</h3><span class="chip">Snapshot at 09:30</span></div>
           <div class="cols">
             <section class="col go"><h3>Verified</h3><p>Checked today with a command.</p>
               <ul><li><b>Release 1.8.0 is merged</b><span>Main holds the merge commit.</span></li><li><b>The gallery opens</b><span>Seen at 390 and 1280 pixels.</span></li></ul></section>
@@ -2307,11 +2309,11 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
       <details class="fold"><summary>Show the steps to publish the page</summary>
         <p>The exact commands live here, out of the reading path. They number on from the steps in chapter 4.</p>
         <ol class="runbook" start="4">
-          <li id="rb-4"><b>Open the pull request.</b>
+          <li id="rb-4" data-time="2 min"><b>Open the pull request.</b>
             <pre class="cmd"><code>gh pr create --fill</code></pre>
             <p class="check"><b>Check:</b> the command prints a pull request address.</p>
             <p class="fail"><b>If it fails:</b> run <code>git push -u origin HEAD</code> first, then try again.</p></li>
-          <li id="rb-5"><b>Merge it.</b>
+          <li id="rb-5" data-time="1 min"><b>Merge it.</b>
             <pre class="cmd"><code>gh pr merge --merge --delete-branch</code></pre>
             <p class="check"><b>Check:</b> <code>git branch -r</code> lists only main.</p>
             <p class="fail"><b>If it fails:</b> pull main into your branch, fix the conflicts and push again.</p></li>
@@ -2417,11 +2419,13 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
               <button type="button" class="ballot-opt" role="radio" aria-checked="false" data-k="A" data-rec="Recommended">
                 <span class="vis" aria-hidden="true"><span class="mock-win"><span class="mock-line" style="width:90%"></span><span class="mock-line" style="width:65%"></span></span><span class="mock-note">Saved</span></span>
                 <span class="name"><b>A</b> As you type</span>
+                <span class="cost">3 days · easy to change later</span>
                 <span class="effect">Every pause saves.</span>
               </button>
               <button type="button" class="ballot-opt" role="radio" aria-checked="true" data-k="B">
                 <span class="vis" aria-hidden="true"><span class="mock-win"><span class="mock-line" style="width:90%"></span><span class="mock-line" style="width:65%"></span></span><span class="mock-note">Unsaved</span></span>
                 <span class="name"><b>B</b> On close</span>
+                <span class="cost">1 day · easy to change later</span>
                 <span class="effect">Closing saves.</span>
               </button>
             </div>
@@ -2432,10 +2436,12 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
             <div class="ballot-opts" role="radiogroup" aria-label="Options">
               <button type="button" class="ballot-opt" role="radio" aria-checked="false" data-k="A" data-rec="Recommended">
                 <span class="name"><b>A</b> Trash for 30 days</span>
+                <span class="cost">3 days · easy to change later</span>
                 <span class="detail">It can be restored.</span>
               </button>
               <button type="button" class="ballot-opt" role="radio" aria-checked="false" data-k="B" data-warn="Gone for good">
                 <span class="name"><b>B</b> Delete at once</span>
+                <span class="cost">1 day · cannot be undone after 10 seconds</span>
                 <span class="detail">Undo stays up for 10 seconds.</span>
               </button>
             </div>
@@ -2458,7 +2464,7 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
       </details>
 
       <details class="fold"><summary>Show the markup for a ballot page</summary>
-        <p>Set <code>data-mode="ballot"</code> beside <code>data-type="gather"</code> on the html element. There is no rail, keep cards or recap: a column of cards and one tray. Every option needs a picture in <code>.vis</code> or, with no picture, a <code>.detail</code> line. Each single-choice card needs exactly one <code>data-rec</code>. The finished example is <code>skills/explainer-gather/examples/ballot.html</code>.</p>
+        <p>Set <code>data-mode="ballot"</code> beside <code>data-type="gather"</code> on the html element. There is no rail, keep cards or recap: a column of cards and one tray. Every option needs a picture in <code>.vis</code> or, with no picture, a <code>.detail</code> line, and a <code>.cost</code> line under its name. Each single-choice card needs exactly one <code>data-rec</code>. The finished example is <code>skills/explainer-gather/examples/ballot.html</code>.</p>
         <pre><code>&lt;p class="ballot-source"&gt;Rules on: the plan name, the date, the commit&lt;/p&gt;  &lt;!-- optional, under the h1 --&gt;
 &lt;p class="answer"&gt;4 decisions. Anything you skip goes with ★.&lt;/p&gt;
 &lt;ol class="ballot-steps"&gt;&lt;li&gt;&lt;span&gt;&lt;b&gt;Compare&lt;/b&gt; the pictures.&lt;/span&gt;&lt;/li&gt; … the third step shows &lt;span class="ballot-keycap"&gt;Copy picks&lt;/span&gt;&lt;/ol&gt;
@@ -2471,12 +2477,14 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
       &lt;button type="button" class="ballot-opt" role="radio" aria-checked="false" data-k="A" data-rec="Recommended"&gt;
         &lt;span class="vis" aria-hidden="true"&gt;&lt;!-- a mockup in spans (see .mock-*), or an img --&gt;&lt;/span&gt;
         &lt;span class="name"&gt;&lt;b&gt;A&lt;/b&gt; As you type&lt;/span&gt;
-        &lt;span class="effect"&gt;One line on what happens.&lt;/span&gt;
+        &lt;span class="cost"&gt;3 days &#183; easy to change later&lt;/span&gt;  &lt;!-- the cost, a dot, whether it can be undone --&gt;
+        &lt;span class="effect"&gt;One line on what happens, without the cost.&lt;/span&gt;
       &lt;/button&gt;
       &lt;!-- B, C: the same; only one option carries data-rec. Put the recommended option first. --&gt;
       &lt;!-- a text option: no .vis, one plain .detail line; data-warn adds a chip that names the cost --&gt;
       &lt;button type="button" class="ballot-opt" role="radio" aria-checked="false" data-k="B" data-warn="Can't undo"&gt;
         &lt;span class="name"&gt;&lt;b&gt;B&lt;/b&gt; Delete at once&lt;/span&gt;
+        &lt;span class="cost"&gt;1 day &#183; cannot be undone after 10 seconds&lt;/span&gt;
         &lt;span class="detail"&gt;One plain line on what happens.&lt;/span&gt;
       &lt;/button&gt;
     &lt;/div&gt;
@@ -2486,7 +2494,7 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
 
 &lt;!-- multi-select card: data-kind="multi"; each option is a div with its own toggle, then one Ship none --&gt;
 &lt;div class="ballot-opts" role="group" aria-labelledby="q-q4"&gt;
-  &lt;div class="ballot-opt" data-k="A" data-rec="Recommended"&gt;&lt;span class="vis" aria-hidden="true"&gt;…&lt;/span&gt;&lt;span class="name"&gt;&lt;b&gt;A&lt;/b&gt; Word count&lt;/span&gt;&lt;span class="effect"&gt;…&lt;/span&gt;
+  &lt;div class="ballot-opt" data-k="A" data-rec="Recommended"&gt;&lt;span class="vis" aria-hidden="true"&gt;…&lt;/span&gt;&lt;span class="name"&gt;&lt;b&gt;A&lt;/b&gt; Word count&lt;/span&gt;&lt;span class="cost"&gt;1 day&lt;/span&gt;&lt;span class="effect"&gt;…&lt;/span&gt;
     &lt;button type="button" class="ballot-ship" aria-pressed="false"&gt;Ship this&lt;/button&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;div class="ballot-none"&gt;&lt;button type="button" data-none aria-pressed="false"&gt;Ship none&lt;/button&gt;&lt;/div&gt;

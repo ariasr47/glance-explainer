@@ -12,6 +12,14 @@ The reader can hold about three things at once and loses them the moment they sc
 6. **Say each thing once.** The answer, the keep facts, a chapter's `.from`, its `.take` and its `.remember` line each add something the others do not. The `.take` says what the picture proves; the `.remember` line is what to carry. The checker warns when a keep fact, a `.from` (against the previous chapter's remember line) or a `.take` (against its own chapter's remember line) shares more than 60% of its content words with the line it should not copy. It reads Japanese pages too, by character pairs, so a Japanese warning is blunter.
 7. **The ask is one question.** If a decision is needed, `.ask` holds one question, two to four choices, the recommendation marked, and what happens if the reader does nothing.
 
+## The first action
+
+A decision, compare, spec, playbook or runbook page puts one `p.first-action` directly under the answer. It is the page's one primary button and one short note, so the reader knows what to do before they read anything else.
+
+- **The link** is an imperative of two to five words that names the first move: "Rule on the first one", "Read the grid", "Start step 1". Not "Click here", not "Get started", and not a question.
+- **The note** is one line of at most 14 words. It says how much is asked and what a skip does: "3 rulings, about 2 minutes. Skip one and my pick ships."
+- The link points at an element on the page (`href="#id"`). A page that asks nothing has no first action.
+
 ## Titles and headings
 
 - Sentence case everywhere: "How you ask for visuals", not "How You Ask For Visuals". Capitals are for names.
@@ -26,9 +34,10 @@ The reader can hold about three things at once and loses them the moment they sc
 - Active voice, present tense. "Sync writes career columns only" not "career columns will be written by the sync phase".
 - Concrete beats abstract. Name the file, the person, the number, the button. Avoid "the system", "various", "appropriate", "leverage".
 - No hedging stacks. One qualifier at most per sentence.
-- No em dashes and no semicolons. Each one hides a second idea; give it its own sentence. No middle dots between labels ("A · Adopt"); write "A. Adopt" or just "Adopt".
+- No em dashes and no semicolons. Each one hides a second idea; give it its own sentence. No middle dots between labels ("A · Adopt"); write "A. Adopt" or just "Adopt". The one exception is an option's cost line, which reads "3 days · easy to change later": the cost, a middle dot, whether it can be undone.
 - The answer bar is one sentence under thirty words (the checker warns at 30 and fails at 40). If it needs a second clause, the second clause is a keep-box line.
 - When the facts are made up (an example, a demo, a rehearsal), the meta line says so in its last span: "Example with made-up data". Never present invented numbers as real.
+- Dates in the meta line and the text are words: "2 October 2026", or "Monday 5 October" with a weekday. Not "2026-10-02": the body face draws a slashed zero, and a string of digits and hyphens is harder to read than a month name. Dates in code, commands and file names stay as they are.
 
 ## Jargon
 
@@ -75,6 +84,7 @@ Write native Japanese, not a word-for-word copy. The checker counts characters, 
 - **Voice.** です・ます throughout. Split long sentences instead of chaining clauses.
 - **Emphasis.** Bold, or 「」 around a term at first use. Never italics: Japanese has none, and the checker fails them.
 - **Digits and dates.** Half-width digits (3, 1,250). Dates as 2026年10月7日, not 2026-10-07.
+- **First action.** The link is a short command of verb and object, 16 characters or fewer: 「1つ目を判断する」, 「手順1を始める」. Not 「こちら」 and not a question. The note beside it is one line of 40 characters or fewer that says how much is asked and what a skip does: 「3件、約2分。飛ばすとおすすめが採用されます。」 The checker counts both by characters.
 - **Reading time.** 500 characters a minute, rounded up: 第2章 / 全6章、約1分.
 - **Time to do it.** As its own meta item: 作業 約20分. Leave it in place when the reading time is refreshed.
 - **Fixed strings.** Interface text comes from `../assets/i18n/ui.ja.json`. Leave those items untranslated so the file fills them in; never type your own word for one, or pages drift apart. A glossary term marked `keep` stays in English.

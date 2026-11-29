@@ -1522,7 +1522,7 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
   <main id="main">
     <p class="kicker">Four settings for the first release</p>
     <h1>Notes app settings</h1>
-    <p class="ballot-source">Rules on: notes app plan, 2026-10-13, commit 4be91d2</p>
+    <p class="ballot-source">Rules on: notes app plan, 13 October 2026, commit 4be91d2</p>
     <p class="answer">4 decisions, about 1 minute. Anything you skip goes with ★. Needed by Friday 16 October.</p>
 
     <ol class="ballot-steps" aria-label="How this page works">
@@ -1542,17 +1542,20 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
           <button type="button" class="ballot-opt" role="radio" aria-checked="false" data-k="A" data-rec="Recommended">
             <span class="vis" aria-hidden="true"><span class="mock-win"><span class="mock-title">Trip ideas</span><span class="mock-line" style="width:90%"></span><span class="mock-line" style="width:65%"></span><span class="mock-line" style="width:78%"></span></span><span class="mock-pill go">Saved</span></span>
             <span class="name"><b>A</b> As you type</span>
-            <span class="effect">Every pause saves the note. There is no Save button. Cost: 3 days. Easy to change later.</span>
+            <span class="cost">3 days · easy to change later</span>
+            <span class="effect">Every pause saves the note. There is no Save button.</span>
           </button>
           <button type="button" class="ballot-opt" role="radio" aria-checked="false" data-k="B">
             <span class="vis" aria-hidden="true"><span class="mock-win"><span class="mock-title">Trip ideas</span><span class="mock-line" style="width:90%"></span><span class="mock-line" style="width:65%"></span><span class="mock-line" style="width:78%"></span></span><span class="mock-pill wait">Unsaved</span> <span class="mock-btn quiet">Close</span></span>
             <span class="name"><b>B</b> When you close the note</span>
-            <span class="effect">Closing saves it. A crash can lose the last few edits. Cost: 1 day. Easy to change later.</span>
+            <span class="cost">1 day · easy to change later</span>
+            <span class="effect">Closing saves it. A crash can lose the last few edits.</span>
           </button>
           <button type="button" class="ballot-opt" role="radio" aria-checked="false" data-k="C">
             <span class="vis" aria-hidden="true"><span class="mock-win"><span class="mock-title">Trip ideas</span><span class="mock-line" style="width:90%"></span><span class="mock-line" style="width:65%"></span><span class="mock-line" style="width:78%"></span></span><span class="mock-btn">Save</span></span>
             <span class="name"><b>C</b> Only when you press Save</span>
-            <span class="effect">Nothing saves by itself. A Save button stays on screen. Cost: 1 day. Easy to change later.</span>
+            <span class="cost">1 day · easy to change later</span>
+            <span class="effect">Nothing saves by itself. A Save button stays on screen.</span>
           </button>
         </div>
         <p class="skip"><b>If you skip this:</b> A, the ★ option.</p>
@@ -1564,11 +1567,13 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
         <div class="ballot-opts" role="radiogroup" aria-labelledby="q-q2">
           <button type="button" class="ballot-opt" role="radio" aria-checked="false" data-k="A" data-rec="Recommended">
             <span class="name"><b>A</b> Trash for 30 days</span>
-            <span class="detail">The note moves to Trash. It can be restored for 30 days. Cost: 3 days, for a new Trash screen. Easy to change later.</span>
+            <span class="cost">3 days, for a new Trash screen · easy to change later</span>
+            <span class="detail">The note moves to Trash. It can be restored for 30 days.</span>
           </button>
           <button type="button" class="ballot-opt" role="radio" aria-checked="false" data-k="B" data-warn="Gone for good">
             <span class="name"><b>B</b> Delete at once, with Undo</span>
-            <span class="detail">The note is deleted now. Undo stays up for 10 seconds. Cost: 1 day. Cannot be undone after that.</span>
+            <span class="cost">1 day · cannot be undone after 10 seconds</span>
+            <span class="detail">The note is deleted now. Undo stays up for 10 seconds.</span>
           </button>
         </div>
         <p class="skip"><b>If you skip this:</b> A, the ★ option.</p>
@@ -1586,12 +1591,14 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
           <button type="button" class="ballot-opt" role="radio" aria-checked="false" data-k="A" data-rec="Recommended">
             <span class="vis" aria-hidden="true"><span class="mock-win"><span class="mock-title">Oct 12</span><span class="mock-note"><span class="mock-caret"></span></span></span></span>
             <span class="name"><b>A</b> Today's date as the title</span>
-            <span class="effect">The title reads Oct 12. You can rename it. Cost: half a day. Easy to change later.</span>
+            <span class="cost">Half a day · easy to change later</span>
+            <span class="effect">The title reads Oct 12. You can rename it.</span>
           </button>
           <button type="button" class="ballot-opt" role="radio" aria-checked="false" data-k="B">
             <span class="vis" aria-hidden="true"><span class="mock-win"><span class="mock-title">Untitled</span><span class="mock-note"><span class="mock-caret"></span></span></span></span>
             <span class="name"><b>B</b> A blank page</span>
-            <span class="effect">An empty note. The title comes from the first line. Cost: none, it works this way today.</span>
+            <span class="cost">0 days · it works this way today</span>
+            <span class="effect">An empty note. The title comes from the first line.</span>
           </button>
         </div>
         <p class="skip"><b>If you skip this:</b> A, the ★ option.</p>
@@ -1604,19 +1611,22 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
           <div class="ballot-opt" data-k="A" data-rec="Recommended">
             <span class="vis" aria-hidden="true"><span class="mock-win"><span class="mock-line" style="width:90%"></span><span class="mock-line" style="width:70%"></span><span class="mock-line" style="width:80%"></span></span><span class="mock-note">128 words</span></span>
             <span class="name"><b>A</b> Word count</span>
-            <span class="effect">Shows how many words the note has. Cost: 1 day.</span>
+            <span class="cost">1 day</span>
+            <span class="effect">Shows how many words the note has.</span>
             <button type="button" class="ballot-ship" aria-pressed="false">Ship this</button>
           </div>
           <div class="ballot-opt" data-k="B" data-rec="Recommended">
             <span class="vis" aria-hidden="true"><span class="mock-win"><span class="mock-row"><span>Shopping</span><span class="mock-chip">Pinned</span></span><span class="mock-row"><span>Trip ideas</span></span></span></span>
             <span class="name"><b>B</b> Pinned notes</span>
-            <span class="effect">Pin a note to keep it at the top of the list. Cost: 2 days.</span>
+            <span class="cost">2 days</span>
+            <span class="effect">Pin a note to keep it at the top of the list.</span>
             <button type="button" class="ballot-ship" aria-pressed="false">Ship this</button>
           </div>
           <div class="ballot-opt" data-k="C">
             <span class="vis" aria-hidden="true"><span class="mock-win"><span class="mock-title">Trip ideas</span><span class="mock-chip">#travel</span><span class="mock-chip">#2027</span></span></span>
             <span class="name"><b>C</b> Tags</span>
-            <span class="effect">Label notes with words like work or home. Cost: 3 days.</span>
+            <span class="cost">3 days</span>
+            <span class="effect">Label notes with words like work or home.</span>
             <button type="button" class="ballot-ship" aria-pressed="false">Ship this</button>
           </div>
         </div>

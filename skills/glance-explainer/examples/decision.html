@@ -1542,9 +1542,11 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
     <div class="focus-nav" aria-live="polite"><button type="button" data-prev>Previous</button><span class="where"></span><button type="button" data-next>Next</button></div>
     <p class="kicker">Ted needs three rulings from Mara</p>
     <h1>Three rulings for version 2.4</h1>
-    <div class="meta"><span>Reading time about 8 minutes</span><span>Written 2026-10-02</span><span>For: Mara</span><span>Answer by Monday 5 October</span><span>Example with made-up data</span></div>
+    <div class="meta"><span>Reading time about 8 minutes</span><span>Written 2 October 2026</span><span>For: Mara</span><span>Answer by Monday 5 October</span><span>Example with made-up data</span></div>
 
     <p class="answer">For sharing in 2.4, I recommend edit access at launch, keeping both copies when two people clash, and a free limit of 3 shared notebooks.</p>
+
+    <p class="first-action"><a href="#edit">Rule on the first one</a> <span>3 rulings, about 2 minutes. Skip one and my pick ships.</span></p>
 
     <div class="keep">
       <strong>Keep in your head (only these)</strong>
@@ -1556,7 +1558,7 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
     </div>
 
     <section class="glance" aria-labelledby="glance-h">
-      <div class="glance-head"><h2 id="glance-h">Your three rulings</h2><span class="chip decide">Rule on the first one first</span></div>
+      <div class="glance-head"><h2 id="glance-h">Your three rulings</h2><span class="chip decide">Needs your ruling</span></div>
       <div class="rulings"></div>
       <p class="take"><b>Take:</b> my pick is starred in each row, and the first ruling still waiting is the tinted one.</p>
     </section>
@@ -1625,12 +1627,12 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
           <div class="option" data-rec="My pick">
             <h4>Let them edit</h4>
             <ul><li class="plus">Lists and trip plans work</li><li class="plus">Nothing to ship twice</li><li class="minus">4 more days of build</li><li class="minus">Two people can clash</li></ul>
-            <p class="cost">Cost: 8 build days. Hard to undo once people write.</p>
+            <p class="cost">8 build days · hard to undo once people write</p>
           </div>
           <div class="option">
             <h4>View only</h4>
             <ul><li class="plus">Ships in 4 days</li><li class="plus">Nothing can clash</li><li class="minus">The other person cannot add a word</li><li class="minus">Editing waits for 2.5</li></ul>
-            <p class="cost">Cost: 4 build days, and a headline feature that only reads. Easy to undo: editing follows in 2.5.</p>
+            <p class="cost">4 build days · easy to undo, editing follows in 2.5</p>
           </div>
         </div>
         <p class="nothing"><b>If you do nothing:</b> my pick ships, so people can edit. View only, the smaller job, is not built.</p>
@@ -1700,12 +1702,12 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
           <div class="option" data-rec="My pick">
             <h4>Keep both copies</h4>
             <ul><li class="plus">Nobody loses words</li><li class="plus">The copy is named after its writer</li><li class="minus">Someone tidies up the copies</li></ul>
-            <p class="cost">Cost: 2 build days. Easy to undo.</p>
+            <p class="cost">2 build days · easy to undo</p>
           </div>
           <div class="option" data-warn="Silently loses words">
             <h4>Last write wins</h4>
             <ul><li class="plus">Nothing to tidy up</li><li class="plus">No extra build</li><li class="minus">The earlier words vanish with no sign</li></ul>
-            <p class="cost">Cost: someone's words, unannounced. Hard to undo: lost words stay lost.</p>
+            <p class="cost">Someone's words, unannounced · hard to undo, lost words stay lost</p>
           </div>
         </div>
         <p class="nothing"><b>If you do nothing:</b> my pick ships, so both copies are kept. Last write wins, which the sync server does today, is switched off.</p>
@@ -1750,12 +1752,12 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
           <div class="option" data-rec="My pick">
             <h4>A limit of 3</h4>
             <ul><li class="plus">Hosting cost stays predictable</li><li class="plus">It is easy to raise later</li><li class="minus">Some people hit it in week one</li></ul>
-            <p class="cost">Cost: 1 build day for the upgrade prompt. Easy to undo.</p>
+            <p class="cost">1 build day for the upgrade prompt · easy to undo</p>
           </div>
           <div class="option" data-warn="Hard to take back">
             <h4>Unlimited</h4>
             <ul><li class="plus">Nothing to explain</li><li class="plus">No extra build</li><li class="minus">Hosting cost grows with every notebook</li></ul>
-            <p class="cost">Cost: a limit added later feels like a loss. Hard to undo.</p>
+            <p class="cost">A limit added later feels like a loss · hard to undo</p>
           </div>
         </div>
         <p class="nothing"><b>If you do nothing:</b> my pick ships, a limit of 3 shared notebooks per free account.</p>

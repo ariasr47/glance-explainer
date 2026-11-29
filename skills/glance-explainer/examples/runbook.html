@@ -1542,9 +1542,11 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
     <div class="focus-nav" aria-live="polite"><button type="button" data-prev>Previous</button><span class="where"></span><button type="button" data-next>Next</button></div>
     <p class="kicker">A procedure, step by step</p>
     <h1>Cutting a plugin release</h1>
-    <div class="meta"><span>Reading time about 8 minutes</span><span>Written 2026-10-16</span><span>For: the maintainer</span><span>About 25 min to do</span></div>
+    <div class="meta"><span>Reading time about 8 minutes</span><span>Written 16 October 2026</span><span>For: the maintainer</span><span>About 25 min to do</span></div>
 
     <p class="answer">Cut a release in 11 steps: bump the version, pass the checks, merge, tag, publish, then update your own copy.</p>
+
+    <p class="first-action"><a href="#needs">Check your four tools</a> <span>11 steps, about 25 minutes. Stop if a step fails twice.</span></p>
 
     <div class="keep">
       <strong>Keep in your head (only these)</strong>
@@ -1605,20 +1607,20 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
       <p class="from"><b>Before this:</b> your tools answer and main is clean. Now the branch.</p>
 
       <ol class="runbook">
-        <li><b>Start a release branch in its own worktree.</b> <span class="chip">1 min</span>
+        <li data-time="1 min"><b>Start a release branch in its own worktree.</b>
           <pre class="cmd"><code>git worktree add .claude/worktrees/release-1.9.0 -b release/1.9.0 main
 cd .claude/worktrees/release-1.9.0</code></pre>
           <p class="check"><b>Check:</b> <code>git worktree list</code> shows the new folder on <code>[release/1.9.0]</code>.</p>
           <p class="fail"><b>If it fails:</b> if the branch exists, drop <code>-b release/1.9.0 main</code> and name the branch last.</p></li>
-        <li><b>Set the version in the manifest and the template.</b> <span class="chip">1 min</span>
+        <li data-time="1 min"><b>Set the version in the manifest and the template.</b>
           <pre class="cmd"><code>sed -i 's/1\.8\.1/1.9.0/' .claude-plugin/plugin.json skills/glance-explainer/assets/template.html</code></pre>
           <p class="check"><b>Check:</b> <code>git diff --stat</code> shows one changed line in each file.</p>
           <p class="fail"><b>If it fails:</b> any other count is a stray match. Undo and edit by hand.</p></li>
-        <li><b>List what shipped, then write the changelog section.</b> <span class="chip">5 min</span>
+        <li data-time="5 min"><b>List what shipped, then write the changelog section.</b>
           <pre class="cmd"><code>git log --oneline v1.8.1..main</code></pre>
           <p class="check"><b>Check:</b> <code>grep -n '^## ' CHANGELOG.md</code> lists <code>## 1.9.0</code> above <code>## 1.8.1</code>.</p>
           <p class="fail"><b>If it fails:</b> move the new section above the newest release.</p></li>
-        <li><b>Find the template's <dfn>hash</dfn>, a fingerprint, for the upgrader.</b> <span class="chip">2 min</span>
+        <li data-time="2 min"><b>Find the template's <dfn>hash</dfn>, a fingerprint, for the upgrader.</b>
           <pre class="cmd"><code>node skills/glance-explainer/scripts/upgrade.mjs --hash skills/glance-explainer/assets/template.html</code></pre>
           <p class="check"><b>Check:</b> 16 hex digits print. If the <code>KNOWN</code> list in <code>upgrade.mjs</code> lacks them, add <code>'digits': '1.9.0',</code>.</p>
           <p class="fail"><b>If it fails:</b> run it from the top folder.</p></li>
@@ -1639,16 +1641,16 @@ cd .claude/worktrees/release-1.9.0</code></pre>
       <p class="from"><b>Before this:</b> the branch is ready to test. Next you upgrade the pages and run both checks.</p>
 
       <ol class="runbook" start="5">
-        <li><b>Bring the shipped pages to the new mark.</b> <span class="chip">2 min</span>
+        <li data-time="2 min"><b>Bring the shipped pages to the new mark.</b>
           <pre class="cmd"><code>node skills/glance-explainer/scripts/upgrade.mjs skills/glance-explainer/assets/gallery.html skills/glance-explainer/examples skills/explainer-gather/examples docs/index.html docs/roadmap.html</code></pre>
           <p class="check"><b>Check:</b> every line says <code>version mark set</code>, <code>upgraded</code> or <code>already current</code>.</p>
           <p class="fail"><b>If it fails:</b> <code>skipped: custom styles</code> means hand edits. Paste the template's style and script in.</p></li>
-        <li><b>Run both checks.</b> <span class="chip">3 min</span>
+        <li data-time="3 min"><b>Run both checks.</b>
           <pre class="cmd"><code>node tools/check-repo.mjs
 claude plugin validate --strict .</code></pre>
           <p class="check"><b>Check:</b> they end with <code>all checks passed</code> and <code>Validation passed</code>, and both exit 0.</p>
           <p class="fail"><b>If it fails:</b> fix each FAIL line. A mark mismatch means step 2 missed a number.</p></li>
-        <li><b>Commit, push and open the pull request.</b> <span class="chip">3 min</span>
+        <li data-time="3 min"><b>Commit, push and open the pull request.</b>
           <pre class="cmd"><code>git add -A &amp;&amp; git commit -m "chore(release): 1.9.0"
 git push -u origin release/1.9.0
 gh pr create --title "Release 1.9.0: public examples" --fill</code></pre>
@@ -1671,22 +1673,22 @@ gh pr create --title "Release 1.9.0: public examples" --fill</code></pre>
       <p class="from"><b>Before this:</b> your local checks passed. Now it goes public.</p>
 
       <ol class="runbook" start="8">
-        <li><b>Merge the pull request and delete its branch.</b> <span class="chip">2 min</span> <span class="chip">Undo: revert</span>
+        <li data-time="2 min"><b>Merge the pull request and delete its branch.</b> <span class="chip">Undo: revert</span>
           <pre class="cmd"><code>gh pr merge --merge
 git push origin --delete release/1.9.0</code></pre>
           <p class="check"><b>Check:</b> after <code>git fetch</code>, <code>git log origin/main -1 --oneline</code> names your pull request.</p>
           <p class="fail"><b>If it fails:</b> if main moved, merge origin/main and push.</p></li>
-        <li><b>Tag the merge and push the tag.</b> <span class="chip">1 min</span> <span class="chip">Undo: delete tag</span>
+        <li data-time="1 min"><b>Tag the merge and push the tag.</b> <span class="chip">Undo: delete tag</span>
           <pre class="cmd"><code>git tag -a v1.9.0 -m "1.9.0: public examples" origin/main
 git push origin v1.9.0</code></pre>
           <p class="check"><b>Check:</b> <code>git ls-remote --tags origin v1.9.0</code> lists the tag.</p>
           <p class="fail"><b>If it fails:</b> <code>already exists</code> means someone tagged it. Read <code>git show v1.9.0</code>.</p></li>
-        <li><b>Create the GitHub release from the changelog.</b> <span class="chip">3 min</span> <span class="chip">No way back after update</span>
+        <li data-time="3 min"><b>Create the GitHub release from the changelog.</b> <span class="chip stop">Can't undo</span>
           <pre class="cmd"><code>sed -n '/^## 1.9.0/,/^## 1.8.1/{//!p}' CHANGELOG.md &gt; ../notes.md
 gh release create v1.9.0 --title "1.9.0: public examples" --notes-file ../notes.md</code></pre>
           <p class="check"><b>Check:</b> <code>gh release view v1.9.0</code> prints the title and the 1.9.0 changelog text.</p>
           <p class="fail"><b>If it fails:</b> <code>../notes.md</code> must hold only the 1.9.0 section.</p></li>
-        <li><b>Update your own copy.</b> <span class="chip">2 min</span>
+        <li data-time="2 min"><b>Update your own copy.</b>
           <pre class="cmd"><code>claude plugin marketplace update glance-explainer
 claude plugin update glance-explainer@glance-explainer</code></pre>
           <p class="check"><b>Check:</b> after a restart, <code>claude plugin list</code> shows <code>Version: 1.9.0</code>.</p>
