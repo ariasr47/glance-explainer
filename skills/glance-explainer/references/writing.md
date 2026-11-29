@@ -57,7 +57,7 @@ Calm, direct, warm. No exclamation marks. No "simply" or "just" (they shame the 
 
 ## Time to do it
 
-A page for doing something (a runbook, a playbook, a teach page, and the install step of a public page) says how long the doing takes as well as how long the reading takes. Put it in the meta line as its own item: `about 20 min to do`. The reading time is for the reader; the task time is for the person who must find an hour. Assemble.mjs leaves that item alone when it refreshes the reading time.
+A page for doing something (a runbook, a playbook, a teach page, and the install step of a public page) says how long the doing takes as well as how long the reading takes. Put it in the meta line as its own item: `About 20 min to do`. The reading time is for the reader; the task time is for the person who must find an hour. Assemble.mjs leaves that item alone when it refreshes the reading time.
 
 ## Numbers
 

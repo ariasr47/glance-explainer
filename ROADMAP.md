@@ -1,6 +1,6 @@
 # Roadmap
 
-What comes next and why, as of 15 November 2026. The plugin is free and MIT licensed, and it will stay that way. To ask for something, [open an issue](https://github.com/ariasr47/glance-explainer/issues/new/choose). A request from someone who has used a page moves an item up faster than anything else.
+What comes next and why, as of 29 November 2026. The plugin is free and MIT licensed, and it will stay that way. To ask for something, [open an issue](https://github.com/ariasr47/glance-explainer/issues/new/choose). A request from someone who has used a page moves an item up faster than anything else.
 
 **Focus.** Decision pages for readers who can't hold a long document, checked before they ship. Work that makes pages more trustworthy, easier to install or easier to read comes before new page types.
 
@@ -45,6 +45,7 @@ On 12 December 2026 this roadmap is reviewed against outside feedback and the re
 
 ## Recently shipped
 
+- **2.4.1:** a polish round from a design assessment: the take line is plain text, lines are shorter, the ask's choices sit in even rows, and a wide comparison says it scrolls on a phone.
 - **2.4.0:** each fact is said once (keep facts add to the answer, "Before this" lines point forward), and each page type gets the part its readers look for, from a decide-by date to an owner on every incident follow-up.
 - **2.3.0:** fixes from a nine-reviewer deep review: one chapter at a time, bottom bars, Windows High Contrast, print, the decision skip rule, six example pages, and a guide to choosing the page type.
 - **2.2.1:** sharper skill descriptions, so the skills load for the requests people make: 57 of 57 test runs, up from 47.

@@ -14,7 +14,7 @@ The reader has severe ADHD and a short working memory. Concretely:
 - They need the point on the first screen. So the answer is the headline, the three keep facts sit beside it, and the type's own picture comes next, before any chapter.
 - They skim first and read second, if at all. So the page must work as a skim: answer, glance, chapter map, diagram captions, remember lines. Skim mode makes this literal.
 - Finishing something feels good and keeps them going. So chapters have a done checkbox and the rail shows progress.
-- Dense text is a wall. So paragraphs are short, type is large, lines are 62 characters, and the machinery lives in folds.
+- Dense text is a wall. So paragraphs are short, type is large, lines run about 65 characters, and the machinery lives in folds.
 
 ## Page identity
 
@@ -74,7 +74,7 @@ A `:lang(ja)` block in the template swaps the type system when `<html lang="ja">
 | Heading face | Lexend | BIZ UDPGothic bold (700, the face has no 600); one family for all Japanese text |
 | Code face | Atkinson Hyperlegible Mono | BIZ UDGothic, the monospaced sibling |
 | Line height | 1.6 body, 1.15 headings | 1.75 body, 1.4 headings, 1.5 answer bar |
-| Measure | 62 characters | about 36 em (30 to 40 full-width characters) |
+| Measure | 54ch, about 65 characters | about 36 em (30 to 40 full-width characters) |
 | Letter spacing | none, headings -0.01 em | 0.03 em body; 0.02 em headings with proportional kana (`palt`) |
 | Emphasis | bold, no italics by rule | bold or 「 」; italics forbidden, Japanese has none |
 | Line breaking | `text-wrap: pretty`, manual hyphens | `line-break: strict` (no small kana or 。 at a line start), `word-break: auto-phrase` (breaks between phrases), no hyphenation |
@@ -114,7 +114,7 @@ Radius follows hierarchy: chapters 18 px, components 10 px, chips full. Borders 
 
 From 1100 px the rail is the chapter map and `ol.map` is hidden. Below 1100 px the rail is hidden, the 4 px progress bar stays at the top, and `ol.map` is a compact list. The Reading tools button sits in the rail on a wide screen and at the end of `.meta` on a narrow one.
 
-Prose stays inside 62 ch. Figures, flows, decision grids, status boards and timelines may use the full column width. The eye reads left aligned text and left to right diagrams; nothing is centred except labels inside boxes.
+Prose stays inside 54ch, about 65 characters a line. Figures, flows, decision grids, status boards and timelines may use the full column width. The eye reads left aligned text and left to right diagrams; nothing is centred except labels inside boxes.
 
 ## The component vocabulary
 
@@ -138,7 +138,7 @@ Each component encodes one kind of information. Use it only for that. Full marku
 | Chapter map | `ol.map` | What the chapters are and what each gives | 3 to 7 entries, one line each. Optional in a playbook, where the phase strip navigates. A compact list under 1100 px, and hidden from 1100 px, where the rail is the map |
 | Rail as chapter map | `nav.rail` | The chapters, always in view on a wide screen | From 1100 px. The script adds to each `.rail a` that has a matching `.map a` the map item's `span` text and the chapter's minutes, read from the kicker. The `.dot` is a 26 px numbered circle. The current item is a white card with a filled `--here` circle, and a read item shows ✓ in `--go`. Under the list sits "2 of 5 read" with a 6 px bar, derived from the done or answered state. A public page has no Done control and no progress line |
 | Chapter | `section.chapter` | One idea | Has a kicker with position and time, `.from`, a body, optional folds, one `.remember` |
-| Quiet chapter frame | `p.from`, `.take`, `details.fold`, `p.remember`, and the chapter header | Fewer frames, so the picture stands out | `p.from` is one quiet line: a small corner-arrow icon and a bold lead, no grey box. `.take` has no bar: under a figure it is the caption below a hairline, under any other component a plain line with a hairline above, with a `--here` bold lead. A fold's summary is a 46 px row with a chevron and hairlines, no fill. `p.remember` is a `--memory` strip with a bookmark icon. In the header, Read aloud and Done are 44 px icon buttons (a speaker and a check), and their words stay in the markup as the accessible name. Done checked shows the check in `--go` |
+| Quiet chapter frame | `p.from`, `.take`, `details.fold`, `p.remember`, and the chapter header | Fewer frames, so the picture stands out | `p.from` is one quiet line: a small corner-arrow icon and a bold lead, no grey box. `.take` has no bar: under a figure it is the caption below a hairline, under any other component a plain line with a hairline above, with a bold lead in the ink colour (not `--here`: it is not a link or a place). A fold's summary is a 46 px row with a chevron and hairlines, no fill. `p.remember` is a `--memory` strip with a bookmark icon. In the header, Read aloud and Done are 44 px icon buttons (a speaker and a check), and their words stay in the markup as the accessible name. Done checked shows the check in `--go` |
 | Carry-forward | `p.from` | The one prior fact this chapter needs | Restated in new words, never "as above" and never a copy of the previous chapter's remember line; ideally it points forward ("You know X; now Y") |
 | Remember line | `p.remember` | The one sentence to keep from the chapter | Copied verbatim into the recap (kept so until the 12 December reader test). The take line under the picture does not repeat it |
 | Figure | `figure.figure` + `figcaption.take` | A relationship that prose cannot hold | Always has a take-away caption. Scrolls sideways on a phone; an `svg.narrow` twin replaces the wide drawing there |

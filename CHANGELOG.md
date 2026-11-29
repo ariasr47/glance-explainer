@@ -2,6 +2,21 @@
 
 Each release is a git tag and the `version` in `.claude-plugin/plugin.json`. Pages carry their own copy of the template, so a fix reaches a page only when the page is made again.
 
+## 2.4.1 (2026-11-29)
+
+A polish round from a design assessment of the 2.4.0 pages: the changes that needed no design decision. The larger ones (the first screen, the keep cards, nested boxes, one way to mark state) go to a design canvas first. Run `upgrade.mjs` on an older page to get these.
+
+### Changed
+- **Shorter lines.** Body text runs about 57 to 72 characters a line, down from 76 to 82 (`--measure` is 54ch; the body face's 0 is wide). Figures, grids and tables keep the full width.
+- **The take line is plain text.** "Take:" and "Take from this:" were the colour of a link and of "You are here", and are neither. They are now the ink colour, in bold.
+- **The ask's choices sit in even rows:** four choices are two and two on a wide screen, never three and one, and each is full width on a phone.
+- **A wide comparison says it scrolls.** When a `table.grid` is wider than its box (a phone), its right edge fades and one line reads "Scroll sideways for more columns". Both go away at the last column, and neither appears when the grid fits.
+- **Long flows wrap cleanly.** Seven or eight `ol.flow` steps sit in rows of four and nine or more in rows of three; the step that ends a row no longer draws a connector to nothing.
+
+### Fixed
+- The roadmap page's eyebrow still said 29 October after the 15 November update; it and `ROADMAP.md` now both say 29 November.
+- Task time is written the same way everywhere, starting with a capital like the other meta items: `About 20 min to do`.
+
 ## 2.4.0 (2026-11-15)
 
 Step B of the 14 November deep review: say each fact once, and give each page type the part its readers look for. No new controls; those wait for a design round. The recap stays a copy of the remember lines until the 12 December reader test rules on it. Run `upgrade.mjs` on an older page to get the reader-tool changes.
