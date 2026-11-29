@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="glance-explainer 2.4.0">
+<meta name="generator" content="glance-explainer 2.4.1">
 <meta name="color-scheme" content="light dark">
 <title>Where six side projects stand</title>
 <meta name="description" content="A Sunday check on six side projects: a notes app, a recipe site, a cycling-route map, a household budget sheet, a podcast feed and a photo-backup script. Which two need you this week, what moved, what is blocked and what waits. Example with made-up data.">
@@ -55,7 +55,7 @@
   --size-s: .889rem;   /* 16 */
   --size-xs: .778rem;  /* 14 */
   /* layout */
-  --measure: 62ch;     /* prose width */
+  --measure: 54ch;     /* prose width: about 68 characters a line in the body face, whose 0 is wide */
   --wide: 1120px;      /* page width, diagrams may use all of it */
   --rail: 232px;
   --gap: 1.5rem;
@@ -336,7 +336,7 @@ html[data-type="public"] .chapter > header label { display: none; }
 .take { margin: .9rem 0 0; padding: .75rem 0 0; border-top: 1px solid var(--line); font-size: var(--size-s); line-height: 1.5; max-width: none; }
 .figure .take { border-top-color: var(--line-strong); }
 .chapter > .take { margin: -.75rem 0 1.5rem; }
-.take b { color: var(--here); font-family: var(--font-head); font-weight: 600; }
+.take b { color: var(--ink); font-family: var(--font-head); font-weight: 600; }
 /* svg diagram vocabulary: use these classes on shapes so both themes work */
 .d-box { fill: var(--card); stroke: var(--line-strong); stroke-width: 1.5; }
 .d-box-here { fill: var(--here-tint); stroke: var(--here); stroke-width: 2; }
@@ -376,6 +376,11 @@ html[data-type="public"] .chapter > header label { display: none; }
 @media (min-width: 700px) {
   .flow:has(> li:nth-child(5)):not(:has(> li:nth-child(7))) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .flow:has(> li:nth-child(5)):not(:has(> li:nth-child(7))) > li:nth-child(3)::after { display: none; }
+  /* seven or eight steps sit in rows of four, nine or more in rows of three; the step that ends a row points at nothing */
+  .flow:has(> li:nth-child(7)):not(:has(> li:nth-child(9))) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .flow:has(> li:nth-child(7)):not(:has(> li:nth-child(9))) > li:nth-child(4n)::after { display: none; }
+  .flow:has(> li:nth-child(9)) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .flow:has(> li:nth-child(9)) > li:nth-child(3n)::after { display: none; }
   .flow li:not(:last-child)::after { content: ""; position: absolute; right: -.75rem; top: 50%; width: .75rem; height: 2px; background: var(--line-strong); }
 }
 
@@ -489,7 +494,13 @@ html[data-type="public"] .chapter > header label { display: none; }
   .grid :is(thead th:first-child, tbody th) { position: sticky; left: 0; z-index: 1; width: 7.5rem; min-width: 7.5rem; max-width: 7.5rem; border-right: 1px solid var(--line-strong); }
   .grid tbody tr.group th { position: static; width: auto; min-width: 0; max-width: none; border-right: 0; }  /* a band spans every column, so it scrolls with them */
 }
-@media print { .grid-wrap { overflow: visible; } }
+/* a grid wider than its box says so: the right edge fades and one line names the way, until the reader reaches the last column */
+.scroll-hint { display: none; margin: 1rem 0 .4rem; color: var(--ink-soft); font-size: var(--size-s); }
+.scroll-hint::after { content: " →"; }
+.scroll-hint:has(+ .grid-wrap[data-more]) { display: block; }
+.scroll-hint:has(+ .grid-wrap[data-more]) + .grid-wrap { margin-top: 0; }
+.grid-wrap[data-more] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); }
+@media print { .grid-wrap { overflow: visible; -webkit-mask-image: none; mask-image: none; } .scroll-hint { display: none !important; } }
 
 /* ---------- 9c. Lanes: now, next, later (roadmap) ---------- */
 /* A lane says what it means in one line (p.lane-note: horizon, confidence, order). A card says its state in a word that CSS writes
@@ -875,7 +886,7 @@ section.glance > * { min-width: 0; margin-top: 0; margin-bottom: 0; }  /* the gl
 .glance-head .chip.go { background: var(--go-tint); } .glance-head .chip.wait { background: var(--wait-tint); } .glance-head .chip.stop { background: var(--stop-tint); }
 .glance-head .chip.decide { background: var(--decide-tint); } .glance-head .chip.here { background: var(--here-tint); }
 .glance > .take { margin: 0; padding: .7rem 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; font-size: var(--size-s); line-height: 1.5; max-width: none; }
-.glance .take b { color: var(--here); }
+.glance .take b { color: var(--ink); }
 .glance .status { border-width: 1px 0; border-radius: 0; }  /* rows between hairlines: the glance is already the card */
 section.glance > h3, .duo > div > h3:first-child { margin: 0 0 .55rem; font: 600 .833rem/1.3 var(--font-head); color: var(--ink-soft); }
 section.glance > h3 { margin-bottom: -.5rem; }  /* a heading keeps close to the list it names */
@@ -1108,7 +1119,8 @@ details.fold > :last-child { padding-bottom: 1rem; }
 .recap ol { margin: 0; padding-left: 1.4rem; font-size: .917rem; }
 .ask { margin: 0 0 2rem; padding: 1.25rem 1.5rem; border: 2.5px solid var(--decide); border-radius: var(--r-chapter); background: var(--card); }
 .ask h2 { margin-bottom: .5rem; }
-.ask .choices { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0 .5rem; }
+.ask .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .6rem; margin: 1rem 0 .5rem; }
+@media (min-width: 560px) { .ask .choices:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }  /* four choices sit two and two, never three and one */
 .ask .choices > * { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .15rem .6rem; min-height: 44px; padding: .55rem 1.1rem; text-align: left; border-radius: var(--r-comp); border: 1.5px solid var(--line-strong); background: var(--card); color: var(--ink); font-family: var(--font-head); font-weight: 600; text-decoration: none; }
 .ask .choices > *[data-rec] { border-color: var(--decide); background: var(--decide-tint); }
 .ask .choices > [aria-pressed="true"] { border-color: var(--here); box-shadow: 0 0 0 2px var(--here); }
@@ -2113,6 +2125,14 @@ qa('.views').forEach(v => {
 
 /* mini-map: light this chapter's node, dim the rest */
 qa('.minimap').forEach(m => qa('[data-node]', m).forEach(n => n.classList.add(n.dataset.node === m.dataset.lit ? 'is-lit' : 'is-dim')));
+
+/* grids: a comparison wider than its box (a phone) gets a line that says it scrolls, and loses it at the last column. Nothing is added when the grid fits. */
+Object.assign(T.en, { more: 'Scroll sideways for more columns' }); Object.assign(T.ja, { more: '横にスクロールできます' });
+qa('.grid-wrap').forEach(w => {
+  const hint = make('div', 'scroll-hint', L.more); hint.setAttribute('aria-hidden', 'true'); w.before(hint);
+  const upd = () => w.toggleAttribute('data-more', w.scrollWidth - w.clientWidth - w.scrollLeft > 8);
+  w.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); addEventListener('load', upd); upd();
+});
 
 /* commands: every pre.cmd gets a Copy button. The command reads fine without it. copy() and flash() are the gather bar's own, defined below and used only on click. */
 Object.assign(T.en, { copy: 'Copy', copied: 'Copied' }); Object.assign(T.ja, { copy: 'コピー', copied: 'コピーしました' });

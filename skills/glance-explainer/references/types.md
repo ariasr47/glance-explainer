@@ -226,7 +226,7 @@ One chapter per kind of promise, in the customer's words: what you can do, what 
 
 `ul.promises`: each item is one bold lead and one plain sentence, and each carries `data-evidence` holding the file and line or the URL that backs it. The attribute is not displayed. A `details.fold` titled "How we know" lists the evidence in words.
 
-**The page must also hold:** the install step and the promises on the first screen, in the customer's words. The install step says how long the doing takes, as its own meta item (`about 20 min to do`).
+**The page must also hold:** the install step and the promises on the first screen, in the customer's words. The install step says how long the doing takes, as its own meta item (`About 20 min to do`).
 
 ### Checker rules
 At least one `ul.promises`. It fails when the page has a `section.ask`, and for each promise whose `data-evidence` is missing or empty. It warns for each jargon word outside the folds, in the answer bar, the keep box and the chapters: API, backend, endpoint, database, server, JSON, OCR, LLM, token, deploy, repo, commit, branch, CI, schema, pipeline. Whole words only, plurals included.
@@ -247,7 +247,7 @@ One chapter per layer or step of the system, the easiest first. Each shows its i
 
 `dl.term` under the first use of each new word (a chapter with no new word needs none). A picture in every chapter: `ol.flow` for a sequence, a `figure.figure` for a branch or a layer diagram. `p.from` restating what the last chapter gave.
 
-**The page must also hold:** what the reader must already know, in one line before chapter 1; and a way to check yourself: three to five plain questions, with the answers in a `details.fold`. The meta line gives the time to do the exercise as its own item (`about 20 min to do`).
+**The page must also hold:** what the reader must already know, in one line before chapter 1; and a way to check yourself: three to five plain questions, with the answers in a `details.fold`. The meta line gives the time to do the exercise as its own item (`About 20 min to do`).
 
 ### Checker rules
 At least one `dl.term`. An `ol.layers` fails unless it has exactly one `li.here`.
@@ -310,7 +310,7 @@ What you need before you start. The procedure, in chapters of five steps or fewe
 
 `ol.runbook`. Every step has a bold sentence that starts with a verb, its command in `pre.cmd`, a `p.check` that says how to know it worked (the command that proves it), and a `p.fail` that says what to do if it did not. The template script gives every `pre.cmd` a Copy button, and the page reads fine without it.
 
-**The page must also hold:** the time each step takes, in or beside its bold sentence; a stop rule (when to stop and not carry on, in one line before the first step or in the "goes wrong" chapter); and a mark on every step that cannot be undone, a `span.chip` reading "Can't undo" at the start of its bold sentence. The meta line gives the time to do the whole procedure as its own item (`about 20 min to do`).
+**The page must also hold:** the time each step takes, in or beside its bold sentence; a stop rule (when to stop and not carry on, in one line before the first step or in the "goes wrong" chapter); and a mark on every step that cannot be undone, a `span.chip` reading "Can't undo" at the start of its bold sentence. The meta line gives the time to do the whole procedure as its own item (`About 20 min to do`).
 
 ### Checker rules
 At least one `ol.runbook`. It fails for each step that lacks a `p.check` with text or a `p.fail` with text. A `div.runbook-overview` fails on a page with no `ol.runbook`.
@@ -419,7 +419,7 @@ Up to ten chapters, not seven. In this order: before and after; what the audienc
 
 The decisions are one `fieldset.answer-field[data-kind="choice"]` per question. The recommended option's label carries `data-rec="Recommended"` (or "My pick"), which shows a ★ chip. One `.collect` bar sits outside the chapters. The header may hold a `figure.thesis`, a small SVG drawing of the outcome, which sits beside the title from 1100 px and under it on a phone.
 
-**The page must also hold:** the decisions the plan needs, listed near the top with a link to where each is answered (the answer fields stay at the end); a way back (`div.undo`) that gives a time window (how long it can be undone) and a cost; and the time to do the whole plan, as its own meta item (`about 20 min to do`, or the span in days).
+**The page must also hold:** the decisions the plan needs, listed near the top with a link to where each is answered (the answer fields stay at the end); a way back (`div.undo`) that gives a time window (how long it can be undone) and a cost; and the time to do the whole plan, as its own meta item (`About 20 min to do`, or the span in days).
 
 ### Checker rules
 At least one `.phase-strip`, `.phases`, `.undo` and `.risks`. It fails for each phase without a `p.impact` that has text, for each `article.risk` without a `data-level` of high, medium or low or without a `p.kept` that has text, and for each phase-strip link whose target `id` does not exist. It warns when there is no `.answer-field` ("a playbook usually ends with the decisions it needs"), when answer fields have no `.collect` bar or no `data-q`, and when a `.phase-strip` has fewer than three segments. The compare rule does not count a `tr.group` as a criterion row. The chapter limit is ten.

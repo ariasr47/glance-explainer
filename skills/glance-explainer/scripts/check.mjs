@@ -627,7 +627,7 @@ find('answer-field').forEach((f, i) => {
   const fresh = asLatest || (generator && atLeast(generator, [2, 4, 0]));
   const meta = strip(find('meta', 'div')[0]?.inner || '');
   if (fresh && ['runbook', 'playbook', 'teach'].includes(type) && !(ja ? /作業\s*約?\s*\d/ : /\d\s*(?:min|minutes?|hours?|h)\s+to\s+(?:do|follow|run|complete|work)/i).test(meta))
-    warn(`data-type="${type}": the meta line gives no task time; a page for doing something says how long the doing takes, as its own item (${ja ? '作業 約20分' : 'about 20 min to do'})`);
+    warn(`data-type="${type}": the meta line gives no task time; a page for doing something says how long the doing takes, as its own item (${ja ? '作業 約20分' : 'About 20 min to do'})`);
   if (fresh && type === 'incident') {
     const DATE = ja ? /\d+月|\d+日|曜|[（(][月火水木金土日][）)]/ : /\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b|\b(?:mon|tues?|wednes|thurs?|fri|satur|sun)day\b|\b\d{4}-\d{2}-\d{2}\b/i;
     const open = find('status', 'ul').flatMap((u) => kids(u.inner, 'li')).filter((li) => !DATE.test(strip(li.inner)));
