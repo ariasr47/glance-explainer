@@ -2,13 +2,15 @@
 
 Set the type on `<html data-type="...">`. Every type keeps the core contract (answer bar, keep box, at a glance, chapter map, chapters, recap). Each entry adds only what that type needs. A page with no type is a plain `explainer`.
 
-**At a glance.** Each entry names the picture its page opens with. It goes in a `section.glance` straight after the keep box and before the chapter map. The section holds a `div.glance-head` (an `h2` and an optional `span.chip`), the picture, and a `p.take` (or the picture's own `figcaption.take`). It is not a chapter, so it has no kicker, no read-aloud and no Done. The chapter that explains the glance picture builds on it and does not repeat it: a chapter adds what the glance leaves out (the evidence, the steps, the commands, the detail). When a type's chapter list names a part the glance already shows, merge the two. A playbook has no glance, because its phase strip opens the page. A roadmap's glance is its lanes and a field guide's glance is its territory (since 2.2.0; before, they sat in chapter 1, below the first screen, and older pages still pass).
+**At a glance.** Each entry names the picture its page opens with. It goes in a `section.glance` straight after the keep box and before the chapter map. The section holds a `div.glance-head` (an `h2` and an optional `span.chip`, grey when it gives a count or a label and a state class only when it states a state), the picture, and a `p.take` (or the picture's own `figcaption.take`). It is not a chapter, so it has no kicker, no read-aloud and no Done. The chapter that explains the glance picture builds on it and does not repeat it: a chapter adds what the glance leaves out (the evidence, the steps, the commands, the detail). When a type's chapter list names a part the glance already shows, merge the two. A playbook has no glance, because its phase strip opens the page. A roadmap's glance is its lanes and a field guide's glance is its territory (since 2.2.0; before, they sat in chapter 1, below the first screen, and older pages still pass).
 
 Some glance pictures are **derived**. You write an empty placeholder and the take line, and the script fills the placeholder from parts already on the page, so nothing is typed twice. Without script the placeholder stays empty and the glance still shows its take line.
 
 The checker warns when a page made by 1.8.0 or later has no `section.glance`, and when any glance has no take line. A page made by an older release is never warned. A ballot has no glance either.
 
 **The part each type needs.** Each entry ends with "The page must also hold": the one part readers of that type look for and a page of the type often leaves out. It is plain text, lists and chips the template already has, so it adds no control. The checker warns, for a page made by 2.4.0 or later, when a runbook, playbook or teach page has no task time in its meta line, when an incident follow-up names no date, and when every card in a roadmap's Now lane says Planned. It cannot see the other parts (an owner, whether an option can be undone, how criteria are weighed), so review checks them.
+
+**The first action (2.5.0).** A `decision`, `compare`, `spec`, `playbook` or `runbook` page holds a `p.first-action` directly after `p.answer`: `<p class="first-action"><a href="#target">Rule on the first one</a> <span>3 rulings, about 2 minutes. Skip one and my pick ships.</span></p>`. The link is the page's one primary button, two to five words, and its `href` is an element id on the page. The `span` is one line of at most 14 words saying how much is asked and what a skip does. Any other page may have one when it has a clear first move; a page that asks nothing has none. For a page made by 2.5.0 or later the checker warns when a type that needs one has none, fails when the link's target id is not on the page, and warns when the link or the note runs long (`writing.md` has the wording rules).
 
 ## Choosing the type
 
@@ -77,9 +79,9 @@ A `.decision` card for each ruling, one option marked recommended, and a line sa
 - **A typed reply.** A closing `section.ask`.
 - **Taps.** Each chapter's `.decision` card is followed by its own `fieldset.answer-field[data-kind="choice"]`, with one radio per `.option`, in the same order, and the card's question as its legend. The script then makes the card's options the radios and hides the field's legend and labels, so the question is asked once and the reader taps the option card itself; the field's reason box stays. The recommended option's label carries `data-rec="Recommended"`, which shows a ★ chip. One `.collect` bar sits after the recap, outside the chapters, so one-chapter mode never hides it. The reader taps an option per ruling, then copies every answer back.
 
-An option may carry `data-warn="Can't undo"`, a chip that names its cost in words.
+Each `.option` keeps a `p.cost`: the cost, a middle dot, and whether it can be undone ("8 build days · hard to undo once people write"). An option may carry `data-warn="Can't undo"`, a chip that names its cost in words.
 
-**The page must also hold:** a decide-by date (in the answer, the keep box or the ask); for each option, whether it can be undone (`data-warn` names the cost of one that cannot, and the card says so in words for one that can); and one line adding up what the recommended options cost together.
+**The page must also hold:** the first action ("Rule on the first one", pointing at the first ruling); a decide-by date (in the answer, the keep box or the ask); for each option, whether it can be undone (`data-warn` names the cost of one that cannot, and the card says so in words for one that can); and one line adding up what the recommended options cost together.
 
 ### Checker rules
 At least one `.decision`, and either a `.ask` or at least one `.answer-field` with exactly one `.collect` bar where every field has a `data-q`. A `div.rulings` fails on a page with no `.decision`.
@@ -121,7 +123,7 @@ What it does (a flow). What changes for you (a split, plus a wireframe when a sc
 
 `ol.flow`, `div.split`, `ul.status` for the checks, a `div.risks` of `article.risk` for the risks (a `p.kept` names each safeguard; a callout is not a picture and fails the checker), `section.ask`.
 
-**The page must also hold:** acceptance criteria (the checks in `ul.status`, each a sentence someone could test), non-goals (what this will not do), open questions, and who approves, named in the ask. Each has a heading or a lead word the reader can find.
+**The page must also hold:** the first action ("Read the checks", or "Approve or hold" pointing at the ask); acceptance criteria (the checks in `ul.status`, each a sentence someone could test), non-goals (what this will not do), open questions, and who approves, named in the ask. Each has a heading or a lead word the reader can find.
 
 ### Checker rules
 At least one `.split` and one `.status`.
@@ -310,10 +312,10 @@ What you need before you start. The procedure, in chapters of five steps or fewe
 
 `ol.runbook`. Every step has a bold sentence that starts with a verb, its command in `pre.cmd`, a `p.check` that says how to know it worked (the command that proves it), and a `p.fail` that says what to do if it did not. The template script gives every `pre.cmd` a Copy button, and the page reads fine without it.
 
-**The page must also hold:** the time each step takes, in or beside its bold sentence; a stop rule (when to stop and not carry on, in one line before the first step or in the "goes wrong" chapter); and a mark on every step that cannot be undone, a `span.chip` reading "Can't undo" at the start of its bold sentence. The meta line gives the time to do the whole procedure as its own item (`About 20 min to do`).
+**The page must also hold:** the first action ("Start step 1", pointing at the first step's `id`); the time each step takes, as `data-time="2 min"` on its `li` (Japanese `data-time="2分"`), which the row shows beside its number and the overview adds up; a stop rule (when to stop and not carry on, in one line before the first step or in the "goes wrong" chapter); and a mark on every step that cannot be undone, a `<span class="chip stop">Can't undo</span>` in its bold sentence. A step's time is not a chip, so a count never takes a state class. The meta line gives the time to do the whole procedure as its own item (`About 20 min to do`).
 
 ### Checker rules
-At least one `ol.runbook`. It fails for each step that lacks a `p.check` with text or a `p.fail` with text. A `div.runbook-overview` fails on a page with no `ol.runbook`.
+At least one `ol.runbook`. It fails for each step that lacks a `p.check` with text or a `p.fail` with text, and warns (2.5.0 or later) for each step with no `data-time`. A `div.runbook-overview` fails on a page with no `ol.runbook`.
 
 ### Example topic
 Cut a release of the plugin.
@@ -331,7 +333,7 @@ The grid first: options across, criteria down. Then one chapter for each criteri
 
 `table.grid` inside a `div.grid-wrap`, with a `caption`, a `th[scope="col"]` for each option, `data-rec` on the recommended option's header, a `th[scope="row"]` for each criterion, and a state class (`go`, `wait`, `stop` or `decide`) on each cell that judges the option, with a few words beside the glyph. A cell that only states a fact, such as a price or a name, takes no state, so colour never grades what is not a judgement. A `p.take` straight after the grid says what it shows. On a phone the grid scrolls sideways and the criterion column stays in view.
 
-**The page must also hold:** one line, in the caption or the take line, saying how the criteria are weighed (or that they weigh the same, and why); and what would flip the pick, in a chapter or callout the reader sees with every fold closed.
+**The page must also hold:** the first action ("Read the grid", pointing at the grid's id); one line, in the caption or the take line, saying how the criteria are weighed (or that they weigh the same, and why); and what would flip the pick, in a chapter or callout the reader sees with every fold closed.
 
 ### Checker rules
 At least one `table.grid`. It fails for a grid with fewer than two option columns or fewer than three body rows.
@@ -413,13 +415,13 @@ Up to ten chapters, not seven. In this order: before and after; what the audienc
 
 `ol.phase-strip`: one `li` per phase, each linking to its phase. Each segment carries `span.seg-num` ("Phase 1"), a bold title, a `span.who` letter badge for the owner, `small.effort` in words, and `span.bar` with `--effort` from 1 to 5. `li.notice` marks a phase the audience will notice and adds a `span.notice-tag` whose label is written in the markup. Six or more segments wrap to two rows under 760 px. Owner is the badge, never colour alone.
 
-`ol.phases`: the same phases in order, numbered because the order is real. Each `li` has an `id` the strip links to, an `h3`, `span.chip` labels for who and how long, a short `ul` of work, and a `p.impact` that names the real audience ("Members notice:", "Customers notice:"). A phase the audience notices carries `class="notice"` too.
+`ol.phases`: the same phases in order, numbered because the order is real. Each `li` has an `id` the strip links to, an `h3`, grey `span.chip` labels for who and how long, a short `ul` of work, and a `p.impact` that names the real audience ("Members notice:", "Customers notice:"). A phase the audience notices carries `class="notice"` too.
 
 `figure.frame` shows what the audience sees: a browser bar, a plain mockup in `.frame-screen`, and a `figcaption.take`. `.phone` makes it a portrait phone, and `.frame-row` lays out two to four side by side. A `div.roles` of two `section.role` (each with `data-who`) says who does what, and a `ul.rules` holds the rules that never bend. `div.undo` is the way back from the risky moment. `div.risks` holds `article.risk` cards, each with `data-level` of `high`, `medium` or `low`, the level word in `span.level`, one line of risk, and a `p.kept` naming what keeps it small. `table.grid` may group its rows with `tr.group`. A cost chapter uses `div.tiles`.
 
 The decisions are one `fieldset.answer-field[data-kind="choice"]` per question. The recommended option's label carries `data-rec="Recommended"` (or "My pick"), which shows a ★ chip. One `.collect` bar sits outside the chapters. The header may hold a `figure.thesis`, a small SVG drawing of the outcome, which sits beside the title from 1100 px and under it on a phone.
 
-**The page must also hold:** the decisions the plan needs, listed near the top with a link to where each is answered (the answer fields stay at the end); a way back (`div.undo`) that gives a time window (how long it can be undone) and a cost; and the time to do the whole plan, as its own meta item (`About 20 min to do`, or the span in days).
+**The page must also hold:** the first action ("Read the phases", or "Rule on the first decision"); the decisions the plan needs, listed near the top with a link to where each is answered (the answer fields stay at the end); a way back (`div.undo`) that gives a time window (how long it can be undone) and a cost; and the time to do the whole plan, as its own meta item (`About 20 min to do`, or the span in days).
 
 ### Checker rules
 At least one `.phase-strip`, `.phases`, `.undo` and `.risks`. It fails for each phase without a `p.impact` that has text, for each `article.risk` without a `data-level` of high, medium or low or without a `p.kept` that has text, and for each phase-strip link whose target `id` does not exist. It warns when there is no `.answer-field` ("a playbook usually ends with the decisions it needs"), when answer fields have no `.collect` bar or no `data-q`, and when a `.phase-strip` has fewer than three segments. The compare rule does not count a `tr.group` as a criterion row. The chapter limit is ten.

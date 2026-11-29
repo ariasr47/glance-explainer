@@ -1542,17 +1542,20 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
           <button type="button" class="ballot-opt" role="radio" aria-checked="false" data-k="A" data-rec="おすすめ">
             <span class="vis" aria-hidden="true"><span class="mock-win"><span class="mock-title">旅行のアイデア</span><span class="mock-line" style="width:90%"></span><span class="mock-line" style="width:65%"></span><span class="mock-line" style="width:78%"></span></span><span class="mock-pill go">保存済み </span></span>
             <span class="name"><b>A</b> 入力するたびに</span>
-            <span class="effect">手を止めるたびに保存されます。保存ボタンはありません。コスト：3日。あとで変えやすい。</span>
+            <span class="cost">3日 · あとで変えやすい</span>
+            <span class="effect">手を止めるたびに保存されます。保存ボタンはありません。</span>
           </button>
           <button type="button" class="ballot-opt" role="radio" aria-checked="false" data-k="B">
             <span class="vis" aria-hidden="true"><span class="mock-win"><span class="mock-title">旅行のアイデア</span><span class="mock-line" style="width:90%"></span><span class="mock-line" style="width:65%"></span><span class="mock-line" style="width:78%"></span></span><span class="mock-pill wait">未保存</span> <span class="mock-btn quiet">閉じる </span></span>
             <span class="name"><b>B</b> メモを閉じたとき</span>
-            <span class="effect">閉じると保存されます。アプリが落ちると、直前の編集が消えることがあります。コスト：1日。あとで変えやすい。</span>
+            <span class="cost">1日 · あとで変えやすい</span>
+            <span class="effect">閉じると保存されます。アプリが落ちると、直前の編集が消えることがあります。</span>
           </button>
           <button type="button" class="ballot-opt" role="radio" aria-checked="false" data-k="C">
             <span class="vis" aria-hidden="true"><span class="mock-win"><span class="mock-title">旅行のアイデア</span><span class="mock-line" style="width:90%"></span><span class="mock-line" style="width:65%"></span><span class="mock-line" style="width:78%"></span></span><span class="mock-btn">保存 </span></span>
             <span class="name"><b>C</b> 保存を押したときだけ</span>
-            <span class="effect">自動では保存されません。保存ボタンが常に表示されます。コスト：1日。あとで変えやすい。</span>
+            <span class="cost">1日 · あとで変えやすい</span>
+            <span class="effect">自動では保存されません。保存ボタンが常に表示されます。</span>
           </button>
         </div>
         <p class="skip"><b>飛ばすと：</b>A（★の選択肢）</p>
@@ -1564,11 +1567,13 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
         <div class="ballot-opts" role="radiogroup" aria-labelledby="q-q2">
           <button type="button" class="ballot-opt" role="radio" aria-checked="false" data-k="A" data-rec="おすすめ">
             <span class="name"><b>A</b> 30日間ゴミ箱に残す</span>
-            <span class="detail">メモはゴミ箱に移ります。30日以内なら元に戻せます。コスト：3日（ゴミ箱の新しい画面）。あとで変えやすい。</span>
+            <span class="cost">3日（ゴミ箱の新しい画面） · あとで変えやすい</span>
+            <span class="detail">メモはゴミ箱に移ります。30日以内なら元に戻せます。</span>
           </button>
           <button type="button" class="ballot-opt" role="radio" aria-checked="false" data-k="B" data-warn="元に戻せない">
             <span class="name"><b>B</b> すぐに削除（取り消しあり）</span>
-            <span class="detail">その場で削除されます。「取り消す」ボタンが10秒間だけ出ます。コスト：1日。そのあとは元に戻せません。</span>
+            <span class="cost">1日 · 10秒後は元に戻せません</span>
+            <span class="detail">その場で削除されます。「取り消す」ボタンが10秒間だけ出ます。</span>
           </button>
         </div>
         <p class="skip"><b>飛ばすと：</b>A（★の選択肢）</p>
@@ -1586,12 +1591,14 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
           <button type="button" class="ballot-opt" role="radio" aria-checked="false" data-k="A" data-rec="おすすめ">
             <span class="vis" aria-hidden="true"><span class="mock-win"><span class="mock-title">10月12日 </span><span class="mock-note"><span class="mock-caret"></span></span></span></span>
             <span class="name"><b>A</b> 今日の日付をタイトルにする</span>
-            <span class="effect">タイトルは「10月12日」になります。あとで変更できます。コスト：半日。あとで変えやすい。</span>
+            <span class="cost">半日 · あとで変えやすい</span>
+            <span class="effect">タイトルは「10月12日」になります。あとで変更できます。</span>
           </button>
           <button type="button" class="ballot-opt" role="radio" aria-checked="false" data-k="B">
             <span class="vis" aria-hidden="true"><span class="mock-win"><span class="mock-title">無題 </span><span class="mock-note"><span class="mock-caret"></span></span></span></span>
             <span class="name"><b>B</b> 白紙のページ</span>
-            <span class="effect">空のメモです。タイトルは1行目から自動で付きます。コスト：なし。今もこの動きです。</span>
+            <span class="cost">なし · 今もこの動きです</span>
+            <span class="effect">空のメモです。タイトルは1行目から自動で付きます。</span>
           </button>
         </div>
         <p class="skip"><b>飛ばすと：</b>A（★の選択肢）</p>
@@ -1604,19 +1611,22 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
           <div class="ballot-opt" data-k="A" data-rec="おすすめ">
             <span class="vis" aria-hidden="true"><span class="mock-win"><span class="mock-line" style="width:90%"></span><span class="mock-line" style="width:70%"></span><span class="mock-line" style="width:80%"></span></span><span class="mock-note">128文字 </span></span>
             <span class="name"><b>A</b> 文字数カウント</span>
-            <span class="effect">メモの文字数を表示します。コスト：1日。</span>
+            <span class="cost">1日</span>
+            <span class="effect">メモの文字数を表示します。</span>
             <button type="button" class="ballot-ship" aria-pressed="false">リリースに入れる</button>
           </div>
           <div class="ballot-opt" data-k="B" data-rec="おすすめ">
             <span class="vis" aria-hidden="true"><span class="mock-win"><span class="mock-row"><span>買い物リスト</span><span class="mock-chip">ピン留め</span></span><span class="mock-row"><span>旅行のアイデア </span></span></span></span>
             <span class="name"><b>B</b> メモのピン留め</span>
-            <span class="effect">ピン留めしたメモは、一覧の一番上に固定されます。コスト：2日。</span>
+            <span class="cost">2日</span>
+            <span class="effect">ピン留めしたメモは、一覧の一番上に固定されます。</span>
             <button type="button" class="ballot-ship" aria-pressed="false">リリースに入れる</button>
           </div>
           <div class="ballot-opt" data-k="C">
             <span class="vis" aria-hidden="true"><span class="mock-win"><span class="mock-title">旅行のアイデア</span><span class="mock-chip">#旅行</span><span class="mock-chip">#2027</span></span></span>
             <span class="name"><b>C</b> タグ</span>
-            <span class="effect">「仕事」や「家」などの言葉でメモを分類します。コスト：3日。</span>
+            <span class="cost">3日</span>
+            <span class="effect">「仕事」や「家」などの言葉でメモを分類します。</span>
             <button type="button" class="ballot-ship" aria-pressed="false">リリースに入れる</button>
           </div>
         </div>

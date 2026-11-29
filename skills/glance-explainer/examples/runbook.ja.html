@@ -1546,6 +1546,8 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
 
     <p class="answer">リリースは11手順です。バージョンを上げ、確認を通し、マージ、タグ付け、公開と進め、最後に手元を更新します。</p>
 
+    <p class="first-action"><a href="#needs">4つのツールを確かめる</a> <span>11手順、約25分。手順が2回失敗したら止めます。</span></p>
+
     <div class="keep">
       <strong>押さえておくのはこれだけ </strong>
       <ol>
@@ -1607,20 +1609,20 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
       <p class="from"><b>おさらい：</b>ツールは動き、main はきれいです。次はブランチです。</p>
 
       <ol class="runbook">
-        <li><b>専用の worktree で、リリースブランチを作る。</b> <span class="chip">約1分</span>
+        <li data-time="1分"><b>専用の worktree で、リリースブランチを作る。</b>
           <pre class="cmd"><code>git worktree add .claude/worktrees/release-1.9.0 -b release/1.9.0 main
 cd .claude/worktrees/release-1.9.0</code></pre>
           <p class="check"><b> 確認：</b><code>git worktree list</code> で、新しいフォルダが <code>[release/1.9.0]</code> 付きで表示されます。</p>
           <p class="fail"><b>うまくいかないとき：</b>ブランチがすでにある場合は、<code>-b release/1.9.0 main</code> を外し、末尾にそのブランチ名を書きます。</p></li>
-        <li><b>マニフェストとテンプレートのバージョンを書き換える。</b> <span class="chip">約1分</span>
+        <li data-time="1分"><b>マニフェストとテンプレートのバージョンを書き換える。</b>
           <pre class="cmd"><code>sed -i 's/1\.8\.1/1.9.0/' .claude-plugin/plugin.json skills/glance-explainer/assets/template.html</code></pre>
           <p class="check"><b> 確認：</b><code>git diff --stat</code> で、2つのファイルが1行ずつ変わっています。</p>
           <p class="fail"><b>うまくいかないとき：</b>それ以外の数字なら、想定外の箇所に一致しています。元に戻し、2か所の番号を手で書き換えてください。</p></li>
-        <li><b>前回から入った変更を一覧にして、変更履歴の節を書く。</b> <span class="chip">約5分</span>
+        <li data-time="5分"><b>前回から入った変更を一覧にして、変更履歴の節を書く。</b>
           <pre class="cmd"><code>git log --oneline v1.8.1..main</code></pre>
           <p class="check"><b> 確認：</b><code>grep -n '^## ' CHANGELOG.md</code> の結果で、<code>## 1.9.0</code> が <code>## 1.8.1</code> より上に並びます。</p>
           <p class="fail"><b>うまくいかないとき：</b>新しい節を、最新リリースの節より上に移してください。</p></li>
-        <li><b>アップグレード用に、テンプレートの<dfn>ハッシュ</dfn>（指紋のようなもの）を調べる。</b> <span class="chip">約2分</span>
+        <li data-time="2分"><b>アップグレード用に、テンプレートの<dfn>ハッシュ</dfn>（指紋のようなもの）を調べる。</b>
           <pre class="cmd"><code>node skills/glance-explainer/scripts/upgrade.mjs --hash skills/glance-explainer/assets/template.html</code></pre>
           <p class="check"><b> 確認：</b>16桁の16進数が表示されます。<code>upgrade.mjs</code> の <code>KNOWN</code> に載っていなければ、<code>'digits': '1.9.0',</code> を追加します。</p>
           <p class="fail"><b>うまくいかないとき：</b>worktree の最上位フォルダから実行してください。</p></li>
@@ -1641,16 +1643,16 @@ cd .claude/worktrees/release-1.9.0</code></pre>
       <p class="from"><b>おさらい：</b>ブランチはテストできる状態です。次に、ページをアップグレードして、2つの確認を実行します。</p>
 
       <ol class="runbook" start="5">
-        <li><b>同梱のページを新しいバージョンに合わせる。</b> <span class="chip">約2分</span>
+        <li data-time="2分"><b>同梱のページを新しいバージョンに合わせる。</b>
           <pre class="cmd"><code>node skills/glance-explainer/scripts/upgrade.mjs skills/glance-explainer/assets/gallery.html skills/glance-explainer/examples skills/explainer-gather/examples docs/index.html docs/roadmap.html</code></pre>
           <p class="check"><b> 確認：</b>どの行も <code>version mark set</code>、<code>upgraded</code>、<code>already current</code> のどれかになります。</p>
           <p class="fail"><b>うまくいかないとき：</b><code>skipped: custom styles</code> は、手で編集した跡があるという意味です。テンプレートの style と script を貼り付けます。</p></li>
-        <li><b>2つの確認を実行する。</b> <span class="chip">約3分</span>
+        <li data-time="3分"><b>2つの確認を実行する。</b>
           <pre class="cmd"><code>node tools/check-repo.mjs
 claude plugin validate --strict .</code></pre>
           <p class="check"><b> 確認：</b>出力の末尾が <code>all checks passed</code> と <code>Validation passed</code> で、どちらも終了コードは0です。</p>
           <p class="fail"><b>うまくいかないとき：</b>FAIL の行をひとつずつ直します。バージョンの不一致は、手順2で番号の書き換えが漏れたということです。</p></li>
-        <li><b>コミットしてプッシュし、プルリクエストを出す。</b> <span class="chip">約3分</span>
+        <li data-time="3分"><b>コミットしてプッシュし、プルリクエストを出す。</b>
           <pre class="cmd"><code>git add -A &amp;&amp; git commit -m "chore(release): 1.9.0"
 git push -u origin release/1.9.0
 gh pr create --title "Release 1.9.0: public examples" --fill</code></pre>
@@ -1673,22 +1675,22 @@ gh pr create --title "Release 1.9.0: public examples" --fill</code></pre>
       <p class="from"><b>おさらい：</b>手元の確認は通りました。ここから公開します。</p>
 
       <ol class="runbook" start="8">
-        <li><b>プルリクエストをマージし、ブランチを削除する。</b> <span class="chip">約2分</span> <span class="chip">戻し方：リバート</span>
+        <li data-time="2分"><b>プルリクエストをマージし、ブランチを削除する。</b> <span class="chip">戻し方：リバート</span>
           <pre class="cmd"><code>gh pr merge --merge
 git push origin --delete release/1.9.0</code></pre>
           <p class="check"><b> 確認：</b>まず <code>git fetch</code> を実行します。続けて <code>git log origin/main -1 --oneline</code> を実行すると、自分のプルリクエストの名前が表示されます。</p>
           <p class="fail"><b>うまくいかないとき：</b>main が進んでいたら、origin/main をマージしてプッシュします。</p></li>
-        <li><b>マージにタグを付け、タグをプッシュする。</b> <span class="chip">約1分</span> <span class="chip">戻し方：タグ削除</span>
+        <li data-time="1分"><b>マージにタグを付け、タグをプッシュする。</b> <span class="chip">戻し方：タグ削除</span>
           <pre class="cmd"><code>git tag -a v1.9.0 -m "1.9.0: public examples" origin/main
 git push origin v1.9.0</code></pre>
           <p class="check"><b> 確認：</b><code>git ls-remote --tags origin v1.9.0</code> でタグが表示されます。</p>
           <p class="fail"><b>うまくいかないとき：</b><code>already exists</code> と出たら、すでに誰かがタグを付けています。先に <code>git show v1.9.0</code> で中身を確認してください。</p></li>
-        <li><b>変更履歴から GitHub リリースを作る。</b> <span class="chip">約3分</span> <span class="chip">更新後は戻せない</span>
+        <li data-time="3分"><b>変更履歴から GitHub リリースを作る。</b> <span class="chip stop">戻せない</span>
           <pre class="cmd"><code>sed -n '/^## 1.9.0/,/^## 1.8.1/{//!p}' CHANGELOG.md &gt; ../notes.md
 gh release create v1.9.0 --title "1.9.0: public examples" --notes-file ../notes.md</code></pre>
           <p class="check"><b> 確認：</b><code>gh release view v1.9.0</code> でタイトルと、1.9.0 の変更履歴の本文が表示されます。</p>
           <p class="fail"><b>うまくいかないとき：</b><code>../notes.md</code> には、1.9.0 の節だけを入れてください。</p></li>
-        <li><b>手元のプラグインを更新する。</b> <span class="chip">約2分</span>
+        <li data-time="2分"><b>手元のプラグインを更新する。</b>
           <pre class="cmd"><code>claude plugin marketplace update glance-explainer
 claude plugin update glance-explainer@glance-explainer</code></pre>
           <p class="check"><b> 確認：</b>再起動後、<code>claude plugin list</code> の結果に <code>Version: 1.9.0</code> と表示されます。</p>
