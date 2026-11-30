@@ -73,7 +73,21 @@ The marks are the `--mark-go`, `--mark-here`, `--mark-wait`, `--mark-stop`, `--m
 | Body | Atkinson Hyperlegible Next 400 and 700 | Designed for maximum letter distinction (b/d, I/l/1, O/0) |
 | Code | Atkinson Hyperlegible Mono | Same letterforms for anything the reader must type |
 
-Fallback is the Segoe UI Variable and system stack, so an offline file still reads well. The scale is 18 px base with a 1.25 ratio, and nothing a reader must read is under 14 px. The answer is the largest text on the page (about 33 px on a desktop) and the page title is a small heading above it (18 px). Body line height is 1.6, headings 1.15. Prose width is 62 characters. Text is always left aligned and never justified. It is never all caps, except two short fixed labels: the chapter kicker and the keep label. Japanese pages swap the whole stack; see Japanese typography below.
+Fallback is the Segoe UI Variable and system stack, so an offline file still reads well. Body line height is 1.6, headings 1.15. Prose width is 54ch. Text is always left aligned and never justified. It is never all caps, except two short fixed labels: the chapter kicker and the keep label. Japanese pages swap the whole stack; see Japanese typography below.
+
+**The scale is seven sizes, and each has one job.** Every font size in the template, `atlas.css` and `merge.html` is one of these tokens, written in rem so the text-size control (A- and A+ change the root size) scales all of them together. A rule never sets a pixel or a free rem size; a child that should follow its parent uses `inherit` or `1em`. `tools/check-repo.mjs` fails a stylesheet that sets any other size.
+
+| Token | Size | Used for |
+|---|---|---|
+| `--size-3` | 35 px | the answer, from 700 px up |
+| `--size-2` | 28 px | chapter headings, the ask's and a ballot group's heading (700 px and wider); stat numbers |
+| `--size-1` | 22.5 px | card headings: the glance, the recap, a decision's question; the answer on a phone |
+| `--size-h` | 20 px | option names, small headings (`h3`, `h4`), step numbers; a chapter heading on a phone |
+| `--size-0` | 18 px | body text, and the page title (`h1`) |
+| `--size-s` | 16 px | the take line, the remember line, "Before this", lists inside components, fold labels, commands, table cells |
+| `--size-xs` | 14 px | the kicker, the meta line, labels, captions, chips and buttons |
+
+The answer is the largest text on the page at every width, so on a phone it is `--size-1`, a chapter heading is `--size-h`, and a stat number never grows past `--size-1`. Nothing a reader must read is under 14 px. The only sizes outside the seven carry a comment that says why: the root size (`html`, the text-size control and print), text inside an SVG figure (authored in SVG units), a ruby reading in Japanese, the digit inside a tour pin on a small screenshot, and a stat number that shrinks to fit a narrow tile (`min(var(--size-2), …cqi)`, never above its token). Japanese keeps its own line heights and letter spacing and uses the same sizes.
 
 Headings are sentences a person would say, not labels. A chapter heading is the question the chapter answers: "Why does this need you at all?" not "Rationale". Kickers are small semibold labels in sentence case, written only where they carry information: the page purpose above the title, and above each chapter its position and reading time ("Chapter 2 of 6, about 1 minute", counted at 200 words a minute, or 500 characters a minute in Japanese, rounded up).
 
@@ -108,22 +122,38 @@ Only one level draws a box. The chapter has no card: a hairline rule and 2 rem o
 ### Layout
 
 ```
-≥1100 px                                    <1100 px
+1100 to 1499 px                             <1100 px
 ┌──────────┬───────────────────────────────┐   ┌──────────────────────────┐
-│ rail =   │ type mark, kicker, short meta │   │ progress bar (4 px)      │
-│ chapter  │ title (a small heading)       │   ├──────────────────────────┤
-│ map      │ ANSWER (the largest text)     │   │ type mark, meta, tools   │
-│ 1 • done │ first action, one-line note   │   │ title (small)            │
-│ 2 • here │ keep band (three facts)       │   │ ANSWER (largest text)    │
-│ 3        │ at a glance (picture, take)   │   │ first action             │
-│ 2 of 5   │ chapter 1 (no card)           │   │ keep band                │
-│ tools    │  from / prose / figure / fold │   │ at a glance              │
+│ rail =   │ type mark, kicker      [tools]│   │ progress bar (4 px)      │
+│ chapter  │ meta items (one line)         │   ├──────────────────────────┤
+│ map      │ title (a small heading)       │   │ type mark, kicker [tools]│
+│ 1 • done │ ANSWER (the largest text)     │   │ meta items (wrapping)    │
+│ 2 • here │ first action, one-line note   │   │ title (small)            │
+│ 3        │ keep band (three facts)       │   │ ANSWER (largest text)    │
+│ 2 of 5   │ at a glance (picture, take)   │   │ first action             │
+│ tools    │ chapter 1 (no card)           │   │ keep band                │
+│          │  from / prose / figure / fold │   │ at a glance              │
 │          │  remember, Done, Next         │   │ chapter map (list)       │
 │          │ recap · ask                   │   │ chapter 1 …              │
 └──────────┴───────────────────────────────┘   └──────────────────────────┘
+
+≥1500 px, on a page that has a keep band
+┌──────────┬───────────────────────────────┬──────────────┐
+│ rail     │ type mark, kicker      [tools]│ ┃ Keep …     │
+│ 232 px   │ meta items (one line)         │ ┃ 1 …        │
+│          │ title, ANSWER                 │ ┃ 2 …        │
+│          │ first action                  │ ┃ 3 …        │
+│          │ at a glance (picture, take)   │              │
+│          │ chapter 1 …                   │ stays in view│
+└──────────┴───────────────────────────────┴──────────────┘
+              843 px reading column            300 px panel
 ```
 
-From 1100 px the rail is the chapter map and `ol.map` is hidden. Below 1100 px the rail is hidden, the 4 px progress bar stays at the top, and `ol.map` is a compact list. The tools stay in sight: the Reading tools button and the Dark / light button sit in the rail on a wide screen, and on a narrow one at the right end of the page's top row (the type mark and the short meta line), never between the meta line and the answer.
+**The top line is two rows at every width.** Row one holds the page-type mark, the kicker and, at its right end, the reading tools. Row two is the meta items on one full-width wrapping line, so a long date or an "Example with made-up data" label never pushes the tools aside. The script builds the line from the authored kicker and meta; the markup does not change. A playbook's thesis picture and a ballot's header sit under the same two rows.
+
+From 1100 px the rail is the chapter map and `ol.map` is hidden. Below 1100 px the rail is hidden, the 4 px progress bar stays at the top, and `ol.map` is a compact list. The tools stay in sight: Skim and One chapter, the Reading tools button and the Dark / light button sit at the right end of the top line's first row (on a narrow screen only the two icon buttons), never between the meta line and the answer.
+
+**The keep panel (1500 px and up).** On a page that has `main > .keep`, the three keep facts leave the reading column and stand in a 300 px panel at the right of the centred page, fixed in view while the reader scrolls. It is the page's own `.keep` element, restyled and placed by CSS alone (no clone, so a screen reader reads it once and in the same place): a quiet white card with a 1 px line and a 4 px yellow left edge, the authored label in 14 px Lexend, the facts stacked at 16 px with a bold numeral and hairlines between. It has its own scroll in a short window and stops short of the bottom edge, so it never covers the answers bar, the ballot bar or the Reading tools panel. Below 1500 px, in print (where the band is back in the flow under the answer) and on a page with no keep band, nothing changes. The glance starts about 125 px higher on a desktop because the band no longer sits above it.
 
 Prose stays inside 54ch, about 65 characters a line. Figures, flows, decision grids, status boards and timelines may use the full column width. The eye reads left aligned text and left to right diagrams; nothing is centred except labels inside boxes.
 
@@ -133,10 +163,10 @@ Each component encodes one kind of information. Use it only for that. Full marku
 
 | Component | Class | Information it encodes | Rules |
 |---|---|---|---|
-| Answer | `p.answer` | The whole page in one sentence, as its headline | Exactly one per page, before anything else, and the largest text on the page: Lexend weight 600, about 33 px (23 px on a phone), line height 1.22. No box and no left bar. The `h1` title above it is a small heading (18 px, 16 px on a phone) in `--ink-soft` |
+| Answer | `p.answer` | The whole page in one sentence, as its headline | Exactly one per page, before anything else, and the largest text on the page: Lexend weight 600, 35 px (`--size-3`; 22.5 px, `--size-1`, on a phone), line height 1.22. No box and no left bar. The `h1` title above it is a small heading (18 px, `--size-0`) in `--ink-soft` |
 | Page-type mark | Drawn by the script from `data-type` | What kind of page this is, before the title | One drawn icon in a small tile beside the kicker, one per family: decide (decision, compare, spec, playbook, and gather pages; the only one on the decide tint), report (status, portfolio, roadmap, release, incident, handover), learn (explainer, teach, tour, research, field guide, atlas), do (runbook, pull request) and tell (public). Written by no author, so the markup does not change. The kicker word beside it stays |
 | First action | `p.first-action`, directly after `p.answer` | The one thing to do first | `<p class="first-action"><a href="#target">Rule on the first one</a> <span>3 rulings, about 2 minutes. Skip one and my pick ships.</span></p>`. The link is the page's one primary button (48 px, `--here`), two to five words and an imperative. It points at an element id on the page. The `span` is one line of at most 14 words that says how much is asked and what a skip does. Required on a decision, compare, spec, playbook and runbook page. Allowed on any page with a clear first move, never on a page that asks nothing. No script writes it, and the checker warns when a required one is missing and fails when its target does not exist |
-| Keep band | `div.keep` | The three facts to carry | One container with up to three numbered facts and hairlines between them, its height set by the text, under a small "Keep these three" label. Max three lines, under fifteen words each. Under 760 px the facts stack inside the same container |
+| Keep band | `div.keep` | The three facts to carry | One container with up to three numbered facts and hairlines between them, its height set by the text, under a small "Keep these three" label. Max three lines, under fifteen words each. Under 700 px the facts stack inside the same container. From 1500 px the same element stands as a 300 px panel at the right of the page, fixed in view (see Layout) |
 | At a glance | `section.glance` with `div.glance-head`, the type's picture and a `p.take` | The type's own picture, on the first screen | After `div.keep`, before `ol.map`. A white card with a hairline. The head is an `h2` and an optional `span.chip`. It is not a chapter: no kicker, no read-aloud, no Done. Its words count toward the reading path and toward no chapter. Skim mode keeps it, and one-chapter mode shows it with the opening. The checker warns for a missing glance on a page made by 1.8.0 or later, and for a glance with no take line. A roadmap, playbook and field guide have none. `types.md` names each type's picture |
 | Duo | `div.duo` | Two pictures that explain each other, side by side | Two columns, the first a little wider. Stacks under 760 px. Used in a glance or a chapter: status (health beside the timeline), release (tiles beside steps), spec (drawings beside the verdict) |
 | Columns | `div.cols` of `section.col` | Two or three lists that differ by state | Each column is `.go`, `.wait`, `.here`, `.decide` or `.stop`: an `h3` with that state's glyph, a 3 px rule on top in its colour, then a `ul` or `ol`. Stacks under 760 px. Handover: Verified, Only claimed, Do first |

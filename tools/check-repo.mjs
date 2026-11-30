@@ -8,6 +8,7 @@
 // 5. hooks/hooks.json parses and the scripts it runs exist.
 // 6. merge.html's combine() gives the right order, Kendall's W and contested flag on a fixture.
 // 7. Every shipped example whose type needs an at-a-glance picture has a section.glance (every type in types.md except playbook), so an example cannot drift from the guide.
+// 9. The template, atlas.css and merge.html set a font size only from the seven type tokens (or inherit, 1em, or a line marked size-exception), so the scale cannot drift.
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -136,6 +137,51 @@ for (const page of [...sitePages, ...examples].filter((p) => existsSync(at(p))))
   if (parts.length) bad(`${page} is missing a 2.5.0 part (${parts.length}):\n${parts.map((w) => `  ${w}`).join('\n')}`);
 }
 ok(`${said} example pages checked for repeated lines and the 2.5.0 parts`);
+
+// 9. the type scale (2.6.0): the stylesheets of the template, atlas.css and merge.html set a font size only from the seven tokens (--size-3, -2, -1, -h, -0, -s, -xs),
+// `inherit` or `1em`, or a rule whose line carries a `size-exception` comment that says why (the root size, text inside an SVG figure, a ruby reading, the digit in a tour pin). A size of 0 hides the text of an icon-only button.
+// A stat number may shrink to fit its tile: min(var(--size-N), Ncqi). It reads both `font-size:` and the `font:` shorthand, with comments and url() data left out.
+const SIZE_OK = /^(?:0|var\(--size-(?:3|2|1|h|0|s|xs)\)|inherit|1em|min\(var\(--size-(?:3|2|1)\), *[\d.]+cqi\))$/;
+const FONT_FLAG = /^(?:normal|italic|oblique|small-caps|bold|bolder|lighter|[1-9]00)$/;
+function badFontSizes(css) {
+  const out = [];
+  const lines = css.split('\n');
+  let inComment = false;
+  lines.forEach((raw, i) => {
+    const hasWhy = /size-exception/.test(raw);
+    let line = '';
+    // strip comments (they may span lines) and url(...) payloads, keeping the rest of the line
+    for (let k = 0; k < raw.length; k++) {
+      if (inComment) { const e = raw.indexOf('*/', k); if (e < 0) { k = raw.length; } else { inComment = false; k = e + 1; } continue; }
+      if (raw.startsWith('/*', k)) { inComment = true; k++; continue; }
+      line += raw[k];
+    }
+    line = line.replace(/url\((?:"[^"]*"|'[^']*'|[^)]*)\)/g, 'url()');
+    const re = /(?<![-\w])(font-size|font)\s*:\s*([^;}]*)/g;
+    let m;
+    while ((m = re.exec(line))) {
+      let v = m[2].replace(/!important/, '').trim();
+      if (m[1] === 'font') {
+        if (/^(?:inherit|initial|unset)$/.test(v)) continue;
+        const toks = v.split(/\s+/);
+        let j = 0; while (j < toks.length - 1 && FONT_FLAG.test(toks[j])) j++;
+        v = toks[j].split('/')[0];
+      }
+      if (!SIZE_OK.test(v) && !hasWhy) out.push({ line: i + 1, decl: `${m[1]}: ${m[2].trim()}` });
+    }
+  });
+  return out;
+}
+const sizeSheets = [
+  ['template.html', block(tpl, 'style')],
+  ['atlas.css', readFileSync(at('skills/explainer-atlas/assets/atlas.css'), 'utf8')],
+  ['merge.html', block(readFileSync(at('skills/explainer-gather/assets/merge.html'), 'utf8'), 'style')],
+];
+for (const [name, css] of sizeSheets) {
+  const found = badFontSizes(css || '');
+  if (found.length) bad(`${name} sets a font size off the seven tokens (${found.length}); use var(--size-3 | -2 | -1 | -h | -0 | -s | -xs), or add a size-exception comment that says why:\n${found.slice(0, 12).map((f) => `  line ${f.line} of its stylesheet: ${f.decl}`).join('\n')}`);
+  else ok(`${name} font sizes all come from the seven tokens`);
+}
 
 console.log(problems.length ?`\n${problems.length} problem(s)` : '\nall checks passed');
 process.exit(problems.length ? 1 : 0);

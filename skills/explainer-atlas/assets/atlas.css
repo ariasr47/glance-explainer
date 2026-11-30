@@ -18,7 +18,7 @@
 .d-target { fill: none; stroke: var(--ink-faint); stroke-width: 1.5; stroke-dasharray: 6 6; }
 
 /* ---------- 2. Anchors and inspect links ---------- */
-.anchor { padding: .05em .5em; border: 1px solid var(--line); border-radius: var(--r-chip); background: var(--well); color: var(--ink-soft); font-family: var(--font-code); font-size: .85em; }
+.anchor { padding: .05em .5em; border: 1px solid var(--line); border-radius: var(--r-chip); background: var(--well); color: var(--ink-soft); font-family: var(--font-code); font-size: var(--size-xs); }
 .inspect { font-family: var(--font-head); font-weight: 600; font-size: var(--size-s); white-space: nowrap; }
 
 /* ---------- 3. System map ---------- */
@@ -30,7 +30,7 @@
 .sysmap .map-scroll:focus-visible { outline-offset: 2px; }
 .sysmap > .legend { margin: 1rem 0 0; }
 .d-zone { fill: var(--paper); stroke: var(--line-strong); stroke-width: 1; pointer-events: none; }   /* a container: a process, a volume */
-.d-zone-label { fill: var(--ink-soft); font-family: var(--font-head); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.d-zone-label { fill: var(--ink-soft); font-family: var(--font-head); font-size: 12px; font-weight: 600; }  /* size-exception: text inside an SVG figure is authored in SVG units; sentence case, no tracked capitals (2.6.0) */
 .sysmap :is(g, rect, circle, ellipse, polygon, path)[data-node] { cursor: pointer; pointer-events: all; }
 .sysmap text { pointer-events: none; }                      /* a click on a label reaches the shape under it */
 .sysmap g[data-node] text { pointer-events: auto; }         /* or counts as a click on its own node */
@@ -64,7 +64,7 @@
 .atlas-tool .atlas-search { display: block; width: 100%; min-height: 44px; padding: .35rem 1.1rem .35rem 2.9rem; border: 1px solid var(--line-strong); border-radius: var(--r-chip); background: var(--paper); color: var(--ink); font: inherit; font-size: var(--size-s); }
 .atlas-tool .atlas-search::placeholder { color: var(--ink-soft); opacity: 1; }
 .atlas-filters { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-.atlas-label { margin-right: .35rem; font: 600 .72rem/1.2 var(--font-head); letter-spacing: .09em; text-transform: uppercase; color: var(--ink-faint); }
+.atlas-label { margin-right: .35rem; font: 600 var(--size-xs)/1.2 var(--font-head); color: var(--ink-faint); }  /* sentence case at the label size (2.6.0); it was tracked capitals */
 .atlas-filters button { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 .95rem; border: 1.5px solid var(--control-line); border-radius: var(--r-comp); background: var(--card); color: var(--ink); font: 500 var(--size-xs)/1 var(--font-head); cursor: pointer; }  /* the quiet button shape */
 .atlas-filters button b { font-weight: 600; color: var(--ink-soft); }
 .atlas-filters button[aria-pressed="true"] { background: var(--here-tint); border-color: var(--here); box-shadow: inset 0 0 0 1px var(--here); color: var(--ink); }
@@ -77,7 +77,7 @@
 .node-detail :is(h3, h4) { font-size: var(--size-1); }
 .node-detail p { max-width: 66ch; }
 .node-head { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; margin: 0 0 .5rem; }
-.node-head > b { font-family: var(--font-head); font-weight: 600; font-size: 1.05rem; line-height: 1.3; }
+.node-head > b { font-family: var(--font-head); font-weight: 600; font-size: var(--size-0); line-height: 1.3; }
 .node-state { display: inline-flex; align-items: center; gap: .45rem; font: 600 var(--size-xs)/1.2 var(--font-head); white-space: nowrap; }
 .node-state::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: var(--here); }
 .node-pills { display: flex; flex-wrap: wrap; gap: .5rem; margin-left: auto; min-width: 0; }
@@ -118,7 +118,7 @@ ol.journey > li > span { font-size: var(--size-xs); line-height: 1.4; color: var
 ol.journey > li > p { margin: 0; max-width: none; font-size: var(--size-xs); line-height: 1.4; }
 ol.journey > li.here { border-color: var(--here); box-shadow: 0 0 0 1px var(--here); }
 ol.journey > li.here::before { border-color: var(--here); background: var(--here); color: var(--on-here); }
-ol.journey .anchors { list-style: none; display: flex; flex-direction: column; gap: .35rem; margin: auto 0 0; padding: .5rem 0 0; max-width: none; border-top: 1px solid var(--line); font: 400 .72rem/1.35 var(--font-code); }
+ol.journey .anchors { list-style: none; display: flex; flex-direction: column; gap: .35rem; margin: auto 0 0; padding: .5rem 0 0; max-width: none; border-top: 1px solid var(--line); font: 400 var(--size-xs)/1.35 var(--font-code); }
 ol.journey .anchors li { margin: 0; }
 ol.journey li a.anchor.inspect { display: inline; padding: 0; border: 0; border-radius: 0; background: none; color: var(--here); font: inherit; white-space: normal; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 2px; }
 
