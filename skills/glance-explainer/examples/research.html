@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="glance-explainer 2.5.0">
+<meta name="generator" content="glance-explainer 2.6.0">
 <meta name="color-scheme" content="light dark">
 <title>Why new users stop after one note</title>
 <meta name="description" content="What six interviews, a week of usage numbers and a small beta say about why new users of the notes app stop after their first note, and how far to trust each finding.">
@@ -47,13 +47,14 @@
   --font-head: "Lexend", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
   --font-body: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   --font-code: "Atkinson Hyperlegible Mono", "Cascadia Code", Consolas, "SF Mono", monospace;
-  --size-0: 1rem;      /* 18px base */
-  --size-1: 1.25rem;   /* 22.5 */
-  --size-2: 1.5625rem; /* 28 */
-  --size-3: 1.95rem;   /* 35 */
-  --size-4: 2.44rem;   /* 44 */
-  --size-s: .889rem;   /* 16 */
-  --size-xs: .778rem;  /* 14 */
+  /* type: seven sizes, each with one job (design-system.md, Type). No rule in this page sets a font size that is not one of them. */
+  --size-3: 1.944rem;  /* 35px  the answer, 700 px and wider */
+  --size-2: 1.556rem;  /* 28px  chapter headings, the ask and ballot-group headings (700 px and wider), stat numbers */
+  --size-1: 1.25rem;   /* 22.5px  card headings (glance, recap, a decision's question); the answer on a phone */
+  --size-h: 1.111rem;  /* 20px  option names, small headings (h3, h4), step numbers; chapter headings on a phone */
+  --size-0: 1rem;      /* 18px  body text, the title (h1) */
+  --size-s: .889rem;   /* 16px  take, remember, Before this, lists inside components, fold labels, commands, table cells */
+  --size-xs: .778rem;  /* 14px  kicker, meta, labels, captions, chips, buttons */
   /* layout */
   --measure: 54ch;     /* prose width: about 68 characters a line in the body face, whose 0 is wide */
   --wide: 1120px;      /* page width, diagrams may use all of it */
@@ -89,7 +90,7 @@
 
 /* ---------- 2. Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { font-size: 18px; -webkit-text-size-adjust: 100%; }
+html { font-size: 18px; -webkit-text-size-adjust: 100%; }  /* size-exception: the root size every rem token multiplies; the text-size control and print change it */
 /* No smooth scrolling: the animation stalls inside embedded browser panes, so rail clicks looked dead. Jumps are instant on purpose. */
 body {
   margin: 0; background: var(--paper); color: var(--ink);
@@ -97,19 +98,20 @@ body {
   text-rendering: optimizeLegibility; overflow-wrap: anywhere;
 }
 h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 600; line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; text-wrap: balance; }
-h1 { font-size: 1rem; font-weight: 600; color: var(--ink-soft); line-height: 1.3; }  /* the title is a small heading above the answer, which is the largest text on the page (2.5.0) */
-h2 { font-size: clamp(1.45rem, 1rem + 1.8vw, var(--size-3)); }
-h3 { font-size: var(--size-2); }
-h4 { font-size: var(--size-1); }
+h1 { font-size: var(--size-0); font-weight: 600; color: var(--ink-soft); line-height: 1.3; }  /* the title is a small heading above the answer, which is the largest text on the page (2.5.0) */
+h2 { font-size: var(--size-h); }  /* a chapter heading is 20 px on a phone and 28 px from 700 px up (the answer stays the largest text) */
+@media (min-width: 700px) { h2 { font-size: var(--size-2); } }
+h3, h4 { font-size: var(--size-h); }
 p, ul, ol { margin: 0 0 1em; max-width: var(--measure); text-wrap: pretty; hyphens: manual; }
+small { font-size: var(--size-xs); }  /* a bare <small> is a label, so it takes the label size and never falls under 14 px */
 li { margin-bottom: .35em; }
 li::marker { color: var(--ink-faint); }
 a { color: var(--here); text-decoration-thickness: 1.5px; text-underline-offset: .18em; }
 a:hover { text-decoration-thickness: 2.5px; }
 strong { font-weight: 700; }
-code, kbd, pre { font-family: var(--font-code); font-size: .92em; }
+code, kbd, pre { font-family: var(--font-code); font-size: 1em; }
 code { background: var(--well); padding: .1em .35em; border-radius: 5px; }
-pre { background: var(--well); padding: 1rem; border-radius: var(--r-comp); overflow: auto; margin: 0 0 1em; line-height: 1.5; }
+pre { font-size: var(--size-s); background: var(--well); padding: 1rem; border-radius: var(--r-comp); overflow: auto; margin: 0 0 1em; line-height: 1.5; }
 pre code { background: none; padding: 0; }
 :focus-visible { outline: 3px solid var(--here); outline-offset: 3px; border-radius: 4px; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -141,7 +143,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 :lang(ja) .answer, :lang(ja) .kicker, :lang(ja) .keep li { font-feature-settings: "palt"; }
 :lang(ja) .rl-head, :lang(ja) .rl-k { letter-spacing: .04em; }
 :lang(ja) q { quotes: "「" "」" "『" "』"; }
-:lang(ja) rt { font-size: .5em; letter-spacing: 0; }
+:lang(ja) rt { font-size: .5em; letter-spacing: 0; }  /* size-exception: a ruby reading is half its base character by the typesetting rule, and under 14 px by design */
 :lang(ja) em, :lang(ja) i { font-style: normal; font-weight: 700; }
 :lang(ja) .answer { line-height: 1.5; }
 :lang(ja) .ask .choices > *[data-rec]::after { content: "おすすめ"; }
@@ -211,7 +213,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 /* The rail is the chapter map: one row per chapter (its number, its title, its minutes at the right). The script adds the minutes and, for the chapter you are
    in, a summary line under the title. A chapter you marked done shows the drawn go mark in place of its number. Nothing is cut with an ellipsis. */
 .rail { font-size: var(--size-s); line-height: 1.35; }
-.rail::before { content: "In this page"; display: block; margin: 0 .5rem .5rem; color: var(--ink-soft); font: 600 .778rem/1.2 var(--font-head); }
+.rail::before { content: "In this page"; display: block; margin: 0 .5rem .5rem; color: var(--ink-soft); font: 600 var(--size-xs)/1.2 var(--font-head); }
 :lang(ja) .rail::before { content: "目次"; }
 .rail ol { list-style: none; display: flex; flex-direction: column; gap: 4px; margin: 0 0 .75rem; padding: 0; max-width: none; counter-reset: rail; }
 .rail li { margin: 0; }
@@ -219,11 +221,11 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 .rail a[href="#recap"], .rail a[data-end] { counter-increment: none; }
 .rail a:hover { background: var(--well); }
 .rail :focus-visible { outline-offset: -3px; }  /* the rail scrolls and would clip a ring drawn outside the edge */
-.rail a .dot { grid-column: 1; grid-row: 1; display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid var(--line-strong); border-radius: 50%; color: var(--ink-soft); font: 600 .778rem/1 var(--font-head); }
+.rail a .dot { grid-column: 1; grid-row: 1; display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid var(--line-strong); border-radius: 50%; color: var(--ink-soft); font: 600 var(--size-xs)/1 var(--font-head); }
 .rail a .dot::before { content: counter(rail); }
 .rail a[href="#recap"] .dot::before, .rail a[data-end] .dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-.rail a .mins { grid-column: 3; grid-row: 1; color: var(--ink-soft); font-size: .778rem; white-space: nowrap; }
-.rail a small { display: none; grid-column: 2 / -1; grid-row: 2; margin-top: 2px; color: var(--ink-soft); font-size: .778rem; font-weight: 400; line-height: 1.4; }  /* only the chapter you are in shows its line, in full */
+.rail a .mins { grid-column: 3; grid-row: 1; color: var(--ink-soft); font-size: var(--size-xs); white-space: nowrap; }
+.rail a small { display: none; grid-column: 2 / -1; grid-row: 2; margin-top: 2px; color: var(--ink-soft); font-size: var(--size-xs); font-weight: 400; line-height: 1.4; }  /* only the chapter you are in shows its line, in full */
 /* where you are: a card with a hairline ring, a filled circle and the summary line */
 .rail a[aria-current="true"] { padding-block: .45rem; background: var(--card); border-color: var(--line); color: var(--ink); font-family: var(--font-head); font-weight: 600; }
 .rail a[aria-current="true"] small { display: block; font-family: var(--font-body); }
@@ -231,13 +233,13 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 /* read: the drawn go mark replaces the number (and the filled circle, so a chapter that is current and read still shows the mark) */
 .rail a.done .dot, .rail a.answered .dot, body[data-finished="on"] .rail a[href="#recap"] .dot { border-color: transparent; background: transparent; }
 .rail a.done .dot::before, .rail a.answered .dot::before, body[data-finished="on"] .rail a[href="#recap"] .dot::before { content: ""; width: 24px; height: 24px; border-radius: 0; background: var(--go); -webkit-mask: var(--mark-go) center / contain no-repeat; mask: var(--mark-go) center / contain no-repeat; }
-.rail-progress { display: flex; flex-direction: column; gap: 6px; margin: 0 .6rem 1rem; color: var(--ink-soft); font-size: .778rem; }
+.rail-progress { display: flex; flex-direction: column; gap: 6px; margin: 0 .6rem 1rem; color: var(--ink-soft); font-size: var(--size-xs); }
 .rail-progress .bar { height: 4px; border-radius: 2px; background: var(--line); }
 .rail-progress .bar b { display: block; height: 100%; border-radius: 2px; background: var(--go); }
 
-/* The top line (2.5.0): the page-type mark, the kicker and the meta items as one compact wrapping line, and the reading tools at its right end.
-   The script builds it from the authored kicker and meta, so the markup does not change. Below 1100 px only two icon buttons sit in the corner and the
-   text runs round them for its first two lines; from 1100 px the bar also holds Skim and One chapter. */
+/* The top line: two rows at every width. Row one is the page-type mark, the kicker and, at its right end, the reading tools; row two is the meta items
+   as one full-width wrapping line. The script builds it from the authored kicker and meta, so the markup does not change. Below 1100 px the tools are two
+   icon buttons; from 1100 px the bar also holds Skim and One chapter. */
 :root {
   --ico-type-decide: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 15V9.5M9 9.5L4.5 5M9 9.5L13.5 5'/%3E%3Cpath d='M4.5 8.2V5h3.2M13.5 8.2V5h-3.2'/%3E%3C/svg%3E");
   --ico-type-report: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 15V9.5M9 15V3.5M14 15V7'/%3E%3C/svg%3E");
@@ -253,21 +255,14 @@ html:is([data-type="decision"], [data-type="compare"], [data-type="spec"], [data
 html:is([data-type="explainer"], [data-type="teach"], [data-type="tour"], [data-type="research"], [data-type="field-guide"], [data-type="atlas"]) .type-mark::before { -webkit-mask-image: var(--ico-type-learn); mask-image: var(--ico-type-learn); }
 html:is([data-type="runbook"], [data-type="pr"]) .type-mark::before { -webkit-mask-image: var(--ico-type-do); mask-image: var(--ico-type-do); }
 html[data-type="public"] .type-mark::before { -webkit-mask-image: var(--ico-type-tell); mask-image: var(--ico-type-tell); }
-.topline { position: relative; min-height: 44px; }
-.topline > .type-mark { position: absolute; left: 0; top: 8px; }
-.topline-text { padding: 12px 0 0 38px; font-size: .778rem; line-height: 1.45; }
-.topline-text::before { content: ""; float: right; width: 6.75rem; height: 32px; }  /* keeps the corner for the two icon buttons: the first two lines stop short of them, the rest run full width */
-.topline-text > .kicker { display: inline; margin: 0 1rem 0 0; color: var(--ink); font: 600 .778rem/1.45 var(--font-head); }
-.topline-text > .meta { display: contents; }
-.topline-text > .meta > * { display: inline-block; max-width: 100%; margin: 0 1rem 0 0; color: var(--ink-soft); }
-.topline > .tools-bar { position: absolute; top: 0; right: 0; }
+.topline { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: .6rem; row-gap: .15rem; min-height: 44px; }
+.topline > .type-mark { grid-column: 1; grid-row: 1; }
+.topline-text { display: contents; }  /* the kicker and the meta line are placed by the grid above; the wrapper adds no box */
+.topline-text > .kicker { grid-column: 2; grid-row: 1; margin: 0; color: var(--ink); font: 600 var(--size-xs)/1.45 var(--font-head); }
+.topline-text > .meta { grid-column: 1 / -1; grid-row: 2; margin: 0; line-height: 1.45; }  /* row two: the meta items, one full-width wrapping line */
+.topline-text > .meta > * { max-width: 100%; margin: 0; color: var(--ink-soft); }
+.topline > .tools-bar { grid-column: 3; grid-row: 1; }
 .topline > .tools { position: absolute; top: calc(100% + .25rem); right: 0; z-index: 55; width: min(100%, 23rem); margin: 0; box-shadow: var(--shadow-float); }
-@media (min-width: 1100px) {
-  .topline { display: flex; align-items: flex-start; gap: .75rem; }
-  .topline-text { flex: 1 1 0; min-width: 0; }
-  .topline-text::before { content: none; }
-  .topline > .tools-bar { position: static; flex: none; }
-}
 @media (max-width: 1099px) { .tools-bar [data-quick] { display: none; } }
 
 /* Reading tools: Skim, One chapter, the tools button and dark or light sit at the right end of the top line (the tools button opens the panel below it).
@@ -284,19 +279,19 @@ html[data-type="public"] .type-mark::before { -webkit-mask-image: var(--ico-type
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tools-bar .theme-quick::before { -webkit-mask-image: var(--ico-sun); mask-image: var(--ico-sun); } }
 .tools { display: none; }
 html.js .tools:not([hidden]) { display: flex; flex-direction: column; gap: 2px; margin: .5rem 0 0; padding: .6rem .75rem .75rem; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
-.tools .tools-title { margin: 0 0 .25rem; font: 600 1rem/1.3 var(--font-head); }
+.tools .tools-title { margin: 0 0 .25rem; font: 600 var(--size-0)/1.3 var(--font-head); }
 .tools button { position: relative; display: flex; align-items: center; gap: 0; width: 100%; min-height: 44px; padding: 0 .55rem 0 .5rem; border: 0; border-radius: 8px; background: transparent; color: var(--ink); font: 400 var(--size-s)/1.2 var(--font-body); text-align: left; }
 .tools button:hover { background: var(--well); }
 .tools button::before { content: ""; flex: none; width: .9rem; margin-right: .4rem; color: var(--here); font-weight: 700; text-align: center; }
 .tools button[aria-pressed="true"] { background: var(--here-tint); font-weight: 700; }
 .tools button[aria-pressed="true"]::before { content: "✓"; }
-.tools button[data-key]::after { content: attr(data-key); flex: none; min-width: 1.5rem; margin-left: auto; padding: .2em .45em; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--ink-soft); font: 600 .778rem/1.2 var(--font-head); text-align: center; }
+.tools button[data-key]::after { content: attr(data-key); flex: none; min-width: 1.5rem; margin-left: auto; padding: .2em .45em; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--ink-soft); font: 600 var(--size-xs)/1.2 var(--font-head); text-align: center; }
 html[data-keys="off"] .tools button[data-key]::after { content: none; }  /* one-key shortcuts off: no key hints in the panel */
 /* text size: the label and three 44 px segments share a row when the panel is wide enough, and stack when it is not */
 .tool-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 .4rem; min-height: 52px; padding: .3rem .1rem .15rem calc(.5rem + .9rem + .4rem); font: 400 var(--size-s)/1.2 var(--font-body); }
 .tool-row > span:first-child { flex: 0 0 auto; }
 .tools .sizes { display: flex; flex: 1 1 8.5rem; gap: 6px; max-width: 11rem; margin-left: auto; }
-.tools .sizes button { flex: 1 1 44px; justify-content: center; width: auto; min-width: 44px; max-width: 4.5rem; padding: 0; border: 1.5px solid var(--control-line); border-radius: 8px; font: 600 .778rem/1 var(--font-head); }
+.tools .sizes button { flex: 1 1 44px; justify-content: center; width: auto; min-width: 44px; max-width: 4.5rem; padding: 0; border: 1.5px solid var(--control-line); border-radius: 8px; font: 600 var(--size-xs)/1 var(--font-head); }
 .tools .sizes button::before, .tools .sizes button::after { content: none; }
 .tools .sizes button[aria-pressed="true"] { border-color: var(--here); background: var(--here); color: var(--on-here); }
 .tools .sizes button[aria-disabled="true"] { opacity: .4; cursor: default; }
@@ -306,21 +301,21 @@ html[data-size="xl"] .tools .sizes button[data-step="1"]::after { content: "+"; 
 .tools button.sw { gap: .75rem; min-height: 48px; }
 .tools button.sw::before, .tools button.sw::after { content: none; }
 .sw-label { flex: 1; font: 600 var(--size-s)/1.25 var(--font-head); }
-.sw-state { font-size: .778rem; color: var(--ink-soft); }
+.sw-state { font-size: var(--size-xs); color: var(--ink-soft); }
 .sw-track { flex: none; display: flex; align-items: center; justify-content: flex-start; width: 46px; height: 26px; padding: 0 2px; border: 2px solid var(--ink-faint); border-radius: 13px; background: var(--card); }
 .sw-knob { width: 16px; height: 16px; border-radius: 50%; background: var(--ink-faint); }
 .sw[aria-checked="true"] .sw-track { justify-content: flex-end; padding: 0 1px; border-color: var(--here); background: var(--here); }
 .sw[aria-checked="true"] .sw-knob { width: 18px; height: 18px; background: var(--on-here); }
-.tools .tools-help { margin: 0 .5rem .1rem; color: var(--ink-soft); font-size: .778rem; line-height: 1.4; max-width: none; }
+.tools .tools-help { margin: 0 .5rem .1rem; color: var(--ink-soft); font-size: var(--size-xs); line-height: 1.4; max-width: none; }
 main { min-width: 0; }
 
 /* ---------- 4. Opening: the answer first ---------- */
 /* The answer is the largest text on the page and runs the full column. The title is a small heading above it; the kicker and the meta items read as one
    line above the title (the script builds .topline from them; without script they stay in the order they were written, in the same small size). */
-.kicker { margin: 0 0 .25rem; color: var(--ink); font: 600 .778rem/1.45 var(--font-head); }
-.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; margin: 0 0 .5rem; color: var(--ink-soft); font-size: .778rem; max-width: none; }
+.kicker { margin: 0 0 .25rem; color: var(--ink); font: 600 var(--size-xs)/1.45 var(--font-head); }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; margin: 0 0 .5rem; color: var(--ink-soft); font-size: var(--size-xs); max-width: none; }
 main > h1 { margin: .9rem 0 .3rem; }
-.answer { max-width: none; margin: .15rem 0 1.25rem; padding: 0; font-family: var(--font-head); font-weight: 600; font-size: 1.833rem; line-height: 1.22; letter-spacing: -.01em; text-wrap: pretty; }
+.answer { max-width: none; margin: .15rem 0 1.25rem; padding: 0; font-family: var(--font-head); font-weight: 600; font-size: var(--size-3); line-height: 1.22; letter-spacing: -.01em; text-wrap: pretty; }
 /* first action: the page's one primary button, with its note beside it (below it on a phone) */
 .first-action { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; max-width: none; margin: 0 0 1.25rem; }
 .answer:has(+ .first-action) { margin-bottom: 1.1rem; }
@@ -330,7 +325,7 @@ main > h1 { margin: .9rem 0 .3rem; }
 .first-action span { color: var(--ink-soft); font-size: var(--size-s); line-height: 1.4; }
 /* keep: a caption over ONE container, its facts in equal columns split by hairlines (stacked rows on a phone). The height comes from the text. */
 .keep { margin: 0 0 1.5rem; max-width: none; }
-.keep > strong { display: block; margin: 0 0 .4rem; color: var(--ink-soft); font: 600 .778rem/1.3 var(--font-head); }  /* sentence case: an authored label can be long, and capitals slow reading */
+.keep > strong { display: block; margin: 0 0 .4rem; color: var(--ink-soft); font: 600 var(--size-xs)/1.3 var(--font-head); }  /* sentence case: an authored label can be long, and capitals slow reading */
 .keep ol { list-style: none; counter-reset: keep; display: grid; margin: 0; padding: 0; max-width: none; background: var(--memory); border: 1px solid var(--memory-line); border-radius: var(--r-comp); }
 .keep li { position: relative; margin: 0; padding: .65rem 1rem .65rem 2.3rem; font: 400 var(--size-s)/1.4 var(--font-body); counter-increment: keep; }
 .keep li + li { border-top: 1px solid var(--memory-line); }
@@ -342,19 +337,32 @@ main > h1 { margin: .9rem 0 .3rem; }
   .keep li + li { border-top: 0; border-left: 1px solid var(--memory-line); }
 }
 @media (max-width: 699px) {
-  .answer { margin: .1rem 0 1rem; font-size: 1.278rem; line-height: 1.26; }
-  main > h1 { margin: .5rem 0 .25rem; font-size: var(--size-s); }
+  .answer { margin: .1rem 0 1rem; font-size: var(--size-1); line-height: 1.26; }
+  main > h1 { margin: .5rem 0 .25rem; }
   .first-action a { width: 100%; }
-  .first-action span { font-size: .778rem; text-align: center; width: 100%; }
+  .first-action span { font-size: var(--size-xs); text-align: center; width: 100%; }
 }
 @media (max-width: 560px) { .page { padding-top: 1rem; } }
+/* Wide screens, 1500 px and up, on a page that has main > .keep (2.6.0): three columns, the rail, the 843 px reading column and a 300 px panel that holds the
+   three keep facts and stays in view while the reader scrolls. The panel is the page's own .keep element, not a copy, so a screen reader reads it once and
+   in the same place. It is fixed to the right edge of the centred page, with its own scroll in a short window, and it stops short of the bottom edge so it
+   never reaches the answers bar or the ballot bar. Below 1500 px, in print and on a page with no .keep nothing changes. */
+@media screen and (min-width: 1500px) {
+  .page:has(> main > .keep) { width: min(100% - 32px, 1465px); grid-template-columns: var(--rail) minmax(0, 843px) 300px; column-gap: 45px; }  /* 232 + 45 + 843 + 45 + 300; the third column is the panel's room */
+  .page:has(> main > .keep) > main > .keep { position: fixed; z-index: 20; top: 1.5rem; right: max(16px, calc(50% - 732.5px)); width: 300px; max-height: calc(100vh - 7rem); margin: 0; padding: 1rem 1.1rem 1.1rem; overflow-y: auto; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--memory-line); border-radius: var(--r-comp); }
+  .page:has(> main > .keep) > main > .keep > strong { margin: 0 0 .5rem; }
+  .page:has(> main > .keep) > main > .keep ol { display: block; background: none; border: 0; border-radius: 0; }
+  .page:has(> main > .keep) > main > .keep li { padding: .6rem 0 .6rem 1.7rem; }
+  .page:has(> main > .keep) > main > .keep li::before { left: 0; top: .6rem; }
+  .page:has(> main > .keep) > main > .keep li + li { border-top: 1px solid var(--line); border-left: 0; }
+}
 
 /* ---------- 5. Chapter map: the contents, as a plain list ---------- */
 /* One row per chapter: its number, the question and its one line, hairlines between rows. From 1100 px up the rail is the map, so this list goes. */
 .map { list-style: none; margin: 0 0 2.5rem; padding: 0; border-top: 1px solid var(--line); max-width: none; counter-reset: map; }
 .map li { margin: 0; border-bottom: 1px solid var(--line); counter-increment: map; }
 .map a { display: grid; grid-template-columns: 26px minmax(0, 1fr); column-gap: .75rem; align-items: start; min-height: 44px; padding: .65rem .25rem; color: var(--ink); text-decoration: none; }
-.map a::before { content: counter(map); grid-row: 1 / span 2; display: grid; place-items: center; width: 26px; height: 26px; border: 1.5px solid var(--line-strong); border-radius: 50%; color: var(--ink-soft); font: 600 13px/1 var(--font-head); }
+.map a::before { content: counter(map); grid-row: 1 / span 2; display: grid; place-items: center; width: 26px; height: 26px; border: 1.5px solid var(--line-strong); border-radius: 50%; color: var(--ink-soft); font: 600 var(--size-xs)/1 var(--font-head); }
 .map a:hover { background: var(--well); }
 .map b { display: block; font-family: var(--font-head); font-weight: 600; }
 .map span { grid-column: 2; color: var(--ink-soft); font-size: var(--size-s); }
@@ -368,7 +376,7 @@ main > h1 { margin: .9rem 0 .3rem; }
 .chapter + :is(.recap, .ask) { margin-top: 3rem; }
 .chapter > header { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "kick aloud" "title title"; align-items: center; column-gap: .75rem; margin-bottom: 1rem; }
 .chapter > header > div { display: contents; }
-.chapter > header .kicker { grid-area: kick; margin: 0; color: var(--ink-soft); font: 500 .778rem/1.3 var(--font-head); }
+.chapter > header .kicker { grid-area: kick; margin: 0; color: var(--ink-soft); font: 500 var(--size-xs)/1.3 var(--font-head); }
 .chapter > header h2 { grid-area: title; margin: .15rem 0 0; }
 .chapter > header label { display: none; }  /* the authored Done box keeps the saved state; the script shows its button at the end of the chapter */
 .read-aloud { grid-area: aloud; }
@@ -385,7 +393,7 @@ main > h1 { margin: .9rem 0 .3rem; }
 body[data-focus="on"] .chapter-end .next { display: none; }  /* one-chapter mode has its own Previous and Next */
 .speaking { border-radius: 3px; box-shadow: -.35rem 0 0 var(--here), 0 0 0 .3rem var(--here-tint); }
 /* builds on: one quiet line with a small corner arrow */
-.from { position: relative; display: block; margin: 0 0 1.25rem; padding: 0 0 0 1.5rem; color: var(--ink-soft); font-size: .833rem; line-height: 1.45; max-width: none; }
+.from { position: relative; display: block; margin: 0 0 1.25rem; padding: 0 0 0 1.5rem; color: var(--ink-soft); font-size: var(--size-s); line-height: 1.45; max-width: none; }
 .from::before { content: ""; position: absolute; left: 0; top: .2em; width: 16px; height: 16px; background: var(--ink-faint); -webkit-mask: var(--ico-back) center / contain no-repeat; mask: var(--ico-back) center / contain no-repeat; }
 .from b { margin-right: .1rem; color: var(--ink); font-family: var(--font-head); font-weight: 600; }
 /* remember: a quiet line with a 4 px edge, no bar and no icon. The recap keeps its full yellow box. */
@@ -412,8 +420,6 @@ html[data-type="public"] .chapter > header label { display: none; }
 @media print {
   .chapter-end, .topline > .tools-bar, .first-action a::after { display: none !important; }
   .topline { min-height: 0; }
-  .topline-text { padding-top: 0; }
-  .topline-text::before { content: none; }
   .first-action a { color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; }
 }
 
@@ -445,10 +451,10 @@ html[data-type="public"] .chapter > header label { display: none; }
 .d-line { fill: none; stroke: var(--ink-soft); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .d-line-soft { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-dasharray: 6 6; }
 .d-arrow { fill: var(--ink-soft); }
-.d-text { fill: var(--ink); font-family: var(--font-body); font-size: 15px; }
-.d-text-b { fill: var(--ink); font-family: var(--font-head); font-weight: 600; font-size: 15px; }
-.d-text-s { fill: var(--ink-soft); font-family: var(--font-body); font-size: 13px; }
-.d-num { fill: var(--on-here); font-family: var(--font-head); font-weight: 600; font-size: 13px; }
+.d-text { fill: var(--ink); font-family: var(--font-body); font-size: 15px; }  /* size-exception: text inside an SVG figure is authored in SVG units, and the figure scales as one picture */
+.d-text-b { fill: var(--ink); font-family: var(--font-head); font-weight: 600; font-size: 15px; }  /* size-exception: SVG units, as above */
+.d-text-s { fill: var(--ink-soft); font-family: var(--font-body); font-size: 13px; }  /* size-exception: SVG units, as above */
+.d-num { fill: var(--on-here); font-family: var(--font-head); font-weight: 600; font-size: 13px; }  /* size-exception: SVG units, as above */
 .d-pin { fill: var(--here); }
 
 /* CSS flow: steps with connectors, no SVG needed */
@@ -532,7 +538,7 @@ html[data-type="public"] .chapter > header label { display: none; }
 
 /* a decision has one outline. Its options are cells inside it: a hairline between them, the recommendation tinted, nothing boxed. */
 .decision { margin: 1rem 0 1.5rem; padding: 1.25rem; border: 1.5px solid var(--decide); border-radius: var(--r-comp); background: var(--card); }
-.decision > h3 { margin: 0 0 .25rem; display: flex; gap: .6rem; align-items: center; }
+.decision > h3 { margin: 0 0 .25rem; font-size: var(--size-1); display: flex; gap: .6rem; align-items: center; }
 .decision > h3::before { content: ""; flex: none; width: 24px; height: 24px; background: var(--decide); -webkit-mask: var(--mark-decide) center / contain no-repeat; mask: var(--mark-decide) center / contain no-repeat; }
 .decision > p { color: var(--ink-soft); }
 .options { display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 1rem 0; overflow: hidden; border-radius: 8px; }  /* the clip also trims the hairlines that fall outside the first row and column */
@@ -582,7 +588,7 @@ html[data-type="public"] .chapter > header label { display: none; }
 .timeline { list-style: none; margin: 1.25rem 0 1.5rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.5rem 0; max-width: none; position: relative; }
 .timeline li::after { content: ""; position: absolute; left: 0; right: 0; top: .55rem; height: 3px; background: var(--line-strong); }  /* one stretch per item: a wrapped row keeps its line */
 .timeline li { position: relative; padding: 1.5rem .75rem 0 0; margin: 0; overflow-wrap: break-word; }
-.timeline li::before { content: ""; position: absolute; z-index: 1; left: 0; top: 0; display: grid; place-items: center; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--card); border: 3px solid var(--line-strong); font: 700 .6rem/1 var(--font-head); }
+.timeline li::before { content: ""; position: absolute; z-index: 1; left: 0; top: 0; display: grid; place-items: center; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--card); border: 3px solid var(--line-strong); }
 .timeline li:is(.go, .here)::before { border: 0; box-shadow: none; -webkit-mask: var(--mk) center / contain no-repeat; mask: var(--mk) center / contain no-repeat; background: var(--mkc); }
 .timeline li.go::before { --mk: var(--mark-go); --mkc: var(--go); }
 .timeline li.here::before { --mk: var(--mark-here); --mkc: var(--here); }
@@ -594,7 +600,7 @@ html[data-type="public"] .chapter > header label { display: none; }
 
 .steps { list-style: none; margin: 1rem 0 1.5rem; padding: 0; counter-reset: step; max-width: none; }
 .steps > li { counter-increment: step; position: relative; padding: .25rem 0 .9rem 3rem; margin: 0; }
-.steps > li::before { content: counter(step); position: absolute; left: 0; top: .1rem; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; background: var(--here); color: var(--on-here); font-family: var(--font-head); font-weight: 600; }
+.steps > li::before { content: counter(step); position: absolute; left: 0; top: .1rem; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; background: var(--here); color: var(--on-here); font-family: var(--font-head); font-weight: 600; font-size: var(--size-h); }
 .steps > li:not(:last-child)::after { content: ""; position: absolute; left: .95rem; top: 2.3rem; bottom: 0; width: 2px; background: var(--line); }
 .steps > li > b { font-family: var(--font-head); font-weight: 600; }
 
@@ -602,7 +608,9 @@ html[data-type="public"] .chapter > header label { display: none; }
 /* a tile is as tall as its content: the number, its label under it, and when the tile has a state, a chip at the top right. The tiles of a row stretch to one height. */
 .tile { container-type: inline-size; padding: .8rem 1rem .85rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-comp); }
 /* a number never breaks inside itself ("$24,00" / "0+"); it shrinks to fit its tile instead */
-.tile .n { display: block; font-family: var(--font-head); font-weight: 700; font-size: 34px; font-size: min(34px, 20cqi); line-height: 1.1; color: var(--ink); white-space: nowrap; overflow-wrap: normal; }
+.tile .n { display: block; font-family: var(--font-head); font-weight: 700; font-size: var(--size-2); font-size: min(var(--size-2), 20cqi);  /* size-exception: shrinks to fit a narrow tile, never above the 28 px token */
+  line-height: 1.1; color: var(--ink); white-space: nowrap; overflow-wrap: normal; }
+@media (max-width: 699px) { .tile .n { font-size: min(var(--size-1), 20cqi); } }  /* a phone: the answer is 22.5 px and stays the largest text, so a stat number stops at the same size */
 .tile .l { display: block; margin-top: .2rem; font-size: var(--size-s); line-height: 1.4; color: var(--ink-soft); }
 .tile:is(.go, .wait, .stop) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .5rem; align-items: start; }
 .tile:is(.go, .wait, .stop) > .n { grid-column: 1; grid-row: 1; }
@@ -743,7 +751,7 @@ details.fold > .parked-shelf { margin-block: 0; }
 /* ---------- 9d. Runbook: numbered steps, each with a command, a check and a way out ---------- */
 .runbook { list-style: none; margin: 1rem 0 1.5rem; padding: 0; max-width: none; }
 .runbook > li { position: relative; margin: 0; padding: .25rem 0 1.1rem 3rem; scroll-margin-top: 1.25rem; }
-.runbook > li::before { content: counter(list-item); position: absolute; left: 0; top: .1rem; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; background: var(--here); color: var(--on-here); font-family: var(--font-head); font-weight: 600; }
+.runbook > li::before { content: counter(list-item); position: absolute; left: 0; top: .1rem; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; background: var(--here); color: var(--on-here); font-family: var(--font-head); font-weight: 600; font-size: var(--size-h); }
 .runbook > li:not(:last-child)::after { content: ""; position: absolute; left: .95rem; top: 2.3rem; bottom: 0; width: 2px; background: var(--line); }
 .runbook > li > b { font-family: var(--font-head); font-weight: 600; }
 /* a check and a fail are quiet lines: a drawn mark in the meaning colour, then ink text. No box. */
@@ -790,6 +798,7 @@ pre.cmd > button.stop::before { content: ""; flex: none; width: 18px; height: 18
    meaning: who owns a thing is a letter (.who), never a colour. */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 2rem; }
 .hero > * { min-width: 0; }
+.hero > h1 { margin-top: .9rem; }  /* the same gap under the top line as a page without a hero has */
 .hero > .thesis { width: 100%; max-width: 22rem; margin: .25rem 0 1.25rem; padding: .6rem; background: var(--well); border: 1px solid var(--line); border-radius: var(--r-comp); }
 .hero > .thesis svg { display: block; width: 100%; height: auto; }
 @media (min-width: 1100px) {  /* beside the title; on a narrower screen it sits under the meta line */
@@ -834,8 +843,8 @@ pre.cmd > button.stop::before { content: ""; flex: none; width: 18px; height: 18
 @media (max-width: 560px) {  /* a phone shows about three segments across and wraps the rest */
   .phase-strip, .phase-strip:has(> :nth-child(6)), .phase-strip:has(> :nth-child(7)) { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(5.75rem, 1fr)); }
   .phase-strip a { padding: .55rem .55rem .6rem; gap: .25rem .3rem; }
-  .phase-strip .seg-num { font-size: .72rem; }
-  .phase-strip .who { min-width: 1.3rem; height: 1.3rem; padding: 0 .25rem; font-size: .7rem; }
+  .phase-strip .seg-num { font-size: var(--size-xs); }
+  .phase-strip .who { min-width: 1.3rem; height: 1.3rem; padding: 0 .25rem; font-size: var(--size-xs); }
 }
 
 /* ordered phases, numbered because the order is real */
@@ -976,7 +985,7 @@ details.family-index > summary { position: relative; display: flex; flex-wrap: w
 details.family-index > summary::-webkit-details-marker { display: none; }
 details.family-index > summary::after { content: "▾"; position: absolute; right: .9rem; top: .65rem; color: var(--ink-soft); }
 details.family-index[open] > summary::after { content: "▴"; }
-details.family-index > summary h3 { margin: 0; font-size: clamp(1.05rem, 1rem + .4vw, var(--size-1)); }
+details.family-index > summary h3 { margin: 0; font-size: var(--size-h); }
 .fam-counts { color: var(--ink-soft); font: 600 var(--size-xs)/1.4 var(--font-head); }
 .fam-hidden { margin-left: auto; color: var(--ink-soft); font-size: var(--size-xs); }
 details.family-index:not([open]) .fam-hidden { display: none; }  /* a closed family shows its name and counts. What the filter hides is said once it is open, and in the status line. */
@@ -1037,11 +1046,11 @@ html:not(.js) .entry:target, .entry.is-target { outline: 3px solid var(--here); 
 .glance { display: flex; flex-direction: column; gap: .9rem; margin: 0 0 2rem; padding: 1.2rem 1.35rem 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-chapter); scroll-margin-top: 1rem; }
 section.glance > * { min-width: 0; margin-top: 0; margin-bottom: 0; }  /* the glance spaces its own parts, so a component's own margins do not stack */
 .glance-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .3rem 1rem; }
-.glance-head :is(h2, h3) { margin: 0; font-size: 1.17rem; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; }
+.glance-head :is(h2, h3) { margin: 0; font-size: var(--size-1); line-height: 1.3; font-weight: 600; letter-spacing: -.01em; }
 .glance > .take { margin: 0; padding: .7rem 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; font-size: var(--size-s); line-height: 1.5; max-width: none; }
 .glance .take b { color: var(--ink); }
 .glance .status { border-width: 1px 0; border-radius: 0; }  /* rows between hairlines: the glance is already the card */
-section.glance > h3, .duo > div > h3:first-child { margin: 0 0 .55rem; font: 600 .833rem/1.3 var(--font-head); color: var(--ink-soft); }
+section.glance > h3, .duo > div > h3:first-child { margin: 0 0 .55rem; font: 600 var(--size-xs)/1.3 var(--font-head); color: var(--ink-soft); }
 section.glance > h3 { margin-bottom: -.5rem; }  /* a heading keeps close to the list it names */
 section.glance > h3:not(:first-of-type) { margin-top: .35rem; }
 section.glance > .answer-field { margin-bottom: 0; }
@@ -1084,14 +1093,14 @@ div.duo > :is(ul, ol, div, section, figure, aside) { margin-top: 0; margin-botto
 .col:not(.go, .wait, .here, .decide, .stop) > h3::before { display: none; }
 .col > p { margin: 0; max-width: none; color: var(--ink-soft); font-size: var(--size-xs); line-height: 1.4; }
 .col :is(ul, ol) { list-style: none; margin: 0; padding: 0; max-width: none; }
-.col li { position: relative; margin: 0; padding: .55rem 0 .6rem 1.5rem; border-top: 1px solid var(--line); font-size: .861rem; line-height: 1.4; }
+.col li { position: relative; margin: 0; padding: .55rem 0 .6rem 1.5rem; border-top: 1px solid var(--line); font-size: var(--size-s); line-height: 1.4; }
 .col li:first-child { border-top: 0; }
 .col ul > li::before { content: ""; position: absolute; left: 0; top: .6rem; width: 16px; height: 16px; background: var(--accent); -webkit-mask: var(--bk) center / contain no-repeat; mask: var(--bk) center / contain no-repeat; }
 .col ol { counter-reset: col; }
 .col ol > li { counter-increment: col; padding-left: 2.35rem; }
 .col ol > li::before { content: counter(col); position: absolute; left: 0; top: .5rem; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border: 1.5px solid var(--accent); border-radius: 50%; background: color-mix(in srgb, var(--accent) 12%, var(--card)); color: var(--ink); font: 600 var(--size-xs)/1 var(--font-head); }
 .col li > b { display: block; font-weight: 700; }
-.col li > span { display: block; color: var(--ink-soft); font-size: .81rem; line-height: 1.4; }
+.col li > span { display: block; color: var(--ink-soft); font-size: var(--size-xs); line-height: 1.4; }
 @media (max-width: 759px) { .cols, .cols:has(> .col:nth-child(3)) { grid-template-columns: minmax(0, 1fr); } }
 
 /* findings: one row per finding, how sure it is in words and three bars (filled 3, 2 or 1), what backs it, what is still open.
@@ -1100,7 +1109,7 @@ div.duo > :is(ul, ol, div, section, figure, aside) { margin-top: 0; margin-botto
 .findings li { --s1: var(--line-strong); --s2: var(--line-strong); --s3: var(--line-strong); counter-increment: find; display: grid; grid-template-columns: 1.7rem minmax(0, 1fr) 9.5rem 5.6rem 4.6rem; grid-template-areas: "n t s e o" "n l s e o"; column-gap: .9rem; row-gap: .1rem; align-items: center; margin: 0; padding: .7rem .6rem; border-bottom: 1px solid var(--line); }
 .findings li:first-child { border-top: 1px solid var(--line); }
 .findings li::before { content: counter(find); grid-area: n; align-self: start; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border: 1.5px solid var(--line-strong); border-radius: 50%; color: var(--ink-soft); font: 600 var(--size-xs)/1 var(--font-head); }
-.findings li > :is(a, b) { grid-area: t; font: 600 .917rem/1.3 var(--font-head); text-decoration: none; }
+.findings li > :is(a, b) { grid-area: t; font: 600 var(--size-0)/1.3 var(--font-head); text-decoration: none; }
 .findings li > b { color: var(--ink); }
 .findings li > a:hover { text-decoration: underline; text-underline-offset: .18em; }
 .findings li > span { grid-area: l; color: var(--ink-soft); font-size: var(--size-s); line-height: 1.4; }
@@ -1129,8 +1138,8 @@ div.duo > :is(ul, ol, div, section, figure, aside) { margin-top: 0; margin-botto
 .layers > li { counter-increment: layer; position: relative; display: grid; grid-template-columns: 2rem minmax(0, 1fr) minmax(0, 40%); grid-template-areas: "n b t" "n s t"; column-gap: 1rem; row-gap: .1rem; align-items: center; margin: 0; padding: .7rem 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
 .layers > li::before { content: counter(layer); grid-area: n; display: grid; place-items: center; width: 2rem; height: 2rem; border: 1.5px solid var(--line-strong); border-radius: 50%; background: var(--card); color: var(--ink); font: 600 var(--size-s)/1 var(--font-head); }
 .layers > li:not(:last-child)::after { content: ""; position: absolute; left: calc(2rem - 1px); top: 100%; width: 2px; height: .75rem; background: var(--line-strong); }  /* the way down to the next layer */
-.layers > li > b { grid-area: b; display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .8rem; font: 600 .972rem/1.3 var(--font-head); }
-.layers > li > span:not(.terms) { grid-area: s; color: var(--ink-soft); font-size: .861rem; line-height: 1.4; }
+.layers > li > b { grid-area: b; display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .8rem; font: 600 var(--size-0)/1.3 var(--font-head); }
+.layers > li > span:not(.terms) { grid-area: s; color: var(--ink-soft); font-size: var(--size-s); line-height: 1.4; }
 .layers .terms { grid-area: t; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem; }
 .layers .terms > span { padding: .1rem .65rem; border-radius: var(--r-chip); background: var(--well); color: var(--ink); font: 600 var(--size-xs)/1.5 var(--font-head); }
 .layers > li.here { border-color: var(--here); background: var(--here-tint); box-shadow: 0 0 0 1px var(--here); }
@@ -1161,9 +1170,9 @@ div:is(.runbook-overview, .filmstrip, .rulings, .qprogress):not(:has(*)) { displ
 .ro-box { flex: none; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
 .ro-box input, .step-done input { -webkit-appearance: none; appearance: none; flex: none; width: 26px; height: 26px; margin: 0; border: 2px solid var(--control-line); border-radius: 7px; background: var(--card); cursor: pointer; }
 .ro-box input:checked, .step-done input:checked { border-color: var(--go); background: var(--cm-tick) center / 18px no-repeat, var(--go); }  /* checked: a go fill with a tick */
-.ro-link { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .75rem; min-height: 44px; padding: .3rem 0; color: var(--ink); font-size: 17px; line-height: 1.3; text-decoration: none; }
+.ro-link { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .75rem; min-height: 44px; padding: .3rem 0; color: var(--ink); font-size: var(--size-0); line-height: 1.3; text-decoration: none; }
 .ro-link:hover .ro-t { text-decoration: underline; text-underline-offset: .18em; }
-.ro-n { flex: none; width: 1.7rem; color: var(--ink-soft); font: 700 20px/1.2 var(--font-head); text-align: right; }
+.ro-n { flex: none; width: 1.7rem; color: var(--ink-soft); font: 700 var(--size-h)/1.2 var(--font-head); text-align: right; }
 .ro-t { flex: 1 1 5rem; min-width: 0; }
 .ro-time { flex: none; margin-left: auto; color: var(--ink-soft); font-size: var(--size-xs); white-space: nowrap; }
 .ro-row.is-done .ro-t { color: var(--ink-soft); }
@@ -1188,9 +1197,9 @@ div:is(.runbook-overview, .filmstrip, .rulings, .qprogress):not(:has(*)) { displ
 .film { display: block; color: var(--ink); text-decoration: none; }
 .film-shot { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--well); border: 1px solid var(--line-strong); border-radius: 8px; }
 .film-shot img { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 0; }
-.film-shot .pin { width: 1.1rem; height: 1.1rem; border-width: 2px; outline-width: 1px; font-size: .6rem; }
-.film-cap { display: flex; gap: .5rem; align-items: flex-start; margin-top: .55rem; font: 600 .806rem/1.3 var(--font-head); }
-.film-cap i { flex: none; display: grid; place-items: center; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--here); color: var(--on-here); font: 700 .7rem/1 var(--font-head); font-style: normal; }
+.film-shot .pin { width: 1.1rem; height: 1.1rem; border-width: 2px; outline-width: 1px; font-size: .6rem; }  /* size-exception: the digit inside a pin on a small screenshot, which the pin shrinks to fit */
+.film-cap { display: flex; gap: .5rem; align-items: flex-start; margin-top: .55rem; font: 600 var(--size-xs)/1.3 var(--font-head); }
+.film-cap i { flex: none; display: grid; place-items: center; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--here); color: var(--on-here); font: 700 var(--size-xs)/1 var(--font-head); font-style: normal; }
 .film:hover .film-cap span { text-decoration: underline; text-underline-offset: .18em; }
 
 /* rulings: one row per decision card, the recommended option and a state; the first unanswered row is the one tint */
@@ -1204,9 +1213,9 @@ div:is(.runbook-overview, .filmstrip, .rulings, .qprogress):not(:has(*)) { displ
 .rl-row { align-items: start; row-gap: .5rem; min-height: 44px; padding: .8rem .9rem; border-radius: 12px; color: var(--ink); text-decoration: none; }
 .rl-row:hover { background: var(--well); }
 .rl-row.is-first, .rl-row.is-first:hover { background: var(--decide-tint); }
-.rl-q { display: grid; grid-template-columns: 1.7rem minmax(0, 1fr); gap: .7rem; align-items: start; font: 600 .917rem/1.35 var(--font-head); }
+.rl-q { display: grid; grid-template-columns: 1.7rem minmax(0, 1fr); gap: .7rem; align-items: start; font: 600 var(--size-s)/1.35 var(--font-head); }
 .rl-n { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--ink); color: var(--paper); font: 700 var(--size-xs)/1 var(--font-head); }
-.rl-rec { display: block; padding-left: 1.3em; text-indent: -1.3em; font: 600 .889rem/1.35 var(--font-head); }
+.rl-rec { display: block; padding-left: 1.3em; text-indent: -1.3em; font: 600 var(--size-s)/1.35 var(--font-head); }
 .rl-rec::before { content: ""; display: inline-block; width: 16px; height: 16px; margin-right: .3em; vertical-align: -.2em; text-indent: 0; background: var(--decide); -webkit-mask: var(--ico-star) center / contain no-repeat; mask: var(--ico-star) center / contain no-repeat; }
 .rl-rec.is-none { padding-left: 0; text-indent: 0; color: var(--ink-soft); font-weight: 400; }
 .rl-rec.is-none::before { content: none; }
@@ -1239,7 +1248,7 @@ div:is(.runbook-overview, .filmstrip, .rulings, .qprogress):not(:has(*)) { displ
 
 /* ---------- 10. Metaphor, callouts, terms, folds ---------- */
 .metaphor { display: grid; grid-template-columns: 4rem 1fr; gap: 1rem; align-items: start; margin: 1rem 0 1.5rem; padding: 1rem 1.1rem; background: var(--card); border: 1.5px dashed var(--line-strong); border-radius: var(--r-comp); }
-.metaphor .icon { font-size: 2.6rem; line-height: 1; text-align: center; padding-top: .2rem; }
+.metaphor .icon { font-size: var(--size-3); line-height: 1; text-align: center; padding-top: .2rem; }
 .metaphor p { margin: 0; }
 .metaphor b { font-family: var(--font-head); font-weight: 600; }
 @media (max-width: 480px) { .metaphor { grid-template-columns: 1fr; } .metaphor .icon { text-align: left; } }
@@ -1275,8 +1284,8 @@ details.fold > :last-child { padding-bottom: 1rem; }
 
 /* ---------- 11. Closing: recap and the ask ---------- */
 .recap { margin: 0 0 1.5rem; padding: 1rem 1.25rem 1.1rem; max-width: none; background: var(--memory); border: 1px solid var(--memory-line); border-radius: var(--r-comp); }
-.recap h2 { margin-bottom: .6rem; font-size: 1.333rem; }
-.recap ol { margin: 0; padding-left: 1.4rem; font-size: .917rem; }
+.recap h2 { margin-bottom: .6rem; font-size: var(--size-1); }
+.recap ol { margin: 0; padding-left: 1.4rem; font-size: var(--size-s); }
 .ask { margin: 0 0 2rem; padding: 1.25rem 1.5rem; border: 2.5px solid var(--decide); border-radius: var(--r-chapter); background: var(--card); }
 .ask h2 { margin-bottom: .5rem; }
 .ask .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .6rem; margin: 1rem 0 .5rem; }
@@ -1427,9 +1436,9 @@ body[data-finished="on"] .finished { display: inline-flex; }
 body[data-ruler="on"] .chapter:is(:hover, :has(:is(p, li, figure, .flow, .status, .split, .decision):focus-within)) :is(p, li, figure, .flow, .status, .split, .decision):not(:is(.flow, .status, .split, .decision, header) *, :hover, :focus-within) { opacity: .45; }
 @media (prefers-reduced-motion: no-preference) { body[data-ruler="on"] .chapter :is(p, li, figure, .flow, .status, .split, .decision) { transition: opacity .15s; } }
 
-html[data-size="sm"] { font-size: 16px; }
-html[data-size="lg"] { font-size: 20px; }
-html[data-size="xl"] { font-size: 22px; }
+html[data-size="sm"] { font-size: 16px; }  /* size-exception: the text-size control changes the root size, and every rem token follows it */
+html[data-size="lg"] { font-size: 20px; }  /* size-exception: text-size control, as above */
+html[data-size="xl"] { font-size: 22px; }  /* size-exception: text-size control, as above */
 
 /* ---------- 12e. Ballot: pictured decision cards, the picks tray, the copy fallback ---------- */
 /* A gather mode for one reader who hands decisions back (<html data-type="gather" data-mode="ballot">). No rail and no
@@ -1719,7 +1728,7 @@ html { scroll-padding-bottom: var(--bar-h, 0px); }
   *::before, *::after, .mark { -webkit-print-color-adjust: exact; print-color-adjust: exact; }  /* the drawn marks are backgrounds: keep them when "Background graphics" is off */
   /* a closed fold prints its text: the script opens every details before printing, and the browsers that hide a closed one by content-visibility are told not to */
   details::details-content { content-visibility: visible; display: block; }
-  html, html[data-size] { font-size: 11pt; }
+  html, html[data-size] { font-size: 11pt; }  /* size-exception: the print root size */
   .page { display: block; width: auto; padding: 0; }
   .rail, .progress, .skip, .tools, .tools-toggle, .tools-bar, .chapter > header label, .read-aloud, .collect, .resume, .stepper-nav, .views-tabs { display: none !important; }
   .map { display: block !important; }  /* the rail is the map on a wide screen; on paper the map list is the contents */

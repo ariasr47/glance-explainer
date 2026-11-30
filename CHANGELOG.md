@@ -2,6 +2,23 @@
 
 Each release is a git tag and the `version` in `.claude-plugin/plugin.json`. Pages carry their own copy of the template, so a fix reaches a page only when the page is made again.
 
+## 2.6.0 (2026-11-29)
+
+Round two of the design canvas: wide screens, the type scale and the meta line. Each was drawn as a working prototype, today beside proposed, and approved there; the pictures and the prototype scripts are in `docs/dev/design/2026-11-29-round-two-canvas/`. Run `upgrade.mjs` on an older page to get the new look.
+
+### Changed
+- **Wide screens keep the three facts in view.** From a window 1500 px wide, on a page with a keep box, the facts sit in a quiet panel at the right of the reading column and stay there while you read. On the decision example at 1920 x 1000 the picture starts at 357 px (it was 482). Narrower windows, and pages with no keep box, are unchanged.
+- **Seven font sizes, each with one job:** 35 px the answer; 28 px chapter headings and stat numbers; 22.5 px card headings; 20 px option names and small headings; 18 px body text and the title; 16 px take, remember, lists and commands; 14 px kicker, meta, labels and chips. The 2.5.0 pages used 22 sizes on a desktop, and a chapter heading (35 px) was larger than the answer (33 px). On a phone the answer is 22.5 px and a chapter heading 20 px, so the answer is the largest text at every width.
+- **The meta line has its own row.** The kicker and the tool buttons share the first row; the meta items take one full-width line under it. On the decision example the meta is one line at 1280 px (it was three) and the answer starts at 139 px (145); on a phone the answer starts at 162 px (186).
+
+### Guidance and checks
+- `design-system.md` describes the seven sizes, the wide-screen panel and the two-row top line.
+- `tools/check-repo.mjs` fails when the template, `atlas.css` or `merge.html` sets a font size that is not one of the seven tokens or a marked exception, so the scale cannot drift.
+
+### Known
+- Exceptions to the scale, each marked in the stylesheet: text inside an SVG figure (in SVG units), the digit in a pin on a small tour picture (10.8 px), a ruby reading in Japanese, and a stat number that shrinks to fit a narrow tile.
+- The tour, the site's hero and the 21 thumbnails are remade for this release.
+
 ## 2.5.0 (2026-11-29)
 
 A redesign of the first screen, the chapter and the small vocabulary of marks, chips and buttons, from the 29 November design assessment. All seven proposals were drawn on the designs canvas, today beside proposed, and approved there; their source is in `docs/dev/design/2026-11-29-first-screen-and-system-canvas/`. Run `upgrade.mjs` on an older page to get the new look. Old pages keep working as they are.

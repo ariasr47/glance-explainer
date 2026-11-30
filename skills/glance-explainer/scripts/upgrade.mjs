@@ -42,6 +42,7 @@ const KNOWN = {
   '6f8856562be263a4': '2.4.0',
   '54abd3c353c9d471': '2.4.1',
   'd9274bc20938f440': '2.5.0',
+  'baa4a6cf0c308468': '2.6.0',
 };
 
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));

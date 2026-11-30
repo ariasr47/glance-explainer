@@ -41,13 +41,14 @@
   --font-head: "Lexend", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
   --font-body: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   --font-code: "Atkinson Hyperlegible Mono", "Cascadia Code", Consolas, "SF Mono", monospace;
-  --size-0: 1rem;      /* 18px base */
-  --size-1: 1.25rem;   /* 22.5 */
-  --size-2: 1.5625rem; /* 28 */
-  --size-3: 1.95rem;   /* 35 */
-  --size-4: 2.44rem;   /* 44 */
-  --size-s: .889rem;   /* 16 */
-  --size-xs: .778rem;  /* 14 */
+  /* type: the same seven sizes as template.html, each with one job (design-system.md, Type) */
+  --size-3: 1.944rem;  /* 35px */
+  --size-2: 1.556rem;  /* 28px */
+  --size-1: 1.25rem;   /* 22.5px */
+  --size-h: 1.111rem;  /* 20px */
+  --size-0: 1rem;      /* 18px, body text */
+  --size-s: .889rem;   /* 16px */
+  --size-xs: .778rem;  /* 14px */
   /* layout */
   --measure: 62ch;     /* prose width */
   --wide: 1120px;      /* page width, diagrams may use all of it */
@@ -83,7 +84,7 @@
 
 /* ---------- 2. Base (copy of template.html) ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { font-size: 18px; -webkit-text-size-adjust: 100%; }
+html { font-size: 18px; -webkit-text-size-adjust: 100%; }  /* size-exception: the root size every rem token multiplies */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0; background: var(--paper); color: var(--ink);
@@ -91,19 +92,19 @@ body {
   text-rendering: optimizeLegibility; overflow-wrap: anywhere;
 }
 h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 600; line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; text-wrap: balance; }
-h1 { font-size: clamp(1.75rem, 1.1rem + 2.6vw, var(--size-4)); font-weight: 700; }
-h2 { font-size: clamp(1.45rem, 1rem + 1.8vw, var(--size-3)); }
-h3 { font-size: var(--size-2); }
-h4 { font-size: var(--size-1); }
+h1 { font-size: var(--size-1); font-weight: 700; }  /* the tool title: 22.5 px on a phone, 28 px from 700 px up */
+h2 { font-size: var(--size-h); }
+@media (min-width: 700px) { h1, h2 { font-size: var(--size-2); } }
+h3, h4 { font-size: var(--size-h); }
 p, ul, ol { margin: 0 0 1em; max-width: var(--measure); text-wrap: pretty; hyphens: manual; }
 li { margin-bottom: .35em; }
 li::marker { color: var(--ink-faint); }
 a { color: var(--here); text-decoration-thickness: 1.5px; text-underline-offset: .18em; }
 a:hover { text-decoration-thickness: 2.5px; }
 strong { font-weight: 700; }
-code, kbd, pre { font-family: var(--font-code); font-size: .92em; }
+code, kbd, pre { font-family: var(--font-code); font-size: 1em; }
 code { background: var(--well); padding: .1em .35em; border-radius: 5px; }
-pre { background: var(--well); padding: 1rem; border-radius: var(--r-comp); overflow: auto; margin: 0 0 1em; line-height: 1.5; }
+pre { font-size: var(--size-s); background: var(--well); padding: 1rem; border-radius: var(--r-comp); overflow: auto; margin: 0 0 1em; line-height: 1.5; }
 pre code { background: none; padding: 0; }
 :focus-visible { outline: 3px solid var(--here); outline-offset: 3px; border-radius: 4px; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -119,7 +120,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 [hidden] { display: none !important; }
 .wrap { width: min(100% - 2rem, 62rem); margin: 0 auto; padding: 1.5rem 0 5rem; }
 .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .75rem 1rem; }
-.kicker { margin: 0 0 .5rem; font-family: var(--font-head); font-weight: 500; font-size: var(--size-s); color: var(--ink-faint); }
+.kicker { margin: 0 0 .5rem; font-family: var(--font-head); font-weight: 500; font-size: var(--size-xs); color: var(--ink-faint); }
 .top h1 { margin: 0 0 .5rem; }
 .lede { margin: 0 0 1.5rem; color: var(--ink-soft); }
 .chip { min-height: 44px; padding: 0 .9rem; border: 1.5px solid var(--control-line, var(--ink-faint)); border-radius: var(--r-comp); background: var(--card); color: var(--ink); font: 500 var(--size-xs)/1.2 var(--font-head); }  /* the theme switch is a quiet button */
